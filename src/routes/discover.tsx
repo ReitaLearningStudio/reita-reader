@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { BookButton, SectionHeading, StarShape, buttonClass } from "@/components/brand";
 import { BookBuddy, StarBuddy } from "@/components/doodles";
 import { PageHero, PageShell } from "@/components/page-shell";
+import { SuccessStories } from "@/components/success-stories";
 import { pageHead } from "@/lib/page-head";
 import { cn } from "@/lib/utils";
 
@@ -119,6 +120,8 @@ function DiscoverPage() {
           </ul>
         </div>
       </section>
+
+      <SuccessStories />
 
       <section id="assessment" className="container-px mx-auto max-w-7xl py-16 sm:py-24">
         <div className="grid gap-10 rounded-[2.5rem] bg-sky-soft p-6 sm:p-10 md:grid-cols-2 lg:gap-16 lg:p-14">
