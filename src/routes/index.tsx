@@ -18,9 +18,9 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Personalised online literacy tuition that helps children become confident, capable, lifelong readers." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/" },
-      { property: "og:image", content: heroAsset.url },
+      { property: "og:image", content: heroAsset },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: heroAsset.url },
+      { name: "twitter:image", content: heroAsset },
     ],
     links: [{ rel: "canonical", href: "/" }],
     scripts: [{
@@ -383,6 +383,7 @@ function Home() {
 <p>
   Her work focuses on foundational literacy, phonics, reading fluency, vocabulary, spelling, and reading comprehension, using evidence-based and child-centred teaching approaches.
 </p>
+            </div>
             <div className="mt-8 grid sm:grid-cols-2 gap-3">
               {[
                 "Bachelor's Degree in Early Childhood Education",
