@@ -10,9 +10,7 @@ import {
 import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import logoPointer from "../assets/logo-256.webp.asset.json";
-
-const logoAsset = logoPointer.url;
+import logoAsset from "../assets/logo-256.webp";
 
 function NotFoundComponent() {
   return (
@@ -45,7 +43,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Premium online reading and literacy academy for children ages 3–14. Personalised phonics, comprehension, spelling and writing instruction from qualified educators.",
+          "Online reading and literacy lessons for children aged 3–14. Personalised phonics, comprehension, spelling and writing support. Book a free 30-minute assessment.",
       },
       { name: "author", content: "Reita Learning Studio" },
       {
@@ -59,7 +57,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@ReitaLearning" },
     ],
     links: [
       { rel: "icon", href: logoAsset, type: "image/webp" },

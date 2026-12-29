@@ -103,6 +103,10 @@
     outline-offset: 3px;
     box-shadow: 0 0 0 5px var(--color-cream);
   }
+  :where(.bg-forest-deep) :where(a, button):focus-visible {
+    outline-color: var(--color-gold);
+    box-shadow: none;
+  }
   h1,
   h2,
   h3,

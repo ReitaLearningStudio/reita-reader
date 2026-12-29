@@ -15,7 +15,7 @@ export function LegalPage({ title, summary, children }: LegalPageProps) {
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
-      <div className="border-b border-border bg-gold-soft">
+      <div role="region" aria-label="Draft notice" className="border-b border-border bg-gold-soft">
         <p className="container-px mx-auto max-w-4xl py-3 text-center text-sm font-semibold text-forest-deep">
           Draft for owner review — not approved or published as final.
         </p>

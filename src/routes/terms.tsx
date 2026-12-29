@@ -78,9 +78,9 @@ function TermsPage() {
       <LegalSection title="4. Bookings and free assessments">
         <p>
           Parents first submit an assessment request through the website's WhatsApp or email links.
-          Reita Learning Studio then contacts the parent to discuss and agree on a suitable date and
-          time. A booking is confirmed only once both parties have agreed on the scheduled time;
-          submitting a request does not automatically confirm a booking.
+          An admin reviews the request and contacts the parent to discuss a suitable date and time.
+          A booking is confirmed only once both parties have agreed on the scheduled time; sending
+          an enquiry does not automatically confirm an appointment.
         </p>
         <p>
           The free reading assessment lasts 30 minutes and is tailored to the child's age, learning

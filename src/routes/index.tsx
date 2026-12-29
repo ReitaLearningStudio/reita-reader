@@ -19,22 +19,15 @@ import {
   Linkedin,
   Menu,
   X,
-  Quote,
 } from "lucide-react";
-import heroSmallPointer from "@/assets/hero-readers-768.webp.asset.json";
-import heroPointer from "@/assets/hero-readers-1536.webp.asset.json";
-import founderSmallPointer from "@/assets/founder-640.webp.asset.json";
-import founderPointer from "@/assets/founder-1122.webp.asset.json";
-import logoPointer from "@/assets/logo-256.webp.asset.json";
-import socialPointer from "@/assets/reita-social-sharing.jpg.asset.json";
+import heroSmallAsset from "@/assets/hero-readers-768.webp";
+import heroAsset from "@/assets/hero-readers-1536.webp";
+import founderSmallAsset from "@/assets/founder-640.webp";
+import founderAsset from "@/assets/founder-1122.webp";
+import logoAsset from "@/assets/logo-256.webp";
 
-const heroSmallAsset = heroSmallPointer.url;
-const heroAsset = heroPointer.url;
-const founderSmallAsset = founderSmallPointer.url;
-const founderAsset = founderPointer.url;
-const logoAsset = logoPointer.url;
 const SITE_URL = "https://reitalearningstudio.com";
-const SOCIAL_IMAGE_URL = new URL(socialPointer.url, SITE_URL).toString();
+const SOCIAL_IMAGE_URL = `${SITE_URL}/reita-social-sharing.jpg`;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -43,7 +36,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Premium online reading and literacy academy for children ages 3–14. Personalised phonics, comprehension, spelling and writing instruction from qualified educators.",
+          "Online reading and literacy lessons for children aged 3–14. Personalised phonics, comprehension, spelling and writing support. Book a free 30-minute assessment.",
       },
       {
         property: "og:title",
@@ -72,7 +65,7 @@ export const Route = createFileRoute("/")({
           "@type": "EducationalOrganization",
           name: "Reita Learning Studio",
           description: "Online reading and literacy academy for children ages 3–14.",
-          founder: { "@type": "Person", name: "Reita Onyia" },
+          founder: { "@type": "Person", name: "Rita Onyia" },
           areaServed: "Worldwide",
         }),
       },
@@ -86,7 +79,20 @@ const EMAIL = "ReitaLearningStudio@gmail.com";
 const WHATSAPP_NUMBER = "+234 704 5928 232";
 const WHATSAPP_DIGITS = "2347045928232";
 const WHATSAPP_MSG = encodeURIComponent(
-  "Hello Reita Learning Studio! I'd like to request a free 30-minute reading assessment for my child. Please contact me so we can agree on a suitable date and time.",
+  [
+    "Hello, Reita Learning Studio!",
+    "",
+    "I am interested in booking a free 30-minute reading assessment for my child.",
+    "",
+    "Please find my details below:",
+    "",
+    "1. Parent's Name:",
+    "2. Child's Age:",
+    "3. Areas where my child needs help:",
+    "4. Preferred date and time for the assessment:",
+    "",
+    "I look forward to hearing from you. Thank you!",
+  ].join("\n"),
 );
 const WHATSAPP_URL = `https://wa.me/${WHATSAPP_DIGITS}?text=${WHATSAPP_MSG}`;
 const EMAIL_URL = `mailto:${EMAIL}?subject=${encodeURIComponent(
@@ -104,7 +110,6 @@ function Home() {
     { href: "#why", label: "Why Reita" },
     { href: "#process", label: "How it Works" },
     { href: "#founder", label: "Founder" },
-    { href: "#stories", label: "Stories" },
   ];
 
   return (
@@ -113,7 +118,11 @@ function Home() {
         Skip to main content
       </a>
       {/* Announcement */}
-      <div className="bg-forest-deep text-cream text-center text-sm py-2.5 container-px">
+      <div
+        role="region"
+        aria-label="Announcement"
+        className="bg-forest-deep text-cream text-center text-sm py-2.5 container-px"
+      >
         <span className="opacity-90">Now enrolling — </span>
         <strong className="text-gold">Book a free 30-minute reading assessment today.</strong>
       </div>
@@ -306,7 +315,7 @@ function Home() {
               Our Impact
             </p>
             <h2 className="mt-3 text-4xl sm:text-5xl font-bold text-forest-deep">
-              Real progress. Measurable confidence.
+              Supporting confident young readers.
             </h2>
           </div>
           <div className="grid sm:grid-cols-3 gap-5">
@@ -402,7 +411,7 @@ function Home() {
             {[
               {
                 t: "Reading Confidence",
-                d: "Children who once avoided reading begin to pick up books on their own — willingly, even joyfully.",
+                d: "Encouraging support to help children who avoid reading feel more willing to pick up books on their own.",
               },
               {
                 t: "Phonics Foundations",
@@ -414,7 +423,7 @@ function Home() {
               },
               {
                 t: "Spelling",
-                d: "Confident, accurate spellers who write without fear of the page.",
+                d: "Practical support to help children spell accurately and write with less fear of the page.",
               },
               {
                 t: "Writing",
@@ -450,52 +459,6 @@ function Home() {
                 </div>
               </div>
             ))}
-          </div>
-        </section>
-
-        {/* Stories */}
-        <section
-          id="stories"
-          className="bg-forest-deep text-cream py-16 sm:py-20 lg:py-24 relative overflow-hidden"
-        >
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,oklch(0.78_0.13_78/.18),transparent_60%)]"
-          />
-          <div className="container-px max-w-7xl mx-auto relative">
-            <div className="max-w-2xl mb-10 sm:mb-14">
-              <p className="text-sm font-semibold tracking-widest uppercase text-gold">
-                Student Success Stories
-              </p>
-              <h2 className="mt-3 text-4xl sm:text-5xl font-bold">
-                Small wins. Big confidence. Lifelong readers.
-              </h2>
-            </div>
-            <div className="grid md:grid-cols-3 gap-5">
-              {[
-                {
-                  h: "From hesitant reader to confident learner",
-                  d: "A young learner who once dreaded reading aloud now volunteers first in class — and asks for harder books.",
-                },
-                {
-                  h: "Building strong reading foundations",
-                  d: "Through systematic phonics, an early reader moved from sounding out single letters to reading full storybooks independently.",
-                },
-                {
-                  h: "Growing confidence through personalised support",
-                  d: "Weekly one-to-one sessions helped a shy reader rediscover her voice, her curiosity and her love of stories.",
-                },
-              ].map((s) => (
-                <div
-                  key={s.h}
-                  className="rounded-3xl bg-cream/5 border border-cream/10 p-6 sm:p-8 backdrop-blur-sm"
-                >
-                  <Quote className="w-8 h-8 text-gold mb-4" />
-                  <h3 className="text-xl font-bold">{s.h}</h3>
-                  <p className="mt-3 text-cream/80 leading-relaxed text-sm">{s.d}</p>
-                </div>
-              ))}
-            </div>
           </div>
         </section>
 
@@ -615,7 +578,7 @@ function Home() {
                 {
                   Icon: Sparkles,
                   t: "Celebrate Your Child's Progress",
-                  d: "Regular reports and visible growth in confidence, fluency and joy.",
+                  d: "Regular reports to help you follow your child's confidence, fluency and enjoyment of reading.",
                 },
               ].map((s, i) => (
                 <div
@@ -672,10 +635,10 @@ function Home() {
                 </ul>
               </div>
               <p className="mt-7 border-t border-border pt-6 text-sm leading-relaxed text-foreground/70">
-                <strong className="text-forest-deep">How booking works:</strong> submit an
-                assessment request first. We will then contact you to discuss and agree on a
-                suitable date and time. Your booking is confirmed only once both parties have agreed
-                on the scheduled time.
+                <strong className="text-forest-deep">How booking works:</strong> complete the
+                WhatsApp message and send it to us. An admin will review your request and contact
+                you to agree on a suitable date and time. Your booking is confirmed only once we
+                have both agreed. Sending an enquiry does not automatically confirm an appointment.
               </p>
             </div>
           </div>
@@ -714,7 +677,11 @@ function Home() {
                   <Mail className="w-4 h-4" /> Email to Book
                 </a>
               </div>
-              <p className="mt-6 text-sm text-cream/70">
+              <p className="mt-6 text-sm text-cream/80">
+                Sending an enquiry does not automatically confirm an appointment. We will contact
+                you to agree on a date and time.
+              </p>
+              <p className="mt-3 text-sm text-cream/70">
                 {WHATSAPP_NUMBER} &nbsp;•&nbsp; {EMAIL}
               </p>
             </div>
@@ -766,9 +733,9 @@ function Home() {
               <li>
                 <a
                   href={EMAIL_URL}
-                  className="flex items-start gap-2 hover:text-gold transition break-all"
+                  className="flex min-h-11 items-center gap-2 hover:text-gold transition break-all"
                 >
-                  <Mail className="w-4 h-4 mt-0.5 shrink-0" /> {EMAIL}
+                  <Mail className="w-4 h-4 shrink-0" /> {EMAIL}
                 </a>
               </li>
               <li>
@@ -776,7 +743,7 @@ function Home() {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 hover:text-gold transition"
+                  className="flex min-h-11 items-center gap-2 hover:text-gold transition"
                 >
                   <MessageCircle className="w-4 h-4" /> WhatsApp {WHATSAPP_NUMBER}
                 </a>

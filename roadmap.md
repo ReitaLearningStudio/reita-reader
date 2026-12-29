@@ -5,4 +5,7 @@
 - [x] Optimise the existing photographs and logo without replacing their content.
 - [x] Verify navigation, keyboard access, reduced motion, links and layouts at desktop, tablet and phone sizes.
 - [x] Run the available checks, review the Netlify production output and commit the approved changes for owner review.
+- [x] WhatsApp booking message, booking rule wording and final pre-deployment audit.
+- [x] Make website images work on Netlify (they return 404 on the live site until the next approved deployment).
+- [ ] Waiting for owner: TikTok account, service claims, approved legal pages.
 - [ ] Owner review and explicit approval before any publication, Netlify deployment, DNS or hosting change.
