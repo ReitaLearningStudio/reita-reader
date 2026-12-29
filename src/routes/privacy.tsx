@@ -4,18 +4,17 @@ import { LegalPage, LegalSection } from "../components/legal-page";
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: "Draft Privacy Policy | Reita Learning Studio" },
+      { title: "Privacy Policy | Reita Learning Studio" },
       {
         name: "description",
         content:
-          "Draft privacy policy for Reita Learning Studio, provided for owner review and not yet approved.",
+          "How Reita Learning Studio collects, uses and protects information from parents and website visitors.",
       },
-      { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Draft Privacy Policy | Reita Learning Studio" },
+      { property: "og:title", content: "Privacy Policy | Reita Learning Studio" },
       {
         property: "og:description",
         content:
-          "Draft privacy policy for owner review. This is not a final or legally approved document.",
+          "How Reita Learning Studio collects, uses and protects information from parents and website visitors.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -28,7 +27,7 @@ function PrivacyPolicyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      summary="This draft explains how Reita Learning Studio may collect, use and protect information from parents and website visitors. It is provided for review and is not a final or legally approved policy."
+      summary="This policy explains how Reita Learning Studio collects, uses and protects information from parents and website visitors."
     >
       <LegalSection title="1. Information we collect">
         <p>
@@ -87,8 +86,7 @@ function PrivacyPolicyPage() {
         </p>
         <p>
           Information should be retained only for as long as needed to provide services, maintain
-          appropriate records, respond to enquiries and resolve disputes. The owner must confirm the
-          actual storage systems, safeguards and retention periods before this policy is finalised.
+          appropriate records, respond to enquiries and resolve disputes.
         </p>
       </LegalSection>
 
@@ -100,7 +98,7 @@ function PrivacyPolicyPage() {
         <p>
           The website uses Netlify for hosting and Google Fonts for font delivery. These providers
           receive the technical requests needed to deliver the website and its fonts. Their own
-          privacy terms apply, and this draft does not make additional claims about their retention
+          privacy terms apply, and this policy does not make additional claims about their retention
           practices.
         </p>
         <p>
@@ -192,22 +190,6 @@ function PrivacyPolicyPage() {
           </a>
           .
         </p>
-      </LegalSection>
-
-      <LegalSection title="Owner review notes before publication">
-        <ul className="list-disc space-y-2 pl-5">
-          <li>
-            Confirm the systems used to store parent messages, assessments and learning records.
-          </li>
-          <li>Confirm the safeguards and retention periods for each type of information.</li>
-          <li>
-            Confirm whether any additional service providers receive parent or children's
-            information.
-          </li>
-          <li>
-            Add the final effective date after the owner has reviewed and approved the document.
-          </li>
-        </ul>
       </LegalSection>
     </LegalPage>
   );

@@ -8,19 +8,13 @@ type LegalPageProps = {
   children: ReactNode;
 };
 
-/* Shared layout for the owner's draft legal documents. */
+/* Shared layout for the approved legal documents. */
 export function LegalPage({ title, summary, children }: LegalPageProps) {
   return (
     <div className="min-h-dvh bg-background text-foreground">
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
-      <div role="region" aria-label="Draft notice" className="border-b border-border bg-gold-soft">
-        <p className="container-px mx-auto max-w-4xl py-3 text-center text-sm font-semibold text-forest-deep">
-          Draft for owner review — not approved or published as final.
-        </p>
-      </div>
-
       <header className="border-b border-border bg-background">
         <div className="container-px mx-auto flex max-w-4xl items-center justify-between gap-4 py-6">
           <Link
@@ -51,13 +45,16 @@ export function LegalPage({ title, summary, children }: LegalPageProps) {
             {title}
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-foreground/75">{summary}</p>
+          <p className="mt-4 text-sm font-semibold text-foreground/70">
+            Last updated: 29 December 2026
+          </p>
         </div>
         <div className="mt-12 space-y-10">{children}</div>
       </main>
 
       <footer className="border-t border-border bg-forest-soft/30">
         <div className="container-px mx-auto flex max-w-4xl flex-col gap-4 py-8 text-sm text-foreground/70 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Reita Learning Studio. Draft document for review.</p>
+          <p>© 2026 Reita Learning Studio. All rights reserved.</p>
           <div className="flex flex-wrap gap-x-5 font-semibold text-forest">
             <Link
               to="/privacy"

@@ -12,4 +12,4 @@
 ## Technical decisions
 
 - Keep images the site displays as real optimised files in `src/assets/` (share image in `public/`), never as `.asset.json` pointers: the live site is hosted on Netlify, where `/__l5e/` addresses return 404.
-- Until the owner approves a deployment, put `[skip netlify]` in every commit message: Netlify auto-deploys pushed commits.
+- Netlify auto-deploys every pushed commit to the live domain: add `[skip netlify]` to a commit message whenever the owner has not approved that change going live.

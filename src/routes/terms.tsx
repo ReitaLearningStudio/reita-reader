@@ -4,18 +4,17 @@ import { LegalPage, LegalSection } from "../components/legal-page";
 export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [
-      { title: "Draft Terms & Conditions | Reita Learning Studio" },
+      { title: "Terms & Conditions | Reita Learning Studio" },
       {
         name: "description",
         content:
-          "Draft terms and conditions for Reita Learning Studio, provided for owner review and not yet approved.",
+          "Terms for using the Reita Learning Studio website and its reading and literacy services.",
       },
-      { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Draft Terms & Conditions | Reita Learning Studio" },
+      { property: "og:title", content: "Terms & Conditions | Reita Learning Studio" },
       {
         property: "og:description",
         content:
-          "Draft terms and conditions for owner review. This is not a final or legally approved document.",
+          "Terms for using the Reita Learning Studio website and its reading and literacy services.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -28,16 +27,16 @@ function TermsPage() {
   return (
     <LegalPage
       title="Terms & Conditions"
-      summary="This draft sets out proposed terms for using the Reita Learning Studio website and educational services. It is provided for review and is not a final or legally approved document."
+      summary="These terms apply to the use of the Reita Learning Studio website and the educational services we provide."
     >
       <LegalSection title="1. About these terms">
         <p>
-          When finalised, these terms will govern the use of the Reita Learning Studio website and
-          the educational services offered to parents and guardians for their children.
+          These terms govern the use of the Reita Learning Studio website and the educational
+          services offered to parents and guardians for their children.
         </p>
         <p>
           Specific service information provided before a booking should be read together with these
-          terms. This draft does not take effect as a final agreement.
+          terms.
         </p>
       </LegalSection>
 
@@ -101,8 +100,8 @@ function TermsPage() {
           payments only through a method confirmed by Reita Learning Studio.
         </p>
         <p>
-          This draft does not set prices, payment deadlines, deposits or refund amounts. Those
-          details require owner confirmation and must be provided clearly before a parent pays.
+          Prices, payment deadlines, deposits and refund arrangements are provided clearly to the
+          parent before any payment is made.
         </p>
       </LegalSection>
 
@@ -113,8 +112,7 @@ function TermsPage() {
         </p>
         <p>
           Any notice period, cancellation fee, credit, refund or rescheduling limit must be stated
-          in the service information provided before booking. This draft does not set those details,
-          and they require owner confirmation before publication.
+          in the service information provided before booking.
         </p>
       </LegalSection>
 
@@ -152,8 +150,8 @@ function TermsPage() {
 
       <LegalSection title="10. Changes and contact">
         <p>
-          The final terms should include an effective date and explain how future changes will be
-          communicated. Questions about services, bookings or these draft terms can be sent to{" "}
+          We may update these terms from time to time; the date at the top of this page shows when
+          they were last updated. Questions about services, bookings or these terms can be sent to{" "}
           <a
             href="mailto:ReitaLearningStudio@gmail.com"
             className="font-semibold text-forest underline"
@@ -171,19 +169,6 @@ function TermsPage() {
           </a>
           .
         </p>
-      </LegalSection>
-
-      <LegalSection title="Owner review notes before publication">
-        <ul className="list-disc space-y-2 pl-5">
-          <li>Confirm prices, payment methods, payment deadlines and any deposit requirements.</li>
-          <li>
-            Confirm cancellation notice periods, rescheduling rules, credits and refund
-            arrangements.
-          </li>
-          <li>
-            Add the final effective date after the owner has reviewed and approved the document.
-          </li>
-        </ul>
       </LegalSection>
     </LegalPage>
   );
