@@ -22,6 +22,7 @@ const QUALIFICATIONS = [
   "TEFL Certified English Teacher",
   "TRCN Licensed Teacher",
   "Reading and Literacy Educator",
+  "Member, Literacy Promotion Association of Nigeria (LiPAN)",
 ];
 
 function MeetRitaPage() {
