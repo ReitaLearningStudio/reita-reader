@@ -9,5 +9,6 @@
 - [x] Make website images work on Netlify (they return 404 on the live site until the next approved deployment).
 - [x] Add Reita Reading Clubs with five simple pathway cards and five new photographs.
 - [x] Verify club content, image loading and layouts on desktop, tablet and phone.
+- [x] Replace the first three Reading Club photographs and verify the section on desktop, tablet and phone.
 - [ ] Waiting for owner: approved legal pages.
 - [ ] Owner review and explicit approval before any publication, Netlify deployment, DNS or hosting change.

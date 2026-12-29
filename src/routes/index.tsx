@@ -111,19 +111,19 @@ const READING_CLUBS = [
     name: "Little Literacy Club",
     level: "Early Literacy",
     image: littleLiteracyClubImage,
-    alt: "A young child exploring a colourful picture book",
+    alt: "Three young children exploring letters and a picture book together",
   },
   {
     name: "Sound & Word Club",
     level: "Emerging Readers",
     image: soundWordClubImage,
-    alt: "An emerging reader following words in a picture book",
+    alt: "Three children using letter cards and tiles to build simple words",
   },
   {
     name: "Independent Readers Club",
     level: "Early Readers",
     image: independentReadersClubImage,
-    alt: "An early reader enjoying an illustrated book independently",
+    alt: "Four early readers sitting together and each reading their own book",
   },
   {
     name: "Reading Explorers Club",
