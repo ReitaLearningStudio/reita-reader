@@ -85,7 +85,7 @@ function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [shown, to]);
-  return <span ref={ref as any}>{n}{suffix}</span>;
+  return <span ref={ref as any}>{n.toLocaleString("en-US")}{suffix}</span>;
 }
 
 /* ─────────── Page ─────────── */
@@ -212,7 +212,7 @@ function Home() {
               </div>
               <div>
                 <div className="text-sm font-bold text-forest-deep">95% Parent Satisfaction</div>
-                <div className="text-xs text-muted-foreground">Across 10+ countries</div>
+                <div className="text-xs text-muted-foreground">10 Countries Reached</div>
               </div>
             </div>
           </div>
@@ -224,9 +224,9 @@ function Home() {
         <div className="container-px max-w-7xl mx-auto py-6 grid grid-cols-2 md:grid-cols-4 gap-6">
           {[
             { Icon: GraduationCap, label: "Qualified Educators" },
-            { Icon: Sparkles, label: "500+ Lessons Delivered" },
+            { Icon: Sparkles, label: "1,000+ Lessons Delivered" },
             { Icon: Heart, label: "95% Parent Satisfaction" },
-            { Icon: Globe2, label: "Families Across 10+ Countries" },
+            { Icon: Globe2, label: "10 Countries Reached" },
           ].map(({ Icon, label }) => (
             <div key={label} className="flex items-center gap-3 min-w-0">
               <span className="grid place-items-center w-10 h-10 rounded-xl bg-background text-forest shrink-0 shadow-soft">
@@ -246,12 +246,11 @@ function Home() {
             Real progress. Measurable confidence.
           </h2>
         </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid sm:grid-cols-3 gap-5">
           {[
-            { n: 18, suf: "+", label: "Months Average Reading Age Improvement" },
             { n: 95, suf: "%", label: "Parent Satisfaction" },
-            { n: 500, suf: "+", label: "Lessons Delivered" },
-            { n: 10, suf: "+", label: "Countries Served" },
+            { n: 1000, suf: "+", label: "Lessons Delivered" },
+            { n: 10, suf: "", label: "Countries Reached" },
           ].map((s) => (
             <div key={s.label} className="rounded-3xl bg-card border border-border p-8 hover:shadow-elegant transition group">
               <div className="font-display text-6xl font-bold text-forest-deep group-hover:text-forest transition">
