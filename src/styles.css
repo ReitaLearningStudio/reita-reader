@@ -36,8 +36,10 @@
   --color-lavender-soft: var(--lavender-soft);
   --color-sky: var(--sky);
   --color-sky-soft: var(--sky-soft);
-  --color-coral: var(--coral);
-  --color-coral-soft: var(--coral-soft);
+  --color-sunshine: var(--sunshine);
+  --color-sunshine-soft: var(--sunshine-soft);
+  --color-mint: var(--mint);
+  --color-mint-soft: var(--mint-soft);
   --color-cream: var(--cream);
   --color-navy: var(--navy);
   --color-body: var(--body);
@@ -52,18 +54,20 @@
   --radius: 1.25rem;
 
   /* Brand palette, set by the owner */
-  --pink: #f28ba8;
-  --lavender: #9b8ade;
-  --sky: #83c7e8;
-  --coral: #f5b49b;
-  --cream: #fff2e8;
-  --navy: #263451;
+  --pink: #f47f9b;
+  --lavender: #a995e8;
+  --sky: #8ccdeb;
+  --sunshine: #ffc857;
+  --mint: #80cdb0;
+  --cream: #fff5e9;
+  --navy: #25345f;
 
   /* Section and card tints of the same colours */
-  --pink-soft: color-mix(in oklab, var(--pink) 34%, white);
-  --lavender-soft: color-mix(in oklab, var(--lavender) 30%, white);
-  --sky-soft: color-mix(in oklab, var(--sky) 45%, white);
-  --coral-soft: color-mix(in oklab, var(--coral) 45%, white);
+  --pink-soft: color-mix(in oklab, var(--pink) 24%, white);
+  --lavender-soft: color-mix(in oklab, var(--lavender) 22%, white);
+  --sky-soft: color-mix(in oklab, var(--sky) 32%, white);
+  --sunshine-soft: color-mix(in oklab, var(--sunshine) 30%, white);
+  --mint-soft: color-mix(in oklab, var(--mint) 28%, white);
   --body: color-mix(in oklab, var(--navy) 88%, white);
 
   --background: var(--cream);
@@ -82,7 +86,7 @@
   --accent-foreground: var(--navy);
   --destructive: oklch(0.55 0.2 15);
   --destructive-foreground: #ffffff;
-  --border: color-mix(in oklab, var(--coral) 35%, var(--cream));
+  --border: color-mix(in oklab, var(--navy) 12%, var(--cream));
   --input: color-mix(in oklab, var(--navy) 55%, white);
   --ring: var(--navy);
 
@@ -100,7 +104,7 @@
   }
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.25rem;
+    scroll-padding-top: 7.5rem;
   }
   body {
     background-color: var(--color-background);
@@ -156,6 +160,25 @@
 }
 .animate-float {
   animation: float-soft 6s ease-in-out infinite;
+}
+
+/* Marker-pen highlight behind key words in a heading */
+.marker {
+  background: linear-gradient(
+    transparent 62%,
+    var(--marker, var(--color-sunshine)) 62% 94%,
+    transparent 94%
+  );
+  box-decoration-break: clone;
+}
+
+/* Expandable questions and guides */
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
 }
 
 .skip-link {

@@ -44,7 +44,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "Online reading and literacy education for children aged 3–14: phonics, fluency, comprehension and spelling. Book a free 30-minute reading assessment.",
       },
-      { name: "theme-color", content: "#fff2e8" },
+      { name: "theme-color", content: "#fff5e9" },
       { name: "author", content: "Reita Learning Studio" },
       {
         property: "og:title",

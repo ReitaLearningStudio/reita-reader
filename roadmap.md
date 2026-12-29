@@ -16,4 +16,6 @@
 - [x] Full redesign: one coordinated illustration set, recoloured logo and sharing image.
 - [x] Full redesign: every homepage section, navigation, footer, legal page styling and error pages.
 - [x] Full redesign: check links, WhatsApp, contrast and layouts on desktop, tablet and phone.
+- [x] Second redesign: new palette, original logo, seven-item menu, seven pages, shorter homepage, natural photographs, Parents' Corner and FAQs; checked at six screen sizes.
+- [ ] Waiting for owner: wording and names of the seven Google reviews, to add in `src/lib/reviews.ts`.
 - [ ] Waiting for owner: review the redesign, then publish on Lovable first and deploy the same version through Netlify.

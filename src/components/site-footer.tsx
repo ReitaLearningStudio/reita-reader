@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Instagram, Linkedin, Mail, MessageCircle } from "lucide-react";
-import logoMark from "@/assets/logo-mark.webp";
-import { EMAIL, EMAIL_URL, FOOTER_NAV, WHATSAPP_NUMBER, WHATSAPP_URL } from "@/lib/site";
+import logo from "@/assets/logo-360.webp";
+import { EMAIL, EMAIL_URL, MAIN_NAV, WHATSAPP_NUMBER, WHATSAPP_URL } from "@/lib/site";
 
 const SOCIAL_CLASS =
   "grid size-12 place-items-center rounded-full text-navy transition hover:-translate-y-1";
@@ -9,19 +9,17 @@ const SOCIAL_CLASS =
 export function SiteFooter() {
   return (
     <footer className="surface-navy bg-navy pt-14 pb-8 text-cream sm:pt-16">
-      <div className="container-px mx-auto grid max-w-7xl gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr] lg:gap-16">
+      <div className="container-px mx-auto grid max-w-7xl gap-10 md:grid-cols-2 lg:grid-cols-[1fr_auto_auto] lg:gap-14">
         <div className="max-w-sm">
           <div className="flex items-center gap-3">
-            <span className="grid size-16 shrink-0 place-items-center rounded-full bg-cream">
-              <img
-                src={logoMark}
-                alt=""
-                className="size-13"
-                width={256}
-                height={256}
-                loading="lazy"
-              />
-            </span>
+            <img
+              src={logo}
+              alt=""
+              className="size-24 shrink-0"
+              width={360}
+              height={360}
+              loading="lazy"
+            />
             <span className="font-display text-2xl font-bold leading-none">
               Reita Learning Studio
             </span>
@@ -30,20 +28,17 @@ export function SiteFooter() {
             Let's build confident readers together.
           </p>
           <p className="mt-3 leading-relaxed text-cream/85">
-            Children's reading development and literacy education, taught online for ages 3–14 to
-            help children become confident, capable lifelong readers.
+            Children's reading development and literacy education, taught online for ages 3–14.
           </p>
         </div>
         <nav aria-label="Footer navigation">
           <h2 className="mb-3 text-xl font-bold text-sky">Explore</h2>
           <ul className="grid grid-cols-2 gap-x-6">
-            {FOOTER_NAV.map((item) => (
-              <li key={item.hash}>
+            {MAIN_NAV.map((item) => (
+              <li key={item.to}>
                 <Link
-                  to="/"
-                  hash={item.hash}
-                  activeOptions={{ includeHash: true }}
-                  className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+                  to={item.to}
+                  className="inline-flex min-h-11 items-center whitespace-nowrap underline-offset-4 hover:underline"
                 >
                   {item.label}
                 </Link>
@@ -52,7 +47,7 @@ export function SiteFooter() {
           </ul>
         </nav>
         <div>
-          <h2 className="mb-3 text-xl font-bold text-coral">Contact</h2>
+          <h2 className="mb-3 text-xl font-bold text-sunshine">Contact</h2>
           <ul>
             <li>
               <a

@@ -26,20 +26,13 @@ export const EMAIL_URL = `mailto:${EMAIL}?subject=${encodeURIComponent(
   "Hello Reita Learning Studio,\n\nI'd like to request a free 30-minute reading assessment for my child.\n\nChild's age:\nPreferred days/times:\nAny notes:\n\nThank you!",
 )}`;
 
+/* Order set by the owner. */
 export const MAIN_NAV = [
-  { hash: "top", label: "Home" },
-  { hash: "founder", label: "About" },
-  { hash: "programmes", label: "Programmes" },
-  { hash: "reading-clubs", label: "Reading Clubs" },
-  { hash: "process", label: "How it Works" },
-  { hash: "cta", label: "Contact" },
-];
-
-export const FOOTER_NAV = [
-  { hash: "founder", label: "About" },
-  { hash: "programmes", label: "Programmes" },
-  { hash: "reading-clubs", label: "Reading Clubs" },
-  { hash: "process", label: "How it Works" },
-  { hash: "why", label: "Why Reita" },
-  { hash: "stories", label: "Stories" },
-];
+  { to: "/discover", label: "Discover Reita" },
+  { to: "/reading-clubs", label: "Our Reading Clubs" },
+  { to: "/one-on-one-classes", label: "One-on-One Classes" },
+  { to: "/literacy-resources", label: "Literacy Resources" },
+  { to: "/programmes", label: "Our Programmes" },
+  { to: "/meet-rita", label: "Meet Rita" },
+  { to: "/parents-corner", label: "Parents' Corner" },
+] as const;

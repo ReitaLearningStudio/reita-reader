@@ -10,7 +10,14 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DiscoverRouteImport } from './routes/discover'
+import { Route as LiteracyResourcesRouteImport } from './routes/literacy-resources'
+import { Route as MeetRitaRouteImport } from './routes/meet-rita'
+import { Route as OneOnOneClassesRouteImport } from './routes/one-on-one-classes'
+import { Route as ParentsCornerRouteImport } from './routes/parents-corner'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ProgrammesRouteImport } from './routes/programmes'
+import { Route as ReadingClubsRouteImport } from './routes/reading-clubs'
 import { Route as TermsRouteImport } from './routes/terms'
 
 const IndexRoute = IndexRouteImport.update({
@@ -18,9 +25,44 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DiscoverRoute = DiscoverRouteImport.update({
+  id: '/discover',
+  path: '/discover',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LiteracyResourcesRoute = LiteracyResourcesRouteImport.update({
+  id: '/literacy-resources',
+  path: '/literacy-resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MeetRitaRoute = MeetRitaRouteImport.update({
+  id: '/meet-rita',
+  path: '/meet-rita',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OneOnOneClassesRoute = OneOnOneClassesRouteImport.update({
+  id: '/one-on-one-classes',
+  path: '/one-on-one-classes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParentsCornerRoute = ParentsCornerRouteImport.update({
+  id: '/parents-corner',
+  path: '/parents-corner',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgrammesRoute = ProgrammesRouteImport.update({
+  id: '/programmes',
+  path: '/programmes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReadingClubsRoute = ReadingClubsRouteImport.update({
+  id: '/reading-clubs',
+  path: '/reading-clubs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -31,31 +73,90 @@ const TermsRoute = TermsRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/discover': typeof DiscoverRoute
+  '/literacy-resources': typeof LiteracyResourcesRoute
+  '/meet-rita': typeof MeetRitaRoute
+  '/one-on-one-classes': typeof OneOnOneClassesRoute
+  '/parents-corner': typeof ParentsCornerRoute
   '/privacy': typeof PrivacyRoute
+  '/programmes': typeof ProgrammesRoute
+  '/reading-clubs': typeof ReadingClubsRoute
   '/terms': typeof TermsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/discover': typeof DiscoverRoute
+  '/literacy-resources': typeof LiteracyResourcesRoute
+  '/meet-rita': typeof MeetRitaRoute
+  '/one-on-one-classes': typeof OneOnOneClassesRoute
+  '/parents-corner': typeof ParentsCornerRoute
   '/privacy': typeof PrivacyRoute
+  '/programmes': typeof ProgrammesRoute
+  '/reading-clubs': typeof ReadingClubsRoute
   '/terms': typeof TermsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/discover': typeof DiscoverRoute
+  '/literacy-resources': typeof LiteracyResourcesRoute
+  '/meet-rita': typeof MeetRitaRoute
+  '/one-on-one-classes': typeof OneOnOneClassesRoute
+  '/parents-corner': typeof ParentsCornerRoute
   '/privacy': typeof PrivacyRoute
+  '/programmes': typeof ProgrammesRoute
+  '/reading-clubs': typeof ReadingClubsRoute
   '/terms': typeof TermsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/privacy' | '/terms'
+  fullPaths:
+    | '/'
+    | '/discover'
+    | '/literacy-resources'
+    | '/meet-rita'
+    | '/one-on-one-classes'
+    | '/parents-corner'
+    | '/privacy'
+    | '/programmes'
+    | '/reading-clubs'
+    | '/terms'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/privacy' | '/terms'
-  id: '__root__' | '/' | '/privacy' | '/terms'
+  to:
+    | '/'
+    | '/discover'
+    | '/literacy-resources'
+    | '/meet-rita'
+    | '/one-on-one-classes'
+    | '/parents-corner'
+    | '/privacy'
+    | '/programmes'
+    | '/reading-clubs'
+    | '/terms'
+  id:
+    | '__root__'
+    | '/'
+    | '/discover'
+    | '/literacy-resources'
+    | '/meet-rita'
+    | '/one-on-one-classes'
+    | '/parents-corner'
+    | '/privacy'
+    | '/programmes'
+    | '/reading-clubs'
+    | '/terms'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DiscoverRoute: typeof DiscoverRoute
+  LiteracyResourcesRoute: typeof LiteracyResourcesRoute
+  MeetRitaRoute: typeof MeetRitaRoute
+  OneOnOneClassesRoute: typeof OneOnOneClassesRoute
+  ParentsCornerRoute: typeof ParentsCornerRoute
   PrivacyRoute: typeof PrivacyRoute
+  ProgrammesRoute: typeof ProgrammesRoute
+  ReadingClubsRoute: typeof ReadingClubsRoute
   TermsRoute: typeof TermsRoute
 }
 
@@ -68,11 +169,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/discover': {
+      id: '/discover'
+      path: '/discover'
+      fullPath: '/discover'
+      preLoaderRoute: typeof DiscoverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/literacy-resources': {
+      id: '/literacy-resources'
+      path: '/literacy-resources'
+      fullPath: '/literacy-resources'
+      preLoaderRoute: typeof LiteracyResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/meet-rita': {
+      id: '/meet-rita'
+      path: '/meet-rita'
+      fullPath: '/meet-rita'
+      preLoaderRoute: typeof MeetRitaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/one-on-one-classes': {
+      id: '/one-on-one-classes'
+      path: '/one-on-one-classes'
+      fullPath: '/one-on-one-classes'
+      preLoaderRoute: typeof OneOnOneClassesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parents-corner': {
+      id: '/parents-corner'
+      path: '/parents-corner'
+      fullPath: '/parents-corner'
+      preLoaderRoute: typeof ParentsCornerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/programmes': {
+      id: '/programmes'
+      path: '/programmes'
+      fullPath: '/programmes'
+      preLoaderRoute: typeof ProgrammesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reading-clubs': {
+      id: '/reading-clubs'
+      path: '/reading-clubs'
+      fullPath: '/reading-clubs'
+      preLoaderRoute: typeof ReadingClubsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -87,7 +237,14 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DiscoverRoute: DiscoverRoute,
+  LiteracyResourcesRoute: LiteracyResourcesRoute,
+  MeetRitaRoute: MeetRitaRoute,
+  OneOnOneClassesRoute: OneOnOneClassesRoute,
+  ParentsCornerRoute: ParentsCornerRoute,
   PrivacyRoute: PrivacyRoute,
+  ProgrammesRoute: ProgrammesRoute,
+  ReadingClubsRoute: ReadingClubsRoute,
   TermsRoute: TermsRoute,
 }
 export const routeTree = rootRouteImport
