@@ -39,21 +39,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Reita Learning Studio — Building Confident Readers for Life" },
+      { title: "Children's Reading & Literacy | Reita Learning Studio" },
       {
         name: "description",
         content:
-          "Online reading and literacy lessons for children aged 3–14. Personalised phonics, comprehension, spelling and writing support. Book a free 30-minute assessment.",
+          "Online reading and literacy education for children aged 3–14: phonics, fluency, comprehension and spelling. Book a free 30-minute reading assessment.",
       },
       { name: "author", content: "Reita Learning Studio" },
       {
         property: "og:title",
-        content: "Reita Learning Studio — Building Confident Readers for Life",
+        content: "Children's Reading & Literacy | Reita Learning Studio",
       },
       {
         property: "og:description",
         content:
-          "Personalised online literacy tuition that helps children become confident, capable, lifelong readers.",
+          "Children's reading development and literacy education. We help children aged 3–14 build strong reading foundations, fluency, comprehension, spelling and confidence.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

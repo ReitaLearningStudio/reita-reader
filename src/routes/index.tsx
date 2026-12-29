@@ -19,6 +19,7 @@ import {
   Linkedin,
   Menu,
   X,
+  Quote,
 } from "lucide-react";
 import heroSmallAsset from "@/assets/hero-readers-768.webp";
 import heroAsset from "@/assets/hero-readers-1536.webp";
@@ -37,20 +38,20 @@ const SOCIAL_IMAGE_URL = `${SITE_URL}/reita-social-sharing.jpg`;
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Reita Learning Studio — Building Confident Readers for Life" },
+      { title: "Children's Reading & Literacy | Reita Learning Studio" },
       {
         name: "description",
         content:
-          "Online reading and literacy lessons for children aged 3–14. Personalised phonics, comprehension, spelling and writing support. Book a free 30-minute assessment.",
+          "Online reading and literacy education for children aged 3–14: phonics, fluency, comprehension and spelling. Book a free 30-minute reading assessment.",
       },
       {
         property: "og:title",
-        content: "Reita Learning Studio — Building Confident Readers for Life",
+        content: "Children's Reading & Literacy | Reita Learning Studio",
       },
       {
         property: "og:description",
         content:
-          "Personalised online literacy tuition that helps children become confident, capable, lifelong readers.",
+          "Children's reading development and literacy education. We help children aged 3–14 build strong reading foundations, fluency, comprehension, spelling and confidence.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL },
@@ -69,7 +70,8 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "EducationalOrganization",
           name: "Reita Learning Studio",
-          description: "Online reading and literacy academy for children ages 3–14.",
+          description:
+            "Children's reading development and literacy education, taught online for children aged 3–14.",
           founder: { "@type": "Person", name: "Rita Onyia" },
           areaServed: "Worldwide",
         }),
@@ -148,6 +150,7 @@ function Home() {
     { href: "#why", label: "Why Reita" },
     { href: "#process", label: "How it Works" },
     { href: "#founder", label: "Founder" },
+    { href: "#stories", label: "Stories" },
   ];
 
   return (
@@ -264,17 +267,17 @@ function Home() {
           <div className="container-px max-w-7xl mx-auto grid lg:grid-cols-2 gap-10 sm:gap-12 lg:gap-16 items-center py-12 sm:py-16 lg:py-24">
             <div className="animate-fade-up">
               <span className="inline-flex items-center gap-2 bg-background border border-border px-4 py-1.5 rounded-full text-xs font-semibold text-forest-deep shadow-soft">
-                <Sparkles className="w-3.5 h-3.5 text-gold-deep" /> International Online Literacy
-                Academy
+                <Sparkles className="w-3.5 h-3.5 text-gold-deep" /> Children's Reading Development
+                &amp; Literacy Education
               </span>
               <h1 className="mt-6 font-display text-4xl sm:text-5xl lg:text-[4rem] font-bold text-forest-deep leading-[1.02]">
                 Helping Children Become{" "}
                 <span className="italic text-forest">Confident Readers</span> for Life.
               </h1>
               <p className="mt-6 text-lg text-foreground/75 max-w-xl leading-relaxed">
-                Expert online reading and literacy support for children aged 3–14. Through
-                personalised instruction, we help children build confidence in reading, phonics,
-                spelling, comprehension and writing.
+                Specialist online reading and literacy education for children aged 3–14. Through
+                personalised instruction, we help children develop strong reading foundations,
+                fluency, comprehension, spelling and confidence.
               </p>
               <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
                 <a
@@ -581,6 +584,52 @@ function Home() {
           </div>
         </section>
 
+        {/* Stories */}
+        <section
+          id="stories"
+          className="bg-forest-deep text-cream py-16 sm:py-20 lg:py-24 relative overflow-hidden"
+        >
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,oklch(0.78_0.13_78/.18),transparent_60%)]"
+          />
+          <div className="container-px max-w-7xl mx-auto relative">
+            <div className="max-w-2xl mb-10 sm:mb-14">
+              <p className="text-sm font-semibold tracking-widest uppercase text-gold">
+                Student Success Stories
+              </p>
+              <h2 className="mt-3 text-4xl sm:text-5xl font-bold">
+                Small wins. Big confidence. Lifelong readers.
+              </h2>
+            </div>
+            <div className="grid md:grid-cols-3 gap-5">
+              {[
+                {
+                  h: "From hesitant reader to confident learner",
+                  d: "A young learner who once dreaded reading aloud now volunteers first in class — and asks for harder books.",
+                },
+                {
+                  h: "Building strong reading foundations",
+                  d: "Through systematic phonics, an early reader moved from sounding out single letters to reading full storybooks independently.",
+                },
+                {
+                  h: "Growing confidence through personalised support",
+                  d: "Weekly one-to-one sessions helped a shy reader rediscover her voice, her curiosity and her love of stories.",
+                },
+              ].map((s) => (
+                <div
+                  key={s.h}
+                  className="rounded-3xl bg-cream/5 border border-cream/10 p-6 sm:p-8 backdrop-blur-sm"
+                >
+                  <Quote className="w-8 h-8 text-gold mb-4" />
+                  <h3 className="text-xl font-bold">{s.h}</h3>
+                  <p className="mt-3 text-cream/80 leading-relaxed text-sm">{s.d}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Founder */}
         <section id="founder" className="container-px max-w-7xl mx-auto py-16 sm:py-20 lg:py-24">
           <div className="grid lg:grid-cols-[5fr_7fr] gap-12 lg:gap-16 items-center">
@@ -777,7 +826,7 @@ function Home() {
               </h2>
               <p className="mt-6 text-cream/80 text-lg leading-relaxed">
                 Give your child the opportunity to build strong reading skills, greater confidence
-                and a lifelong love for learning. Start with a free 30-minute reading assessment
+                and a lifelong love of reading. Start with a free 30-minute reading assessment
                 today.
               </p>
               <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:justify-center">
@@ -827,8 +876,8 @@ function Home() {
               Let's build confident readers together.
             </p>
             <p className="mt-3 text-sm text-cream/70 leading-relaxed">
-              An international online literacy academy helping children ages 3–14 become confident,
-              capable lifelong readers.
+              Children's reading development and literacy education, taught online for ages 3–14 to
+              help children become confident, capable lifelong readers.
             </p>
           </div>
           <div>
