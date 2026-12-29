@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import {
   GraduationCap, Sparkles, Globe2, Heart, Users, Calendar,
@@ -520,8 +520,8 @@ function Home() {
         <div className="container-px max-w-7xl mx-auto mt-16 pt-8 border-t border-cream/10 flex flex-col sm:flex-row gap-4 justify-between text-xs text-cream/60">
           <p>© 2026 Reita Learning Studio. All rights reserved.</p>
           <div className="flex gap-6">
-            <a href="#" className="hover:text-gold transition">Privacy Policy</a>
-            <a href="#" className="hover:text-gold transition">Terms &amp; Conditions</a>
+            <Link to="/privacy" className="hover:text-gold transition">Privacy Policy</Link>
+            <Link to="/terms" className="hover:text-gold transition">Terms &amp; Conditions</Link>
           </div>
         </div>
       </footer>
