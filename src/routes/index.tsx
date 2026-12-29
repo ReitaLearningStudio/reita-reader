@@ -25,6 +25,11 @@ import heroAsset from "@/assets/hero-readers-1536.webp";
 import founderSmallAsset from "@/assets/founder-640.webp";
 import founderAsset from "@/assets/founder-1122.webp";
 import logoAsset from "@/assets/logo-256.webp";
+import littleLiteracyClubImage from "@/assets/club-little-literacy.webp";
+import soundWordClubImage from "@/assets/club-sound-word.webp";
+import independentReadersClubImage from "@/assets/club-independent-readers.webp";
+import readingExplorersClubImage from "@/assets/club-reading-explorers.webp";
+import fluentReadersClubImage from "@/assets/club-fluent-readers.webp";
 
 const SITE_URL = "https://reitalearningstudio.com";
 const SOCIAL_IMAGE_URL = `${SITE_URL}/reita-social-sharing.jpg`;
@@ -100,6 +105,39 @@ const EMAIL_URL = `mailto:${EMAIL}?subject=${encodeURIComponent(
 )}&body=${encodeURIComponent(
   "Hello Reita Learning Studio,\n\nI'd like to request a free 30-minute reading assessment for my child.\n\nChild's age:\nPreferred days/times:\nAny notes:\n\nThank you!",
 )}`;
+
+const READING_CLUBS = [
+  {
+    name: "Little Literacy Club",
+    level: "Early Literacy",
+    image: littleLiteracyClubImage,
+    alt: "A young child exploring a colourful picture book",
+  },
+  {
+    name: "Sound & Word Club",
+    level: "Emerging Readers",
+    image: soundWordClubImage,
+    alt: "An emerging reader following words in a picture book",
+  },
+  {
+    name: "Independent Readers Club",
+    level: "Early Readers",
+    image: independentReadersClubImage,
+    alt: "An early reader enjoying an illustrated book independently",
+  },
+  {
+    name: "Reading Explorers Club",
+    level: "Developing Readers",
+    image: readingExplorersClubImage,
+    alt: "A developing reader thinking about a chapter book",
+  },
+  {
+    name: "Fluent Readers Club",
+    level: "Fluent and Comprehending Readers",
+    image: fluentReadersClubImage,
+    alt: "A fluent reader making notes while reading a chapter book",
+  },
+];
 
 /* ─────────── Page ─────────── */
 function Home() {
@@ -459,6 +497,87 @@ function Home() {
                 </div>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* Reita Reading Clubs */}
+        <section
+          id="reading-clubs"
+          aria-labelledby="reading-clubs-title"
+          className="bg-forest-soft/30 py-16 sm:py-20 lg:py-24"
+        >
+          <div className="container-px mx-auto max-w-7xl">
+            <div className="mb-10 max-w-2xl sm:mb-12">
+              <p className="text-sm font-semibold uppercase tracking-widest text-gold-deep">
+                Reita Reading Clubs
+              </p>
+              <h2
+                id="reading-clubs-title"
+                className="mt-3 text-4xl font-bold text-forest-deep sm:text-5xl"
+              >
+                A reading club for every stage.
+              </h2>
+              <p className="mt-5 text-lg leading-relaxed text-foreground/75">
+                Small-group online reading pathways, alongside our existing one-to-one lessons.
+              </p>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+              {READING_CLUBS.map((club, index) => (
+                <article
+                  key={club.name}
+                  className={`overflow-hidden rounded-3xl border border-border bg-card shadow-soft lg:col-span-2 ${
+                    index === 3 ? "lg:col-start-2" : ""
+                  } ${
+                    index === 4
+                      ? "sm:col-span-2 sm:mx-auto sm:max-w-[26rem] lg:col-start-4 lg:max-w-none"
+                      : ""
+                  }`}
+                >
+                  <img
+                    src={club.image}
+                    alt={club.alt}
+                    width={960}
+                    height={720}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                  <div className="p-5 sm:p-6">
+                    <h3 className="text-xl font-bold text-forest-deep">{club.name}</h3>
+                    <p className="mt-2 text-sm font-semibold text-gold-deep">{club.level}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div className="mt-8 rounded-3xl border border-border bg-background p-6 sm:p-8">
+              <h3 className="text-2xl font-bold text-forest-deep">How the clubs work</h3>
+              <dl className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+                {[
+                  ["Format", "Online classes"],
+                  ["Group size", "3–4 children"],
+                  ["Session length", "60 minutes"],
+                  ["Learning cycle", "Four weeks"],
+                ].map(([term, detail]) => (
+                  <div key={term} className="rounded-2xl bg-gold-soft/45 p-4">
+                    <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      {term}
+                    </dt>
+                    <dd className="mt-1.5 font-display text-lg font-bold text-forest-deep">
+                      {detail}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-6 flex items-start gap-3 border-t border-border pt-6 text-sm leading-relaxed text-foreground/70">
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-forest" />
+                <span>
+                  <strong className="text-forest-deep">Reading placement:</strong> children are
+                  placed according to their reading assessment and current reading ability.
+                </span>
+              </p>
+            </div>
           </div>
         </section>
 
