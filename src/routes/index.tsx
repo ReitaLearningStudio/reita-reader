@@ -768,6 +768,17 @@ function Home() {
               >
                 <Linkedin className="w-5 h-5" />
               </a>
+              <a
+                href="https://www.tiktok.com/@reitalearningstudi"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TikTok"
+                className="grid h-11 w-11 place-items-center rounded-xl border border-cream/15 hover:bg-gold hover:text-forest-deep hover:border-gold transition"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="w-5 h-5">
+                  <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.68c.27 0 .53.04.77.12V9.66a5.7 5.7 0 0 0-.77-.05 5.73 5.73 0 1 0 5.73 5.73V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.28 4.28 0 0 1-3.29-1.48Z" />
+                </svg>
+              </a>
             </div>
           </div>
         </div>
