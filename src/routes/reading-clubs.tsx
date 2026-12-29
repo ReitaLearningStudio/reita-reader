@@ -24,6 +24,19 @@ const CLUB_FACTS = [
   { term: "Learning cycle", detail: "Four weeks" },
 ];
 
+const CLUB_PRICES = [
+  { region: "Nigeria", price: "₦30,000" },
+  { region: "United Kingdom", price: "£30" },
+  { region: "Europe", price: "€30" },
+];
+
+const MONTHLY_FEE_COVERS = [
+  "Two online classes per week",
+  "60 minutes per class",
+  "Eight classes per four-week cycle",
+  "Small groups of 3–4 children",
+];
+
 function ReadingClubsPage() {
   return (
     <PageShell>
@@ -88,6 +101,28 @@ function ReadingClubsPage() {
               </div>
             ))}
           </dl>
+          <div className="mt-14 border-t border-navy/10 pt-10">
+            <h3 className="text-2xl font-bold text-navy">Introductory launch prices</h3>
+            <dl className="mt-6 grid gap-6 sm:grid-cols-3">
+              {CLUB_PRICES.map((price) => (
+                <div key={price.region}>
+                  <dt className="text-body">{price.region}</dt>
+                  <dd className="mt-1 font-display text-3xl font-bold text-navy sm:text-4xl">
+                    {price.price}
+                    <span className="block font-sans text-base font-normal text-body">
+                      per month
+                    </span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <h3 className="mt-10 text-2xl font-bold text-navy">Your monthly fee covers</h3>
+            <ul className="mt-5 grid list-disc gap-3 pl-5 leading-relaxed text-body sm:grid-cols-2 lg:grid-cols-4">
+              {MONTHLY_FEE_COVERS.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
