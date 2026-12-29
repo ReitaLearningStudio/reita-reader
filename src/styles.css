@@ -34,6 +34,7 @@
   --color-forest-deep: var(--forest-deep);
   --color-forest-soft: var(--forest-soft);
   --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
   --color-gold-soft: var(--gold-soft);
   --color-cream: var(--cream);
   --color-ink: var(--ink);
@@ -51,9 +52,10 @@
   --forest: oklch(0.36 0.07 158);
   --forest-soft: oklch(0.94 0.025 155);
   --gold: oklch(0.78 0.13 78);
+  --gold-deep: oklch(0.53 0.12 75);
   --gold-soft: oklch(0.96 0.05 85);
   --cream: oklch(0.985 0.012 85);
-  --ink: oklch(0.20 0.015 150);
+  --ink: oklch(0.2 0.015 150);
 
   --background: oklch(1 0 0);
   --foreground: var(--ink);
@@ -83,15 +85,28 @@
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
-  html { scroll-behavior: smooth; }
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3, h4 {
+  :where(a, button, input, textarea, select):focus-visible {
+    outline: 3px solid var(--color-forest);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px var(--color-cream);
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
     line-height: 1.05;
@@ -103,13 +118,64 @@
 }
 
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
-.animate-fade-up { animation: fade-up 0.8s ease-out both; }
+.animate-fade-up {
+  animation: fade-up 0.8s ease-out both;
+}
 
 @keyframes float-soft {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-10px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
 }
-.animate-float { animation: float-soft 6s ease-in-out infinite; }
+.animate-float {
+  animation: float-soft 6s ease-in-out infinite;
+}
+
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: var(--color-forest-deep);
+  color: var(--color-cream);
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+  .animate-fade-up,
+  .animate-float {
+    animation: none;
+  }
+}
