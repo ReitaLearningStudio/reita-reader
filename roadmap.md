@@ -11,5 +11,9 @@
 - [x] Verify club content, image loading and layouts on desktop, tablet and phone.
 - [x] Replace the first three Reading Club photographs and verify the section on desktop, tablet and phone.
 - [x] Content and consistency audit: positioning, success stories restored, statistics, clubs, booking and links verified.
-- [ ] Waiting for owner: approved legal pages.
-- [ ] Owner review and explicit approval before any publication, Netlify deployment, DNS or hosting change.
+- [x] Approved legal pages finalised.
+- [x] Full redesign: new palette, typography and shared design system.
+- [x] Full redesign: one coordinated illustration set, recoloured logo and sharing image.
+- [x] Full redesign: every homepage section, navigation, footer, legal page styling and error pages.
+- [x] Full redesign: check links, WhatsApp, contrast and layouts on desktop, tablet and phone.
+- [ ] Waiting for owner: review the redesign, then publish on Lovable first and deploy the same version through Netlify.

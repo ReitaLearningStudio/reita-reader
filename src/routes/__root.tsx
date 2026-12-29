@@ -10,7 +10,6 @@ import {
 import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import logoAsset from "../assets/logo-256.webp";
 
 function NotFoundComponent() {
   return (
@@ -24,7 +23,7 @@ function NotFoundComponent() {
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-6 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
           >
             Go home
           </Link>
@@ -45,6 +44,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "Online reading and literacy education for children aged 3–14: phonics, fluency, comprehension and spelling. Book a free 30-minute reading assessment.",
       },
+      { name: "theme-color", content: "#fff2e8" },
       { name: "author", content: "Reita Learning Studio" },
       {
         property: "og:title",
@@ -59,12 +59,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary" },
     ],
     links: [
-      { rel: "icon", href: logoAsset, type: "image/webp" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,600;0,700;0,800;1,700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800&family=Lexend:wght@400;500;600;700&display=swap",
       },
       { rel: "stylesheet", href: appCss },
     ],

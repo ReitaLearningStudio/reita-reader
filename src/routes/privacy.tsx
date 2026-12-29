@@ -119,7 +119,7 @@ function PrivacyPolicyPage() {
             href="https://lovable.dev/privacy"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-forest underline"
+            className="font-semibold text-navy underline"
           >
             Lovable's privacy policy
           </a>{" "}
@@ -175,7 +175,7 @@ function PrivacyPolicyPage() {
           For privacy questions or requests, email{" "}
           <a
             href="mailto:ReitaLearningStudio@gmail.com"
-            className="font-semibold text-forest underline"
+            className="font-semibold text-navy underline"
           >
             ReitaLearningStudio@gmail.com
           </a>{" "}
@@ -184,7 +184,7 @@ function PrivacyPolicyPage() {
             href="https://wa.me/2347045928232"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-forest underline"
+            className="font-semibold text-navy underline"
           >
             +234 704 5928 232
           </a>

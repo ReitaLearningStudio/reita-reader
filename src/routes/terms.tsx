@@ -154,7 +154,7 @@ function TermsPage() {
           they were last updated. Questions about services, bookings or these terms can be sent to{" "}
           <a
             href="mailto:ReitaLearningStudio@gmail.com"
-            className="font-semibold text-forest underline"
+            className="font-semibold text-navy underline"
           >
             ReitaLearningStudio@gmail.com
           </a>{" "}
@@ -163,7 +163,7 @@ function TermsPage() {
             href="https://wa.me/2347045928232"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-forest underline"
+            className="font-semibold text-navy underline"
           >
             +234 704 5928 232
           </a>
