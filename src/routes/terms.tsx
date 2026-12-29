@@ -41,9 +41,10 @@ function TermsPage() {
         </ul>
       </LegalSection>
 
-      <LegalSection title="4. Bookings">
-        <p>Parents can enquire about lessons or a free assessment through the website's WhatsApp and email links. A booking should be treated as confirmed only after Reita Learning Studio has confirmed the service, date, time and other relevant details directly with the parent.</p>
-        <p>The scope, duration and confirmation process for the free assessment must be confirmed by the owner before the final terms are published.</p>
+      <LegalSection title="4. Bookings and free assessments">
+        <p>Parents first submit an assessment request through the website's WhatsApp or email links. Reita Learning Studio then contacts the parent to discuss and agree on a suitable date and time. A booking is confirmed only once both parties have agreed on the scheduled time; submitting a request does not automatically confirm a booking.</p>
+        <p>The free reading assessment lasts 30 minutes and is tailored to the child's age, learning level and current reading ability. Depending on the child's level, it primarily covers phonics and letter sounds, reading comprehension, and writing, including spelling, sentence construction and general writing ability.</p>
+        <p>The assessment identifies the child's current strengths, areas of difficulty and learning needs so that Reita Learning Studio can recommend the most appropriate learning support.</p>
       </LegalSection>
 
       <LegalSection title="5. Payments">
@@ -88,7 +89,6 @@ function TermsPage() {
 
       <LegalSection title="Owner review notes before publication">
         <ul className="list-disc space-y-2 pl-5">
-          <li>Confirm the free assessment's scope, duration and booking confirmation process.</li>
           <li>Confirm prices, payment methods, payment deadlines and any deposit requirements.</li>
           <li>Confirm cancellation notice periods, rescheduling rules, credits and refund arrangements.</li>
           <li>Add the final effective date after the owner has reviewed and approved the document.</li>
