@@ -7,7 +7,7 @@ const FILES = import.meta.glob<string>("/src/assets/photos/*.webp", {
 });
 
 const SIZES = {
-  "sisters-reading": [1200, 1053],
+  "friends-reading": [1200, 1200],
   "online-lesson": [1200, 800],
   "online-teacher": [1200, 800],
   "small-group": [1200, 818],

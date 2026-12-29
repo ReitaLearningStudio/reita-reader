@@ -127,6 +127,16 @@ function Home() {
 function Hero() {
   return (
     <section className="relative">
+      <div className="container-px mx-auto max-w-[88rem] pt-6">
+        <div className="flex flex-col gap-x-10 gap-y-2 rounded-[2rem] bg-pink px-6 py-5 text-navy sm:px-8 lg:flex-row lg:items-center lg:justify-between">
+          <p className="font-display text-3xl leading-tight font-extrabold text-balance sm:text-4xl xl:text-5xl">
+            REITA – THE WORLD OF READING
+          </p>
+          <p className="text-lg leading-snug font-semibold text-balance lg:max-w-64">
+            Where every child discovers the joy of reading.
+          </p>
+        </div>
+      </div>
       <div className="container-px mx-auto grid max-w-[88rem] items-center gap-10 pt-8 pb-20 sm:pb-24 md:grid-cols-[11fr_10fr] md:gap-10 lg:gap-12 lg:pt-12 lg:pb-32">
         <div>
           <p className="font-semibold text-navy">
@@ -163,8 +173,8 @@ function Hero() {
             className="absolute -inset-x-3 top-6 -bottom-4 rounded-[44%_56%_48%_52%/52%_46%_54%_48%] bg-sky sm:-inset-x-5"
           />
           <Photo
-            name="sisters-reading"
-            alt="Two girls on a garden bench smiling over a picture book"
+            name="friends-reading"
+            alt="Three children, one Black African, one Asian and one European, smiling over a picture book in a library"
             sizes="(min-width: 1408px) 620px, (min-width: 768px) 46vw, 90vw"
             priority
             className="relative aspect-square rounded-[56%_44%_46%_54%/48%_54%_46%_52%]"

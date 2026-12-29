@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { SectionHeading, buttonClass } from "@/components/brand";
+import { BookButton, SectionHeading, buttonClass } from "@/components/brand";
 import { CloudBuddy, PencilBuddy } from "@/components/doodles";
 import { PageHero, PageShell } from "@/components/page-shell";
 import { Photo } from "@/components/photo";
@@ -68,7 +68,8 @@ function ReadingClubsPage() {
                   {club.level}
                 </p>
                 <h3 className="mt-3 text-2xl font-bold text-navy">{club.name}</h3>
-                <p className="mt-1.5 leading-relaxed text-body">{club.text}</p>
+                <p className="mt-1.5 mb-5 leading-relaxed text-body">{club.text}</p>
+                <BookButton className="mt-auto w-full gap-2 px-3 text-sm uppercase sm:px-2" />
               </div>
             </li>
           ))}
