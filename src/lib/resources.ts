@@ -1,4 +1,5 @@
 import { DOWNLOADS } from "@/lib/explores/library";
+import type { Download } from "@/lib/explores/types";
 import { GUIDE_CATEGORIES } from "@/lib/parents-corner";
 
 /*
@@ -14,6 +15,11 @@ export const RESOURCE_CATEGORIES = [
   { slug: "printables", label: "Printable learning materials" },
   { slug: "parent-guides", label: "Parent reading guides" },
   { slug: "trackers", label: "Reading trackers" },
+  { slug: "reading-stories", label: "PDF reading stories" },
+  { slug: "comprehension-passages", label: "Reading comprehension passages" },
+  { slug: "comprehension-packs", label: "Reading comprehension packs" },
+  { slug: "word-building", label: "Word-building activities" },
+  { slug: "vocabulary-worksheets", label: "Vocabulary worksheets" },
   { slug: "downloads", label: "Downloadable literacy resources" },
 ] as const;
 
@@ -40,8 +46,12 @@ type AgeSlug = (typeof AGE_GROUPS)[number]["slug"];
 type SkillSlug = (typeof READING_SKILLS)[number]["slug"];
 
 export type Resource = {
+  /* Set for PDFs shared with Reita Explores. */
+  slug?: string;
   title: string;
   text: string;
+  /* Shown instead of the age groups when the owner typed her own. */
+  agesText?: string;
   categories: CategorySlug[];
   ages: AgeSlug[];
   skills: SkillSlug[];
@@ -65,7 +75,8 @@ const GUIDE_SKILLS: Record<string, SkillSlug[]> = {
 /* Reita Explores PDFs, listed here with this library's own filters. */
 const pack = (slug: string, filters: Pick<Resource, "categories" | "ages" | "skills" | "page">) =>
   DOWNLOADS.filter((item) => item.slug === slug).map(
-    ({ title, text, file, pages, preview }): Resource => ({
+    ({ slug, title, text, file, pages, preview }): Resource => ({
+      slug,
       title,
       text,
       file,
@@ -110,17 +121,17 @@ export const RESOURCES: Resource[] = [
     skills: ["phonological-awareness", "decoding"],
   }),
   ...pack("cvc-word-building", {
-    categories: ["phonics-worksheets", "printables", "free", "downloads"],
+    categories: ["phonics-worksheets", "word-building", "printables", "free", "downloads"],
     ages: ["3-5", "6-8"],
     skills: ["decoding", "spelling"],
   }),
   ...pack("vocabulary-adventures", {
-    categories: ["activity-packs", "free", "downloads"],
+    categories: ["activity-packs", "vocabulary-worksheets", "free", "downloads"],
     ages: ["6-8", "9-11"],
     skills: ["vocabulary"],
   }),
   ...pack("read-and-understand", {
-    categories: ["activity-packs", "free", "downloads"],
+    categories: ["activity-packs", "comprehension-packs", "free", "downloads"],
     ages: ["6-8", "9-11", "12-14"],
     skills: ["comprehension"],
   }),
@@ -161,8 +172,67 @@ export const RESOURCES: Resource[] = [
 
 export type ResourceFilters = { category?: string; age?: string; skill?: string };
 
-export function filterResources({ category, age, skill }: ResourceFilters) {
-  return RESOURCES.filter(
+const TYPE_SKILLS: Record<NonNullable<Download["type"]>, SkillSlug[]> = {
+  "reading-stories": ["fluency", "comprehension"],
+  "comprehension-passages": ["comprehension"],
+  "comprehension-packs": ["comprehension"],
+  "phonics-worksheets": ["phonics"],
+  "word-building": ["decoding", "spelling"],
+  "vocabulary-worksheets": ["vocabulary"],
+  downloads: [],
+};
+
+/* "Ages 5–8" covers 3–5 and 6–8; words without numbers cover every age. */
+export function ageGroups(text: string): AgeSlug[] {
+  const [from, to = from] = (text.match(/\d+/g) ?? []).map(Number);
+  if (from === undefined || to === undefined) return ALL_AGES;
+  const found = ALL_AGES.filter((slug) => {
+    const [low = 0, high = 0] = slug.split("-").map(Number);
+    return low <= to && high >= from;
+  });
+  return found.length ? found : ALL_AGES;
+}
+
+/* The library with the owner's uploads: new PDFs come first, changed ones stay in place. */
+export function withUploads(uploads: Download[]): Resource[] {
+  const change = ({ slug, title, text, file, pages, preview }: Download) => ({
+    slug,
+    title,
+    text,
+    file,
+    access: "free" as const,
+    ...(pages ? { pages } : {}),
+    ...(preview ? { preview } : {}),
+  });
+  const listed = new Set(RESOURCES.map((item) => item.slug));
+  const added = uploads
+    .filter((item) => !listed.has(item.slug))
+    .map((item): Resource => {
+      const type = item.type ?? "downloads";
+      return {
+        ...change(item),
+        agesText: item.ages,
+        categories: [...new Set<CategorySlug>([type, "free", "downloads"])],
+        ages: ageGroups(item.ages),
+        skills: TYPE_SKILLS[type],
+      };
+    });
+  return [
+    ...added.reverse(),
+    ...RESOURCES.map((item) => {
+      const own = uploads.find((upload) => upload.slug === item.slug);
+      if (!own) return item;
+      const { pages: _pages, preview: _preview, ...rest } = item;
+      return { ...rest, ...change(own) };
+    }),
+  ];
+}
+
+export function filterResources(
+  { category, age, skill }: ResourceFilters,
+  resources: Resource[] = RESOURCES,
+) {
+  return resources.filter(
     (item) =>
       (!category || item.categories.some((slug) => slug === category)) &&
       (!age || item.ages.some((slug) => slug === age)) &&

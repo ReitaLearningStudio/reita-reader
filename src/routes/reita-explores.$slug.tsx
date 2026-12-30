@@ -6,11 +6,19 @@ import {
   DownloadCard,
   StoryFeature,
   VideoCard,
+  VideoSpace,
 } from "@/components/explores/cards";
 import { ExploresIntro, ExploresMissing } from "@/components/explores/page-parts";
 import { SoundExplorer } from "@/components/explores/sound-explorer";
 import { PageShell } from "@/components/page-shell";
-import { AREAS, LEVELS, OLD_PAGES, VIDEO_TOPICS } from "@/lib/explores/areas";
+import {
+  AREAS,
+  LEVELS,
+  OLD_PAGES,
+  STORY_SPACES,
+  VIDEO_TOPICS,
+  fillSpaces,
+} from "@/lib/explores/areas";
 import { library, loadStudio } from "@/lib/explores/content";
 import type { Activity } from "@/lib/explores/types";
 import { pageHead } from "@/lib/page-head";
@@ -52,7 +60,14 @@ function AreaPage() {
   const topics = features.map((item) => item.id);
   const areaDownloads = downloads.filter((item) => topics.includes(item.topic));
   const videoTopics = VIDEO_TOPICS.filter((topic) => topic.area === slug).map((t) => t.slug);
-  const areaVideos = videos.filter((video) => videoTopics.includes(video.topic));
+  /* Video stories have their own section below. */
+  const areaVideos = videos.filter(
+    (video) => videoTopics.includes(video.topic) && video.topic !== "stories",
+  );
+  const videoStories = fillSpaces(
+    STORY_SPACES,
+    videos.filter((video) => video.topic === "stories"),
+  );
 
   return (
     <PageShell>
@@ -79,6 +94,25 @@ function AreaPage() {
             {stories.map((story) => (
               <StoryFeature key={story.slug} story={story} watch />
             ))}
+          </div>
+          <div id="video-stories" className="mt-16 scroll-mt-20">
+            <SectionHeading title="Video Stories" />
+            <ul className="mt-9 grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {videoStories.others.map((video) => (
+                <li key={video.slug}>
+                  <VideoCard video={video} />
+                </li>
+              ))}
+              {videoStories.spaces.map((video, index) => (
+                <li key={index}>
+                  {video ? (
+                    <VideoCard video={video} />
+                  ) : (
+                    <VideoSpace title={`Video Story ${index + 1}`} />
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       ) : null}

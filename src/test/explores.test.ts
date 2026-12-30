@@ -1,10 +1,15 @@
-import { describe, expect, test } from "bun:test";
+import { FOUNDER_SPACES, STORY_SPACES, fillSpaces } from "@/lib/explores/areas";
+import { describe, expect, mock, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import { ACTIVITIES } from "@/lib/explores/activities";
 import { isBuilt, mix, mixTiles } from "@/lib/explores/play";
 import { ALL_SOUNDS } from "@/lib/explores/sounds";
 import { activitySchema, type Question } from "@/lib/explores/types";
 import { checkDraft, youtubeId } from "@/lib/studio";
+
+/* The real module gathers its pictures with a Vite-only call. */
+mock.module("@/lib/explores/library", () => ({ DOWNLOADS: [] }));
+const { RESOURCES, filterResources, withUploads } = await import("@/lib/resources");
 
 const picture = (name: string) => existsSync(`src/assets/explores/pictures/${name}.webp`);
 const recording = (name: string) => existsSync(`public/audio/words/${name}.mp3`);
@@ -98,4 +103,39 @@ test("every PDF in the library exists and is a real PDF", () => {
     expect(
       readFileSync(`public/downloads/reita-explores-${slug}.pdf`).subarray(0, 5).toString(),
     ).toBe("%PDF-");
+});
+
+test("kept spaces: five founder videos, four video stories, extra stories follow", () => {
+  expect(FOUNDER_SPACES.length).toBe(5);
+  expect(STORY_SPACES.length).toBe(4);
+  const { spaces, others } = fillSpaces(STORY_SPACES, [
+    { slug: "a-fifth-story" },
+    { slug: "video-story-2" },
+  ]);
+  expect(spaces.map((item) => item?.slug)).toEqual([
+    undefined,
+    "video-story-2",
+    undefined,
+    undefined,
+  ]);
+  expect(others.map((item) => item.slug)).toEqual(["a-fifth-story"]);
+});
+
+test("an uploaded PDF joins Literacy Resources under its type and age", () => {
+  const all = withUploads([
+    {
+      slug: "the-brave-kite",
+      title: "The Brave Kite",
+      text: "",
+      topic: "comprehension",
+      type: "reading-stories",
+      file: "x.pdf",
+      ages: "Ages 6–8",
+    },
+  ]);
+  const titles = (filters: object) => filterResources(filters, all).map((item) => item.title);
+  expect(titles({ category: "reading-stories" })).toEqual(["The Brave Kite"]);
+  expect(titles({ age: "6-8" })).toContain("The Brave Kite");
+  expect(titles({ age: "12-14" })).not.toContain("The Brave Kite");
+  expect(all.length).toBe(RESOURCES.length + 1);
 });

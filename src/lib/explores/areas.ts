@@ -143,6 +143,27 @@ export const VIDEO_TOPICS: {
   },
 ];
 
+/*
+ * Places kept for the owner's own videos, filled in the Studio. The slug is the place, so a
+ * replaced video keeps its web address. Titles are only suggestions in the Studio.
+ */
+export const FOUNDER_SPACES = [
+  { slug: "founder-video-1", title: "Why Reading Matters" },
+  { slug: "founder-video-2", title: "Is Your Child a Fluent Reader?" },
+  { slug: "founder-video-3", title: "Screen Time and Children – Why Balance Matters" },
+  { slug: "founder-video-4", title: "Why Is Your Child Struggling with Spelling?" },
+  { slug: "founder-video-5", title: "" },
+];
+export const STORY_SPACES = [1, 2, 3, 4].map((n) => ({ slug: `video-story-${n}`, title: "" }));
+
+/* Puts videos in their places; `null` is a place still empty. Any others follow. */
+export function fillSpaces<T extends { slug: string }>(spaces: { slug: string }[], items: T[]) {
+  return {
+    spaces: spaces.map((space) => items.find((item) => item.slug === space.slug) ?? null),
+    others: items.filter((item) => !spaces.some((space) => space.slug === item.slug)),
+  };
+}
+
 export const TOPIC_LABELS: Record<ActivityTopic | Download["topic"] | Video["topic"], string> = {
   phonics: "Phonics and Letter Sounds",
   "word-building": "Word Building",

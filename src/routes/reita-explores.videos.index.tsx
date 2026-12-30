@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { textLinkClass } from "@/components/brand";
-import { VideoCard } from "@/components/explores/cards";
+import { VideoCard, VideoSpace } from "@/components/explores/cards";
 import { ExploresIntro } from "@/components/explores/page-parts";
 import { PageShell } from "@/components/page-shell";
-import { VIDEO_TOPICS } from "@/lib/explores/areas";
+import { FOUNDER_SPACES, VIDEO_TOPICS, fillSpaces } from "@/lib/explores/areas";
 import { library, loadStudio } from "@/lib/explores/content";
 import { pageHead } from "@/lib/page-head";
 
@@ -17,9 +17,6 @@ export const Route = createFileRoute("/reita-explores/videos/")({
     ),
   component: VideoLibraryPage,
 });
-
-/* Spaces held for the owner's own recordings. */
-const FOUNDER_SPACES = 2;
 
 function VideoLibraryPage() {
   const { videos } = library(Route.useLoaderData());
@@ -43,8 +40,10 @@ function VideoLibraryPage() {
       </ExploresIntro>
       <div className="container-px mx-auto max-w-7xl py-12 sm:py-16">
         {shelves.map((shelf) => {
-          const spaces =
-            shelf.slug === "founder" ? Math.max(0, FOUNDER_SPACES - shelf.videos.length) : 0;
+          const { spaces, others } = fillSpaces(
+            shelf.slug === "founder" ? FOUNDER_SPACES : [],
+            shelf.videos,
+          );
           return (
             <section
               key={shelf.slug}
@@ -73,25 +72,20 @@ function VideoLibraryPage() {
                   ) : null
                 ) : null}
               </div>
-              {shelf.videos.length + spaces > 0 ? (
+              {spaces.length + others.length > 0 ? (
                 <ul className="mt-7 grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-                  {shelf.videos.map((video) => (
-                    <li key={video.slug}>
-                      <VideoCard video={video} />
+                  {spaces.map((video, index) => (
+                    <li key={index}>
+                      {video ? (
+                        <VideoCard video={video} />
+                      ) : (
+                        <VideoSpace title={`Founder Video ${index + 1}`} />
+                      )}
                     </li>
                   ))}
-                  {Array.from({ length: spaces }, (_, index) => (
-                    <li
-                      key={index}
-                      className="flex aspect-video flex-col justify-between rounded-md border border-navy bg-navy p-5 text-white"
-                    >
-                      <span className="font-display text-2xl">
-                        Founder Video {shelf.videos.length + index + 1}
-                      </span>
-                      <span className="flex justify-between text-sm font-semibold">
-                        <span>Reita Explores</span>
-                        <span className="text-butter">Coming soon</span>
-                      </span>
+                  {others.map((video) => (
+                    <li key={video.slug}>
+                      <VideoCard video={video} />
                     </li>
                   ))}
                 </ul>

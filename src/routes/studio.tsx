@@ -9,6 +9,7 @@ import { StoryReader } from "@/components/explores/story-reader";
 import { BLANKS, ContentForm } from "@/components/studio/content-form";
 import { PasswordForm, SignIn } from "@/components/studio/sign-in";
 import { supabase } from "@/integrations/supabase/client";
+import { FOUNDER_SPACES, STORY_SPACES, fillSpaces } from "@/lib/explores/areas";
 import { library, openStored } from "@/lib/explores/content";
 import type { Kind, Question, Story } from "@/lib/explores/types";
 import { checkDraft, deleteContent, listContent, saveContent, type Draft } from "@/lib/studio";
@@ -90,7 +91,7 @@ const KINDS: { kind: Kind; label: string; one: string; help: string }[] = [
     kind: "video",
     label: "Videos",
     one: "video",
-    help: "Upload a video or paste a YouTube link. Choose “Founder Videos” for your own two.",
+    help: "Open a space to add its video. Use the button for videos on any other topic.",
   },
   {
     kind: "story",
@@ -100,9 +101,9 @@ const KINDS: { kind: Kind; label: string; one: string; help: string }[] = [
   },
   {
     kind: "download",
-    label: "PDFs",
+    label: "PDF resources",
     one: "PDF",
-    help: "Upload a worksheet or learning pack.",
+    help: "Reading stories, comprehension, worksheets and learning packs. They appear in Literacy Resources and Reita Explores.",
   },
   {
     kind: "activity",
@@ -127,6 +128,10 @@ function Manager() {
   if (draft) return <Editor key={draft.id} start={draft} onClose={() => setDraft(undefined)} />;
 
   const mine = (content.data ?? []).filter((item) => item.kind === kind);
+  const founder = fillSpaces(FOUNDER_SPACES, mine);
+  const stories = fillSpaces(STORY_SPACES, founder.others);
+  const isStory = (item: Draft) => item.data["topic"] === "stories";
+  const others = kind === "video" ? stories.others.filter((item) => !isStory(item)) : mine;
   const builtIn = {
     activity: library().activities,
     story: library().stories,
@@ -135,7 +140,7 @@ function Manager() {
     sound: [],
   }[kind].filter((item) => !mine.some((own) => own.slug === item.slug));
 
-  const start = (from?: { slug: string; title: string }) => {
+  const start = (from?: Record<string, unknown>) => {
     const { slug = "", title = "", ...data } = from ?? BLANKS[kind]();
     const first = kind === "sound" ? "a" : String(slug);
     setDraft({
@@ -148,6 +153,16 @@ function Manager() {
       saved: false,
     });
   };
+
+  const spaceRow = (label: string, item: Draft | null, open: () => void) => (
+    <Row
+      key={label}
+      title={item?.title ? `${label}: ${item.title}` : label}
+      note={!item ? "Empty" : item.published ? "On the website" : "Draft, not on the website"}
+      action={item ? "Edit" : "Upload"}
+      onClick={item ? () => setDraft(item) : open}
+    />
+  );
 
   return (
     <>
@@ -165,6 +180,43 @@ function Manager() {
         ))}
       </div>
       <p className="mt-6 text-lg text-body">{tab.help}</p>
+      {kind === "video" && content.isSuccess ? (
+        <>
+          <h2 className="mt-8 text-2xl text-navy">Founder Videos</h2>
+          <ul className="mt-3 border-t border-rule">
+            {FOUNDER_SPACES.map((space, index) =>
+              spaceRow(`Founder Video ${index + 1}`, founder.spaces[index] ?? null, () =>
+                start({ ...space, text: "", topic: "founder" }),
+              ),
+            )}
+          </ul>
+          <h2 className="mt-10 text-2xl text-navy">Video Stories</h2>
+          <ul className="mt-3 border-t border-rule">
+            {STORY_SPACES.map((space, index) =>
+              spaceRow(`Video Story ${index + 1}`, stories.spaces[index] ?? null, () =>
+                start({ ...space, text: "", topic: "stories" }),
+              ),
+            )}
+            {stories.others.filter(isStory).map((item) => (
+              <Row
+                key={item.id}
+                title={item.title}
+                note={item.published ? "On the website" : "Draft, not on the website"}
+                action="Edit"
+                onClick={() => setDraft(item)}
+              />
+            ))}
+          </ul>
+          <button
+            type="button"
+            className={buttonClass("outline", "mt-5")}
+            onClick={() => start({ text: "", topic: "stories" })}
+          >
+            Add another video story
+          </button>
+          <h2 className="mt-10 text-2xl text-navy">Other videos</h2>
+        </>
+      ) : null}
       <button type="button" className={buttonClass("navy", "mt-5")} onClick={() => start()}>
         Add a new {tab.one}
       </button>
@@ -179,9 +231,9 @@ function Manager() {
             Try again
           </button>
         </p>
-      ) : mine.length ? (
+      ) : others.length ? (
         <ul className="mt-3 border-t border-rule">
-          {mine.map((item) => (
+          {others.map((item) => (
             <Row
               key={item.id}
               title={item.title}
@@ -318,6 +370,7 @@ function Editor({ start, onClose }: { start: Draft; onClose: () => void }) {
       <div className="mt-8 grid gap-7">
         <ContentForm
           draft={draft}
+          fixedTopic={draft.data["topic"] === "founder" || draft.data["topic"] === "stories"}
           onChange={(next) => {
             setDraft(next);
             setChanged(true);

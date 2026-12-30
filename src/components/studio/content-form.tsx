@@ -1,8 +1,14 @@
+import { useServerFn } from "@tanstack/react-start";
+import { useRef, useState } from "react";
+import { buttonClass } from "@/components/brand";
 import { FileField, ListField, SelectField, TextField } from "@/components/studio/fields";
 import { LEVELS, TOPIC_LABELS, VIDEO_TOPICS } from "@/lib/explores/areas";
 import { ALL_SOUNDS } from "@/lib/explores/sounds";
 import type { Kind } from "@/lib/explores/types";
-import { youtubeId, type Draft } from "@/lib/studio";
+import { openStored } from "@/lib/explores/content";
+import { AUTO_COVER, pdfCover, videoCover, videoSound } from "@/lib/studio-media";
+import { uploadFile, youtubeId, type Draft } from "@/lib/studio";
+import { describeVideo } from "@/lib/video-description.functions";
 
 /* Drafts are loose while being typed; checkDraft holds them to the real shapes on save. */
 type Loose = Record<string, unknown>;
@@ -27,10 +33,31 @@ export const BLANKS: Record<Kind, () => Loose> = {
     questions: [blankQuestion()],
   }),
   story: () => ({ text: "", ages: "Ages 5–9", pages: [{ text: "" }], words: [], questions: [] }),
-  download: () => ({ text: "", topic: "phonics", file: "", ages: "Ages 5–8" }),
+  download: () => ({
+    text: "",
+    topic: "comprehension",
+    type: "reading-stories",
+    file: "",
+    ages: "Ages 5–8",
+  }),
   video: () => ({ text: "", topic: "phonics" }),
   sound: () => ({ audio: "" }),
 };
+
+/* The type of PDF also decides which Reita Explores area lists it. */
+const PDF_CHOICES = [
+  { value: "reading-stories", label: "PDF reading story", topic: "comprehension" },
+  {
+    value: "comprehension-passages",
+    label: "Reading comprehension passage",
+    topic: "comprehension",
+  },
+  { value: "comprehension-packs", label: "Reading comprehension pack", topic: "comprehension" },
+  { value: "phonics-worksheets", label: "Phonics worksheet", topic: "phonics" },
+  { value: "word-building", label: "Word-building activity", topic: "word-building" },
+  { value: "vocabulary-worksheets", label: "Vocabulary worksheet", topic: "vocabulary" },
+  { value: "downloads", label: "Other literacy material", topic: "literacy" },
+];
 
 const topics = (keys: (keyof typeof TOPIC_LABELS)[]) =>
   keys.map((value) => ({ value, label: TOPIC_LABELS[value] }));
@@ -38,13 +65,32 @@ const topics = (keys: (keyof typeof TOPIC_LABELS)[]) =>
 export function ContentForm({
   draft,
   onChange,
+  fixedTopic = false,
 }: {
   draft: Draft;
   onChange: (draft: Draft) => void;
+  /* A kept space already says where the video appears. */
+  fixedTopic?: boolean;
 }) {
   const { data, id } = draft;
-  const set = (key: string, value: unknown) =>
-    onChange({ ...draft, data: { ...data, [key]: value } });
+  /* Uploads finish long after they start, so they add to the newest draft, not the one they began with. */
+  const latest = useRef(draft);
+  latest.current = draft;
+  const merge = (values: Loose) => {
+    latest.current = { ...latest.current, data: { ...latest.current.data, ...values } };
+    onChange(latest.current);
+  };
+  const set = (key: string, value: unknown) => merge({ [key]: value });
+  /* Makes a cover, unless the owner chose her own. */
+  const addCover = async (key: "thumbnail" | "preview", make: () => Promise<File>) => {
+    const own = str(latest.current.data[key]);
+    if (own && !own.includes(AUTO_COVER)) return;
+    try {
+      set(key, await uploadFile(id, await make(), () => {}));
+    } catch (error) {
+      console.error("No cover could be made", error);
+    }
+  };
   const field = (key: string, label: string, more: { hint?: string; multiline?: boolean } = {}) => (
     <TextField
       label={label}
@@ -85,22 +131,30 @@ export function ContentForm({
         value={draft.title}
         onChange={(title) => onChange({ ...draft, title })}
       />
-      {field("text", "Short description", { hint: "One sentence, shown on the card." })}
+      {draft.kind === "video"
+        ? null
+        : field("text", "Short description", { hint: "One sentence, shown on the card." })}
 
       {draft.kind === "video" ? (
         <>
-          <SelectField
-            label="Where should it appear?"
-            value={str(data["topic"])}
-            options={VIDEO_TOPICS.map((topic) => ({ value: topic.slug, label: topic.title }))}
-            onChange={(value) => set("topic", value)}
-          />
+          {fixedTopic ? null : (
+            <SelectField
+              label="Where should it appear?"
+              value={str(data["topic"])}
+              options={VIDEO_TOPICS.filter((topic) => topic.slug !== "founder").map((topic) => ({
+                value: topic.slug,
+                label: topic.title,
+              }))}
+              onChange={(value) => set("topic", value)}
+            />
+          )}
           <FileField
             label="Video file"
             kind="video"
             contentId={id}
             value={str(data["file"])}
             onChange={(value) => set("file", value)}
+            onFile={(file) => void addCover("thumbnail", () => videoCover(file))}
             hint="MP4 plays on every phone and computer. Up to 500 MB."
           />
           <TextField
@@ -115,24 +169,37 @@ export function ContentForm({
             contentId={id}
             value={str(data["thumbnail"])}
             onChange={(value) => set("thumbnail", value)}
-            hint="A wide picture, 1280 × 720. The Reita Explores name is added for you."
+            hint="Made from your video when you upload it. You can replace it with a wide picture, 1280 × 720."
           />
+          {str(data["file"]) || str(data["youtubeId"])
+            ? field("text", "Short description", {
+                hint: "One or two sentences. You can change it at any time.",
+                multiline: true,
+              })
+            : null}
+          {str(data["file"]) ? (
+            <DescribeButton
+              file={str(data["file"])}
+              title={draft.title}
+              onText={(text) => set("text", text)}
+            />
+          ) : null}
         </>
       ) : null}
 
       {draft.kind === "download" ? (
         <>
           <SelectField
-            label="Topic"
-            value={str(data["topic"])}
-            options={topics([
-              "phonics",
-              "word-building",
-              "vocabulary",
-              "comprehension",
-              "literacy",
-            ])}
-            onChange={(value) => set("topic", value)}
+            label="Type of material"
+            value={
+              str(data["type"]) ||
+              (PDF_CHOICES.filter((item) => item.topic === data["topic"]).at(-1)?.value ??
+                "downloads")
+            }
+            options={PDF_CHOICES}
+            onChange={(type) =>
+              merge({ type, topic: PDF_CHOICES.find((item) => item.value === type)?.topic })
+            }
           />
           {field("ages", "Ages")}
           <FileField
@@ -141,6 +208,13 @@ export function ContentForm({
             contentId={id}
             value={str(data["file"])}
             onChange={(value) => set("file", value)}
+            onFile={(file) =>
+              void addCover("preview", async () => {
+                const { cover, pages } = await pdfCover(file);
+                set("pages", pages);
+                return cover;
+              })
+            }
           />
           <FileField
             label="Preview picture"
@@ -148,7 +222,7 @@ export function ContentForm({
             contentId={id}
             value={str(data["preview"])}
             onChange={(value) => set("preview", value)}
-            hint="A picture of the first page. Without one, the title is shown."
+            hint="Made from the first page when you upload the PDF. You can replace it."
           />
         </>
       ) : null}
@@ -265,6 +339,63 @@ export function ContentForm({
         </>
       ) : null}
     </>
+  );
+}
+
+/* Suggests a description from what is said in the video; the owner checks it before saving. */
+function DescribeButton({
+  file,
+  title,
+  onText,
+}: {
+  file: string;
+  title: string;
+  onText: (text: string) => void;
+}) {
+  const describe = useServerFn(describeVideo);
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState("");
+
+  const write = async () => {
+    setBusy(true);
+    setNote("Listening to your video. This can take a minute.");
+    try {
+      const response = await fetch(await openStored(file));
+      if (!response.ok) throw new Error("The video could not be opened");
+      const sound = await videoSound(await response.blob());
+      if (!sound)
+        return setNote("This video has no speech to work from. Please type a description.");
+      const form = new FormData();
+      form.set("sound", sound, "sound.wav");
+      form.set("title", title);
+      const result = await describe({ data: form });
+      if (result.ok) onText(result.text);
+      setNote(result.ok ? "Please check this and change anything you like." : result.problem);
+    } catch (error) {
+      console.error(error);
+      setNote("We couldn't read the sound in this video. Please type a description.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div>
+      <button
+        type="button"
+        disabled={busy}
+        onClick={() => void write()}
+        className={buttonClass("outline", "disabled:opacity-60")}
+      >
+        {busy ? "Writing…" : "Write a Description from My Video"}
+      </button>
+      <p className="mt-1.5 text-sm text-body">
+        Uses the first five minutes of speech, and a small amount of your Lovable credits.
+      </p>
+      <p aria-live="polite" className="mt-2 font-semibold text-navy">
+        {note}
+      </p>
+    </div>
   );
 }
 

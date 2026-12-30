@@ -104,7 +104,11 @@ export async function listContent(): Promise<Draft[]> {
 }
 
 export async function saveContent(draft: Draft, published: boolean): Promise<Draft> {
-  const checked = checkDraft(draft);
+  /* An unfinished draft can be kept; only what goes on the website must be complete. */
+  const checked =
+    published || !draft.title.trim()
+      ? checkDraft(draft)
+      : { ok: true as const, data: tidy(draft.data) };
   if (!checked.ok) throw new Error(checked.problem);
   const base = draft.slug || slugify(draft.title) || draft.kind;
   for (let turn = 1; turn < 30; turn++) {

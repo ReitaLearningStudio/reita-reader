@@ -1,5 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { buttonClass, textLinkClass } from "@/components/brand";
+import { downloadUrl } from "@/components/explores/cards";
 import { PageHero, PageShell } from "@/components/page-shell";
 import {
   Select,
@@ -8,12 +9,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { loadStudio } from "@/lib/explores/content";
+import { pictureUrl } from "@/lib/explores/library";
 import { pageHead } from "@/lib/page-head";
 import {
   AGE_GROUPS,
   READING_SKILLS,
   RESOURCE_CATEGORIES,
   filterResources,
+  withUploads,
   type Resource,
   type ResourceFilters,
 } from "@/lib/resources";
@@ -33,6 +37,7 @@ export const Route = createFileRoute("/literacy-resources")({
     }
     return filters;
   },
+  loader: async () => (await loadStudio()).download,
   head: () =>
     pageHead(
       "/literacy-resources",
@@ -45,7 +50,10 @@ export const Route = createFileRoute("/literacy-resources")({
 function LiteracyResourcesPage() {
   const filters = Route.useSearch();
   const navigate = useNavigate({ from: Route.fullPath });
-  const results = filterResources(filters);
+  const resources = withUploads(Route.useLoaderData());
+  const results = filterResources(filters, resources);
+  /* A category appears in the filter once it has something in it. */
+  const inUse = new Set<string>(resources.flatMap((item) => item.categories));
   const filtered = Object.keys(filters).length > 0;
 
   const update = (key: keyof ResourceFilters, value: string) =>
@@ -100,15 +108,17 @@ function LiteracyResourcesPage() {
                   <SelectItem value="all" className="min-h-11 text-base">
                     {filter.all}
                   </SelectItem>
-                  {filter.options.map((option) => (
-                    <SelectItem
-                      key={option.slug}
-                      value={option.slug}
-                      className="min-h-11 text-base"
-                    >
-                      {option.label}
-                    </SelectItem>
-                  ))}
+                  {filter.options
+                    .filter((option) => filter.key !== "category" || inUse.has(option.slug))
+                    .map((option) => (
+                      <SelectItem
+                        key={option.slug}
+                        value={option.slug}
+                        className="min-h-11 text-base"
+                      >
+                        {option.label}
+                      </SelectItem>
+                    ))}
                 </SelectContent>
               </Select>
             </div>
@@ -134,7 +144,7 @@ function LiteracyResourcesPage() {
         {results.length > 0 ? (
           <ul className="mt-3 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {results.map((resource) => (
-              <ResourceCard key={resource.title} resource={resource} />
+              <ResourceCard key={resource.slug ?? resource.title} resource={resource} />
             ))}
           </ul>
         ) : (
@@ -155,8 +165,9 @@ function ResourceCard({ resource }: { resource: Resource }) {
   const kind = labels(RESOURCE_CATEGORIES, resource.categories).find(
     (label) => label !== "Free reading resources",
   );
-  const ages =
-    resource.ages.length === AGE_GROUPS.length
+  const ages = resource.agesText
+    ? resource.agesText
+    : resource.ages.length === AGE_GROUPS.length
       ? "Ages 3–14"
       : `Ages ${resource.ages[0]?.split("-")[0]}–${resource.ages.at(-1)?.split("-")[1]}`;
 
@@ -170,7 +181,7 @@ function ResourceCard({ resource }: { resource: Resource }) {
           aria-label={`Preview PDF: ${resource.title}`}
         >
           <img
-            src={resource.preview}
+            src={pictureUrl(resource.preview)}
             alt={`First page of ${resource.title}`}
             width={637}
             height={900}
@@ -188,7 +199,7 @@ function ResourceCard({ resource }: { resource: Resource }) {
       <h2 className="mt-3 text-2xl text-navy">{resource.title}</h2>
       <p className="mt-2 leading-relaxed text-body">{resource.text}</p>
       <p className="mt-4 mb-5 text-sm leading-relaxed text-body">
-        {ages} · {labels(READING_SKILLS, resource.skills).join(", ")}
+        {[ages, labels(READING_SKILLS, resource.skills).join(", ")].filter(Boolean).join(" · ")}
       </p>
       <div className="mt-auto border-t border-rule pt-3">
         {resource.guide ? (
@@ -197,7 +208,11 @@ function ResourceCard({ resource }: { resource: Resource }) {
           </Link>
         ) : resource.file ? (
           <div className="flex flex-col items-start gap-2">
-            <a href={resource.file} download className={buttonClass("navy")}>
+            <a
+              href={downloadUrl(resource.file, resource.slug ?? "resource")}
+              download
+              className={buttonClass("navy")}
+            >
               Download Free Resource<span className="sr-only">: {resource.title}</span>
             </a>
             {resource.page ? (

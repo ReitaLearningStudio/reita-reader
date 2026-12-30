@@ -86,9 +86,21 @@ export const storySchema = z.object({
   video: text.optional(),
 });
 
+/* What an uploaded PDF is; it decides where families find it. */
+export const PDF_TYPES = [
+  "reading-stories",
+  "comprehension-passages",
+  "comprehension-packs",
+  "phonics-worksheets",
+  "word-building",
+  "vocabulary-worksheets",
+  "downloads",
+] as const;
+
 export const downloadSchema = z.object({
   text: text.default(""),
   topic: z.enum(["phonics", "word-building", "vocabulary", "comprehension", "literacy"]),
+  type: z.enum(PDF_TYPES).optional(),
   file: media,
   preview: media.optional(),
   pages: z.number().int().positive().optional(),

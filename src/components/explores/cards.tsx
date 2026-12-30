@@ -207,6 +207,19 @@ export function VideoCard({ video }: { video: Video }) {
   );
 }
 
+/* A place kept for a video the owner has still to add. */
+export function VideoSpace({ title }: { title: string }) {
+  return (
+    <div className="flex aspect-video flex-col justify-between rounded-md border border-navy bg-navy p-5 text-white">
+      <span className="font-display text-2xl">{title}</span>
+      <span className="flex justify-between text-sm font-semibold">
+        <span>Reita Explores</span>
+        <span className="text-butter">Coming soon</span>
+      </span>
+    </div>
+  );
+}
+
 export function DownloadCard({ item }: { item: Download }) {
   return (
     <article className="flex h-full flex-col rounded-md border border-rule bg-card p-6">
@@ -237,21 +250,21 @@ export function DownloadCard({ item }: { item: Download }) {
       <h3 className="mt-2 text-2xl text-navy">{item.title}</h3>
       <p className="mt-2 mb-5 leading-relaxed text-body">{item.text}</p>
       <div className="mt-auto flex flex-col items-start gap-1 border-t border-rule pt-5">
-        <a href={downloadUrl(item)} download className={buttonClass("navy")}>
+        <a href={downloadUrl(item.file, item.slug)} download className={buttonClass("navy")}>
           Download PDF<span className="sr-only">: {item.title}</span>
         </a>
         <a href={item.file} target="_blank" rel="noopener noreferrer" className={textLinkClass()}>
           Preview<span className="sr-only">: {item.title} (opens in a new tab)</span>
         </a>
       </div>
-      <span className="sr-only">{TOPIC_LABELS[item.topic]}</span>
+      {item.type ? null : <span className="sr-only">{TOPIC_LABELS[item.topic]}</span>}
     </article>
   );
 }
 
 /* Files kept in storage are on another address, where only this parameter forces a download. */
-function downloadUrl(item: Download) {
-  return item.file.includes("/storage/v1/object/sign/")
-    ? `${item.file}&download=${encodeURIComponent(`reita-explores-${item.slug}.pdf`)}`
-    : item.file;
+export function downloadUrl(file: string, slug: string) {
+  return file.includes("/storage/v1/object/sign/")
+    ? `${file}&download=${encodeURIComponent(`reita-explores-${slug}.pdf`)}`
+    : file;
 }

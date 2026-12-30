@@ -105,6 +105,7 @@ export function FileField({
   contentId,
   value,
   onChange,
+  onFile,
   hint,
 }: {
   label: string;
@@ -112,6 +113,8 @@ export function FileField({
   contentId: string;
   value: string;
   onChange: (value: string) => void;
+  /* Runs once the chosen file has uploaded. */
+  onFile?: (file: File) => void;
   hint?: string;
 }) {
   const id = useId();
@@ -138,6 +141,7 @@ export function FileField({
     setPercent(0);
     try {
       onChange(await uploadFile(contentId, file, setPercent));
+      onFile?.(file);
     } catch (error) {
       setProblem(error instanceof Error ? error.message : "The file didn't upload. Try again.");
     } finally {
