@@ -19,12 +19,18 @@ export const Route = createFileRoute("/parent-stories")({
 
 function ParentStoriesPage() {
   return (
-    <PageShell>
+    <PageShell
+      /* No pictured child or parent beside real reviews: visitors could take them for a Reita family. */
+      closingPhoto={{
+        name: "letter-tray",
+        alt: "A child's hand choosing a wooden letter from a tray",
+      }}
+    >
       <PageHero
         title="Parent Stories"
         text="Real words from the families who trust us with their children's reading."
-        photo="mother-daughter-reading"
-        alt="A mother reading a book with her daughter in an armchair"
+        photo="reading-nook"
+        alt="An open picture book on a sofa with a cushion and a blanket"
       />
       <ParentReviews tone="neutral" />
       <SuccessStories />

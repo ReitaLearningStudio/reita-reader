@@ -6,8 +6,21 @@ import { SiteHeader } from "@/components/site-header";
 import { EMAIL_URL, TAGLINE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
+type ClosingPhoto = { name: PhotoName; alt: string };
+
+const CLOSING_PHOTO: ClosingPhoto = {
+  name: "happy-reader",
+  alt: "A smiling girl in an armchair with an open picture book",
+};
+
 /* Header, footer and closing invitation shared by every main page. */
-export function PageShell({ children }: { children: ReactNode }) {
+export function PageShell({
+  children,
+  closingPhoto,
+}: {
+  children: ReactNode;
+  closingPhoto?: ClosingPhoto;
+}) {
   return (
     <div id="top" className="min-h-dvh bg-background text-foreground">
       <a href="#main-content" className="skip-link">
@@ -16,7 +29,7 @@ export function PageShell({ children }: { children: ReactNode }) {
       <SiteHeader />
       <main id="main-content" tabIndex={-1} className="overflow-x-clip outline-hidden">
         {children}
-        <FinalInvitation />
+        <FinalInvitation photo={closingPhoto} />
       </main>
       <SiteFooter />
     </div>
@@ -61,7 +74,7 @@ export function PageHero({
   );
 }
 
-function FinalInvitation() {
+function FinalInvitation({ photo = CLOSING_PHOTO }: { photo?: ClosingPhoto }) {
   return (
     <section id="cta" className="grid bg-sky md:grid-cols-[3fr_2fr]">
       <div className="bleed-start self-center py-16 md:py-24 md:pr-12 lg:py-28">
@@ -81,8 +94,8 @@ function FinalInvitation() {
       </div>
       <div className="relative min-h-80">
         <Photo
-          name="happy-reader"
-          alt="A smiling girl in an armchair with an open picture book"
+          name={photo.name}
+          alt={photo.alt}
           sizes="(min-width: 768px) 40vw, 100vw"
           className="absolute inset-0 h-full object-[50%_20%]"
         />

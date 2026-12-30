@@ -30,7 +30,7 @@ function ReadingClubsPage() {
         title="Small Group Reading Classes"
         text="Read, learn and grow together. Online groups of 3–4 children, for ages 3–14."
         photo="group-reading"
-        alt="Four children sitting together on wide steps with books and notebooks"
+        alt="Four children sitting together on wide steps, reading books"
       >
         <BookButton className="w-full sm:w-auto" />
         <Link to="/classes" className={textLinkClass()}>

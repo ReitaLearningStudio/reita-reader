@@ -6,24 +6,25 @@ const FILES = import.meta.glob<string>("/src/assets/photos/*.webp", {
   import: "default",
 });
 
-/* Every photograph records its source; add one only with a verified commercial-use licence. */
+/* Every photograph records its source; add one only with a verified commercial-use licence,
+   and with documented releases when anyone in it is identifiable. */
 const SIZES = {
-  "friends-reading": [1200, 1200], // AI-generated for Reita (Seedream 5.5)
-  "online-lesson": [1200, 800], // Pexels 5905709, Katerina Holmes
-  "online-teacher": [1200, 800], // Pexels 5905711, Katerina Holmes
-  "small-group": [1200, 818], // Pexels 5621962, Gustavo Fring
-  "group-reading": [1200, 818], // Pexels 8457297, Norma Mortenson
-  "letter-card": [1200, 954], // Pexels 6482236, Werner Pfennig
-  "letter-tray": [1200, 952], // Pexels 40282967, Anil Sharma
-  "picture-book": [1200, 1008], // Pexels 6437813, Marta Wave
-  "outdoor-reader": [1200, 800], // Pexels 5896464, Mary Taylor
-  "older-reader": [1200, 800], // Pexels 5905877, Katerina Holmes
-  "upper-reader": [1200, 800], // Pexels 9158355, Mikhail Nilov
-  "letter-cards-floor": [1200, 800], // Pexels 6482240, Werner Pfennig
-  "mother-daughter-reading": [1200, 800], // Pexels 4865425, Andrea Piacquadio
-  "bedtime-story": [1200, 1494], // Pexels 12788201, Mizuno K
-  "happy-reader": [1200, 1494], // Pexels 6437498, Marta Wave
-  "park-reader": [1200, 1440], // Pexels 12887104, Mizuno K
+  "friends-reading": [1200, 1200], // AI-generated for Reita (Seedream 5.5, refined with GPT Image 2.5)
+  "online-lesson": [1200, 800], // AI-generated for Reita (GPT Image 2.5)
+  "online-teacher": [1200, 800], // AI-generated for Reita (GPT Image 2.5)
+  "small-group": [1200, 818], // AI-generated for Reita (GPT Image 2.5)
+  "group-reading": [1200, 818], // AI-generated for Reita (GPT Image 2.5)
+  "letter-card": [1200, 954], // AI-generated for Reita (GPT Image 2.5)
+  "letter-tray": [1200, 952], // Pexels 40282967, Anil Sharma; hand only, nobody identifiable
+  "picture-book": [1200, 1008], // AI-generated for Reita (GPT Image 2.5)
+  "outdoor-reader": [1200, 800], // AI-generated for Reita (GPT Image 2.5)
+  "older-reader": [1200, 800], // AI-generated for Reita (GPT Image 2.5)
+  "upper-reader": [1200, 800], // AI-generated for Reita (GPT Image 2.5)
+  "letter-cards-floor": [1200, 800], // AI-generated for Reita (GPT Image 2.5)
+  "reading-nook": [1200, 800], // AI-generated for Reita (GPT Image 2.5), no people
+  "bedtime-story": [1200, 1494], // AI-generated for Reita (GPT Image 2.5)
+  "happy-reader": [1200, 1494], // AI-generated for Reita (GPT Image 2.5)
+  "park-reader": [1200, 1440], // AI-generated for Reita (GPT Image 2.5)
 } satisfies Record<string, [number, number]>;
 
 export type PhotoName = keyof typeof SIZES;

@@ -62,7 +62,7 @@ export const CLASS_OPTIONS: ClassOption[] = [
     size: "One learner",
     ages: "15–20",
     photo: "upper-reader",
-    alt: "A young adult reading an open book beside shelves in a library",
+    alt: "A young adult reading an open book at a library table",
     to: "/classes",
     enquiry: true,
     action: "Enquire About Upper Reading Classes",

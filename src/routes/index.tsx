@@ -371,8 +371,8 @@ function ParentsCorner() {
             <p>Reading guidance, tips for home and answers to the questions parents ask us most.</p>
           </SectionHeading>
           <Photo
-            name="mother-daughter-reading"
-            alt="A mother reading a book with her daughter in an armchair"
+            name="reading-nook"
+            alt="An open picture book on a sofa with a cushion and a blanket"
             sizes="(min-width: 768px) 45vw, 90vw"
             className="mt-8 aspect-[3/2] rounded-md"
           />
