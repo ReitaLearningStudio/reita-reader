@@ -6,9 +6,11 @@ type ClassOption = {
   text: string;
   benefits: string[];
   size: string;
+  ages: string;
+  enquiry?: boolean;
   photo: PhotoName;
   alt: string;
-  to: "/one-on-one-classes" | "/reading-clubs";
+  to: "/one-on-one-classes" | "/reading-clubs" | "/classes";
   hash?: string;
   action: string;
 };
@@ -25,6 +27,7 @@ export const CLASS_OPTIONS: ClassOption[] = [
       "Monthly progress reports",
     ],
     size: "One child",
+    ages: "3–14",
     photo: "online-lesson",
     alt: "A girl with braids in a live online lesson, her teacher giving two thumbs up on screen",
     to: "/one-on-one-classes",
@@ -32,14 +35,18 @@ export const CLASS_OPTIONS: ClassOption[] = [
   },
   {
     id: "small-group",
-    title: "Small-Group Reading Classes",
+    title: "Small Group Reading Classes",
     text: "Live, interactive classes where children read, take turns and learn from each other.",
     benefits: [
       "Classmates at a similar reading level",
       "Plenty of chances to take part",
       "Two 60-minute classes a week",
+      "Five pathways from first letter sounds to fluent, thoughtful reading",
+      "Placed by ability after an assessment",
+      "A clear next step as they grow",
     ],
     size: "3–4 children",
+    ages: "3–14",
     photo: "small-group",
     alt: "Three children leaning over a book together",
     to: "/reading-clubs",
@@ -47,20 +54,17 @@ export const CLASS_OPTIONS: ClassOption[] = [
     action: "See Group Class Details",
   },
   {
-    id: "reading-clubs",
-    title: "Reading Clubs",
-    text: "Five clubs that take children from first letter sounds to fluent, thoughtful reading.",
-    benefits: [
-      "A club for every reading stage",
-      "Placed by ability after an assessment",
-      "A clear next step as they grow",
-    ],
-    size: "3–4 children",
+    id: "upper-reading",
+    title: "Upper Reading Classes",
+    text: "Reading instruction for learners aged 15–20.",
+    benefits: [],
+    size: "Learners",
+    ages: "15–20",
     photo: "classmates-reading",
     alt: "Three girls in school uniform sharing a book at a table",
-    to: "/reading-clubs",
-    hash: "clubs",
-    action: "Explore Reading Clubs",
+    to: "/classes",
+    enquiry: true,
+    action: "Enquire About Upper Reading Classes",
   },
 ];
 

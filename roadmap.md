@@ -27,3 +27,6 @@
 
 - [x] Refinement: concise page summaries, World of Reading directly below the opening, and uncropped three-child image; checked at desktop, tablet and phone sizes.
 - [x] Owner approved AI imagery; refined only the homepage three-child photograph for natural skin, expressions, hands and clothing.
+
+- [x] Standardise service categories: One-on-One (3–14), Small Group (3–14), Upper Reading (15–20); preserve five pathways and booking links.
+- [ ] Reading Level Checker PDF: reviewed five pages; public listing, preview and download await ownership/redistribution permission or authorised source link.

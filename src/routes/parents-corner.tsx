@@ -104,14 +104,14 @@ function ParentsCornerPage() {
               </Link>
             </div>
             <div className="flex flex-col items-start border-t-2 border-navy pt-6">
-              <h3 className="text-2xl text-navy">A Reading Club may suit a child who</h3>
+              <h3 className="text-2xl text-navy">Small Group Reading Classes may suit a child who</h3>
               <ul className="mt-4 mb-7 list-disc space-y-1.5 pl-5 text-lg text-body">
                 <li>enjoys learning with other children</li>
                 <li>likes taking turns and joining in</li>
                 <li>is ready for regular group practice</li>
               </ul>
               <Link to="/reading-clubs" className={buttonClass("outline", "mt-auto")}>
-                Explore Reading Clubs
+                Explore Small Group Reading Classes
               </Link>
             </div>
           </div>

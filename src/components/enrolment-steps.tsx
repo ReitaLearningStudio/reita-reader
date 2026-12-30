@@ -3,7 +3,7 @@ import { SectionHeading } from "@/components/brand";
 const STEPS = [
   { title: "Book", text: "Message us on WhatsApp to request a free reading assessment." },
   { title: "Assess", text: "We spend 30 minutes finding out how your child reads now." },
-  { title: "Match", text: "We recommend one-on-one classes or the right reading club." },
+  { title: "Match", text: "We recommend One-on-One Reading Classes, Small Group Reading Classes or Upper Reading Classes, according to age and reading needs." },
   { title: "Read", text: "Lessons begin online, with a progress report every month." },
 ];
 

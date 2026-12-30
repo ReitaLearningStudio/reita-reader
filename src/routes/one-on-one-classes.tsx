@@ -78,10 +78,10 @@ function OneOnOnePage() {
 
       <section className="container-px mx-auto max-w-7xl py-16 sm:py-24">
         <SectionHeading title="Prefer learning with others?">
-          <p>Our Reading Clubs bring together 3–4 children at a similar reading level.</p>
+          <p>Our Small Group Reading Classes bring together 3–4 children at a similar reading level.</p>
         </SectionHeading>
         <Link to="/reading-clubs" className={buttonClass("outline", "mt-7")}>
-          Explore Reading Clubs
+          Explore Small Group Reading Classes
         </Link>
       </section>
     </PageShell>

@@ -10,8 +10,8 @@ export const Route = createFileRoute("/reading-clubs")({
   head: () =>
     pageHead(
       "/reading-clubs",
-      "Online Reading Clubs for Children | Reita Learning Studio",
-      "Five small-group online reading clubs for children aged 3–14, with 3–4 children in each group and placement by reading ability after a free assessment.",
+      "Small Group Reading Classes | Reita Learning Studio",
+      "Five small-group online reading pathways for children aged 3–14, with 3–4 children in each group and placement by reading ability after a free assessment.",
     ),
   component: ReadingClubsPage,
 });
@@ -27,7 +27,7 @@ function ReadingClubsPage() {
   return (
     <PageShell>
       <PageHero
-        title="Small-Group Reading Clubs"
+        title="Small Group Reading Classes"
         text="Read, learn and grow together. Online groups of 3–4 children, for ages 3–14."
         photo="classmates-reading"
         alt="Three girls in school uniform sharing a book at a table"
@@ -42,7 +42,7 @@ function ReadingClubsPage() {
         <div
           id="fee"
           role="group"
-          aria-label="Monthly Reading Clubs fee"
+          aria-label="Monthly Small Group Reading Classes fee"
           className="mx-auto mb-16 max-w-3xl rounded-md bg-butter-soft px-6 py-8 text-center sm:px-10"
         >
           <p className="font-display text-4xl font-medium text-navy sm:text-5xl">₦30,000 / $30</p>
@@ -51,7 +51,7 @@ function ReadingClubsPage() {
             2 online classes per week · 60 minutes per class · Groups of 3–4 children.
           </p>
         </div>
-        <SectionHeading id="clubs" title="Five clubs, one for every stage" />
+        <SectionHeading id="clubs" title="Five pathways, one for every stage" />
         <ul className="mt-10 grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-6">
           {READING_CLUBS.map((club, index) => (
             <li
@@ -93,7 +93,7 @@ function ReadingClubsPage() {
       </section>
 
       <section className="container-px mx-auto max-w-7xl py-16 sm:py-24">
-        <SectionHeading title="Not sure which club fits?">
+        <SectionHeading title="Not sure which pathway fits?">
           <p>
             A free assessment helps us place your child by reading ability and learning needs.
           </p>

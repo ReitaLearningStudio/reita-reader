@@ -21,7 +21,7 @@ export const Route = createFileRoute("/")({
     ...pageHead(
       "",
       "Children's Reading & Literacy | Reita Learning Studio",
-      "Online reading and literacy education for children aged 3–14: one-on-one classes, small groups and reading clubs. Book a free 30-minute reading assessment.",
+      "One-on-One Reading Classes and Small Group Reading Classes for ages 3–14, and Upper Reading Classes for ages 15–20. Book a free 30-minute reading assessment.",
     ),
     scripts: [
       {
@@ -58,7 +58,7 @@ function Home() {
       <section id="classes" className="bg-neutral py-16 sm:py-24">
         <div className="container-px mx-auto max-w-7xl">
           <SectionHeading title="Three ways to learn with us">
-            <p>All live online, for ages 3–14. Every child starts with a free assessment.</p>
+            <p>One-on-One and Small Group Reading Classes for ages 3–14. Upper Reading Classes for ages 15–20.</p>
           </SectionHeading>
           <ClassOptions concise />
           <Link to="/classes" className={textLinkClass("mt-8")}>
@@ -91,8 +91,8 @@ function Hero() {
             Helping Children Become Confident Readers.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-navy lg:text-xl lg:leading-relaxed">
-            Online literacy education for ages 3–14. Build strong reading foundations through
-            one-on-one lessons and small-group Reading Clubs.
+            Online literacy education: One-on-One Reading Classes and Small Group Reading Classes
+            for ages 3–14, and Upper Reading Classes for ages 15–20.
           </p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
             <BookButton />

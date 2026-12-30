@@ -9,8 +9,8 @@ export const Route = createFileRoute("/classes")({
   head: () =>
     pageHead(
       "/classes",
-      "Online Reading Classes for Ages 3–14 | Reita Learning Studio",
-      "Compare one-on-one reading classes, small-group reading classes and reading clubs for children aged 3–14, all live online, and see how to enrol.",
+      "Online Reading Classes for Ages 3–20 | Reita Learning Studio",
+      "Compare One-on-One Reading Classes and Small Group Reading Classes for ages 3–14, and Upper Reading Classes for learners aged 15–20.",
     ),
   component: ClassesPage,
 });
@@ -37,7 +37,7 @@ function ClassesPage() {
     <PageShell>
       <PageHero
         title="Reading classes that fit your child"
-        text="One-on-one lessons or small-group Reading Clubs. Live online literacy education for ages 3–14."
+        text="One-on-One Reading Classes and Small Group Reading Classes for ages 3–14. Upper Reading Classes for ages 15–20."
         photo="online-teacher"
         alt="A girl with braids listening to her teacher on a laptop during a live lesson"
       />
@@ -61,7 +61,7 @@ function ClassesPage() {
                 One-on-one
               </th>
               <th scope="col" className="px-6 py-4 font-display text-2xl font-medium">
-                Groups and clubs
+                Small Group Reading Classes
               </th>
             </tr>
           </thead>
@@ -79,7 +79,7 @@ function ClassesPage() {
                 </th>
                 {[
                   { name: "One-on-one", value: row.solo },
-                  { name: "Groups and clubs", value: row.club },
+                  { name: "Small Group Reading Classes", value: row.club },
                 ].map((cell) => (
                   <td key={cell.name} className="py-5 leading-snug text-body max-md:py-1 md:px-6">
                     <span aria-hidden className="mb-0.5 block text-sm font-semibold md:hidden">

@@ -163,7 +163,7 @@ export const GUIDE_CATEGORIES: GuideCategory[] = [
 export const FAQS = [
   {
     question: "What ages do you teach?",
-    answer: "Children aged 3–14. All our classes are online.",
+    answer: "One-on-One Reading Classes and Small Group Reading Classes are for ages 3–14. Upper Reading Classes are for learners aged 15–20.",
   },
   {
     question: "What happens in the free assessment?",
@@ -171,11 +171,11 @@ export const FAQS = [
       "It lasts 30 minutes and is tailored to your child's age and level. We look at phonics and letter sounds, reading comprehension and, where suitable, writing. Then we recommend the right support.",
   },
   {
-    question: "Which Reading Club will my child join?",
+    question: "Which small group will my child join?",
     answer: "We place children by reading ability and needs, following the assessment.",
   },
   {
-    question: "How do the Reading Clubs run?",
+    question: "How do Small Group Reading Classes run?",
     answer:
       "Online, in groups of 3–4 children. Sessions are 60 minutes, in four-week learning cycles.",
   },
@@ -196,6 +196,6 @@ export const FAQS = [
   {
     question: "How much do classes cost?",
     answer:
-      "The monthly group fee is on our Reading Clubs page. For one-on-one classes, send us a message on WhatsApp and we will talk you through the options.",
+      "The monthly group fee is on our Small Group Reading Classes page. For one-on-one classes, send us a message on WhatsApp and we will talk you through the options.",
   },
 ];
