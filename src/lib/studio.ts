@@ -114,7 +114,7 @@ export async function saveContent(draft: Draft, published: boolean): Promise<Dra
       slug,
       title: draft.title.trim(),
       published,
-      data: checked.data as Json,
+      data: checked.data as NonNullable<Json>,
     };
     const { error } = draft.saved
       ? await supabase.from("explores_content").update(row).eq("id", draft.id).select("id").single()

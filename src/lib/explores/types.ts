@@ -60,7 +60,7 @@ export const questionSchema = z
   .refine((q) => q.type !== "choice" || q.answer < q.options.length, "Mark the correct answer.");
 
 export const activitySchema = z.object({
-  text,
+  text: text.default(""),
   topic: z.enum(["phonics", "word-building", "vocabulary", "comprehension", "quizzes"]),
   level: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   picture: media,
@@ -69,7 +69,7 @@ export const activitySchema = z.object({
 });
 
 export const storySchema = z.object({
-  text,
+  text: text.default(""),
   ages: text.min(1),
   pages: z
     .array(
@@ -87,7 +87,7 @@ export const storySchema = z.object({
 });
 
 export const downloadSchema = z.object({
-  text,
+  text: text.default(""),
   topic: z.enum(["phonics", "word-building", "vocabulary", "comprehension", "literacy"]),
   file: media,
   preview: media.optional(),
@@ -97,7 +97,7 @@ export const downloadSchema = z.object({
 
 export const videoSchema = z
   .object({
-    text,
+    text: text.default(""),
     topic: z.enum([
       "phonics",
       "word-building",

@@ -20,7 +20,6 @@
 - [x] Six Google reviews added to the homepage; success stories kept on Discover Reita.
 - [ ] Waiting for owner: full text and stars of the seventh Google review (Olarewaju Adebulu), to add in `src/lib/reviews.ts`.
 - [x] Premium redesign (navy, sky blue, butter yellow; Lora and DM Sans): new menu, homepage journey, Classes, Parent Stories, Reita Explores and resource library.
-- [ ] Waiting for owner: Reita Explores videos (none exist yet), added in `src/lib/explores.ts`.
 - [x] First authorised free resource added to `src/lib/resources.ts`; future resources can be added as supplied.
 - [ ] Waiting for owner: family photos and video testimonials, added in `src/lib/reviews.ts`.
 - [ ] Waiting for owner: review the redesign, then publish on Lovable first and deploy the same version through Netlify.
@@ -35,3 +34,7 @@
 - [x] Every stock photograph with an identifiable person replaced by an original AI image; Parent Stories picture shows no people.
 - [ ] Waiting for owner: approve the preview, then publish on Lovable and deploy on Netlify, then confirm the two old photographs are gone from both sites.
 - [x] Review AI images for realism; selectively refine small-group, Upper learner and smiling reader; use the owner's exact shared disclosure and preserve her original portrait.
+- [x] Reita Explores library: 21 activities, letter sounds, story with video, seven PDFs, video library, How Reading Develops, private Studio; pages checked at three sizes.
+- [ ] Waiting for owner: first sign-in at `/studio`, then a real upload can be confirmed (tested only with stand-in data).
+- [ ] Waiting for owner: two founder videos.
+- [ ] Waiting for owner: keep Reita Explores live or roll back in Netlify (it deployed without approval on 30 December 2026).
