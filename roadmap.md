@@ -21,7 +21,7 @@
 - [ ] Waiting for owner: full text and stars of the seventh Google review (Olarewaju Adebulu), to add in `src/lib/reviews.ts`.
 - [x] Premium redesign (navy, sky blue, butter yellow; Lora and DM Sans): new menu, homepage journey, Classes, Parent Stories, Reita Explores and resource library.
 - [ ] Waiting for owner: Reita Explores videos (none exist yet), added in `src/lib/explores.ts`.
-- [ ] Waiting for owner: downloadable resources, added in `src/lib/resources.ts`.
+- [x] First authorised free resource added to `src/lib/resources.ts`; future resources can be added as supplied.
 - [ ] Waiting for owner: family photos and video testimonials, added in `src/lib/reviews.ts`.
 - [ ] Waiting for owner: review the redesign, then publish on Lovable first and deploy the same version through Netlify.
 
@@ -29,4 +29,4 @@
 - [x] Owner approved AI imagery; refined only the homepage three-child photograph for natural skin, expressions, hands and clothing.
 
 - [x] Standardise service categories: One-on-One (3–14), Small Group (3–14), Upper Reading (15–20); preserve five pathways and booking links.
-- [ ] Reading Level Checker PDF: reviewed five pages; public listing, preview and download await ownership/redistribution permission or authorised source link.
+- [x] Reading Level Checker PDF: ownership confirmed; unchanged PDF, first-page preview and free download added to Literacy Resources.

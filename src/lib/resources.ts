@@ -47,6 +47,7 @@ export type Resource = {
   access?: "free" | "paid";
   guide?: string;
   file?: string;
+  preview?: string;
 };
 
 const ALL_AGES = AGE_GROUPS.map((age) => age.slug);
@@ -59,6 +60,16 @@ const GUIDE_SKILLS: Record<string, SkillSlug[]> = {
 };
 
 export const RESOURCES: Resource[] = [
+  {
+    title: "Can your child read this?",
+    text: "A five-page reading level checker for ages 3–14. Try age-specific activities for early literacy, word reading and comprehension. A quick guide, not a diagnosis.",
+    categories: ["free", "parent-guides", "downloads"],
+    ages: ALL_AGES,
+    skills: ["phonological-awareness", "phonics", "decoding", "comprehension"],
+    access: "free",
+    file: "/downloads/Reita-Reading-Level-Checker.pdf",
+    preview: "/downloads/reading-level-checker-preview.webp",
+  },
   ...GUIDE_CATEGORIES.map(
     (guide): Resource => ({
       title: guide.label,
