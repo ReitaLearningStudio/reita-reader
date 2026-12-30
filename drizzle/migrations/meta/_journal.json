@@ -15,6 +15,13 @@
       "when": 1798603264900,
       "tag": "0001_explores_published_files",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798607338300,
+      "tag": "0002_limit_visitor_files_to_used_ones",
+      "breakpoints": true
     }
   ]
 }
