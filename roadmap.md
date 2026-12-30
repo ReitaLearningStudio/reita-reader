@@ -26,4 +26,4 @@
 - [ ] Waiting for owner: review the redesign, then publish on Lovable first and deploy the same version through Netlify.
 
 - [x] Refinement: concise page summaries, World of Reading directly below the opening, and uncropped three-child image; checked at desktop, tablet and phone sizes.
-- [ ] Waiting for owner: an authentic photograph of three children reading together to replace the existing AI-generated homepage image.
+- [x] Owner approved AI imagery; refined only the homepage three-child photograph for natural skin, expressions, hands and clothing.
