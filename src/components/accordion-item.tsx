@@ -13,16 +13,16 @@ export function AccordionItem({
   className?: string;
 }) {
   return (
-    <details className={cn("group rounded-3xl bg-card", className)}>
-      <summary className="flex min-h-14 items-center justify-between gap-4 rounded-3xl px-5 py-4 font-semibold text-navy sm:px-6">
+    <details className={cn("group border-b border-rule", className)}>
+      <summary className="flex min-h-14 items-center justify-between gap-6 py-4 text-lg font-semibold text-navy">
         {title}
         <Plus
           className="size-5 shrink-0 transition-transform duration-200 group-open:rotate-45"
-          strokeWidth={3}
+          strokeWidth={2}
           aria-hidden
         />
       </summary>
-      <div className="px-5 pb-6 leading-relaxed text-body sm:px-6">{children}</div>
+      <div className="max-w-2xl pb-6 leading-relaxed text-body">{children}</div>
     </details>
   );
 }

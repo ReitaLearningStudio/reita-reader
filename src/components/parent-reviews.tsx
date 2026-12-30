@@ -1,54 +1,55 @@
-import { SectionHeading, StarShape } from "@/components/brand";
-import { BookBuddy } from "@/components/doodles";
+import { Star } from "lucide-react";
+import type { ReactNode } from "react";
+import { SectionHeading } from "@/components/brand";
 import { GOOGLE_REVIEWS } from "@/lib/reviews";
 import { cn } from "@/lib/utils";
 
-const TINTS = [
-  "bg-pink-soft",
-  "bg-sky-soft",
-  "bg-lavender-soft",
-  "bg-sunshine-soft",
-  "bg-mint-soft",
-];
-
-export function ParentReviews() {
+/* On phones the reviews sit side by side and swipe, so six full reviews stay one screen tall. */
+export function ParentReviews({
+  tone = "sky",
+  children,
+}: {
+  tone?: "sky" | "neutral";
+  children?: ReactNode;
+}) {
   return (
     <section
       id="reviews"
       aria-labelledby="reviews-title"
-      className="container-px mx-auto max-w-7xl py-16 sm:py-24"
+      className={cn("py-16 sm:py-24", tone === "sky" ? "bg-sky-soft" : "bg-neutral")}
     >
-      <div className="flex items-end justify-between gap-6">
+      <div className="container-px mx-auto max-w-7xl">
         <SectionHeading id="reviews-title" title="What Parents Are Saying About Reita">
-          <p>Reviews from our Google Business Profile.</p>
+          <p>Reviews from our Google Business Profile, in parents' own words.</p>
         </SectionHeading>
-        <BookBuddy className="hidden size-32 shrink-0 sm:block" />
-      </div>
-      <ul className="mt-10 gap-6 sm:columns-2 lg:columns-3">
-        {GOOGLE_REVIEWS.map((review, index) => (
-          <li
-            key={review.name}
-            className={cn(
-              "mb-6 break-inside-avoid rounded-[2rem] p-6 sm:p-7",
-              TINTS[index % TINTS.length],
-            )}
-          >
-            <p
-              role="img"
-              aria-label={`${review.rating} out of 5 stars`}
-              className="inline-flex gap-1 rounded-full bg-navy px-3.5 py-2"
+        <ul
+          tabIndex={0}
+          aria-label="Parent reviews"
+          className="-mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 items-start gap-4 overflow-x-auto px-5 pb-4 sm:mx-0 sm:block sm:columns-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:columns-3"
+        >
+          {GOOGLE_REVIEWS.map((review) => (
+            <li
+              key={review.name}
+              className="w-[84%] shrink-0 snap-start break-inside-avoid rounded-md bg-card p-6 sm:mb-6 sm:w-auto sm:p-7"
             >
-              {Array.from({ length: review.rating }, (_, star) => (
-                <StarShape key={star} className="size-5 text-sunshine" />
-              ))}
-            </p>
-            <blockquote className="mt-4 leading-relaxed whitespace-pre-line text-body">
-              {review.text}
-            </blockquote>
-            <p className="mt-4 font-display text-lg font-bold text-navy">{review.name}</p>
-          </li>
-        ))}
-      </ul>
+              <p
+                role="img"
+                aria-label={`${review.rating} out of 5 stars`}
+                className="flex gap-1 text-navy"
+              >
+                {Array.from({ length: review.rating }, (_, star) => (
+                  <Star key={star} className="size-5 fill-butter" strokeWidth={1.25} />
+                ))}
+              </p>
+              <blockquote className="mt-4 leading-relaxed whitespace-pre-line text-body">
+                {review.text}
+              </blockquote>
+              <p className="mt-5 font-semibold text-navy">{review.name}</p>
+            </li>
+          ))}
+        </ul>
+        {children}
+      </div>
     </section>
   );
 }

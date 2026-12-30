@@ -1,153 +1,183 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { SectionHeading, buttonClass } from "@/components/brand";
-import { BookBuddy, CloudBuddy, LetterTile, PencilBuddy, StarBuddy } from "@/components/doodles";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { buttonClass, textLinkClass } from "@/components/brand";
 import { PageHero, PageShell } from "@/components/page-shell";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { pageHead } from "@/lib/page-head";
-import { cn } from "@/lib/utils";
+import {
+  AGE_GROUPS,
+  READING_SKILLS,
+  RESOURCE_CATEGORIES,
+  filterResources,
+  type Resource,
+  type ResourceFilters,
+} from "@/lib/resources";
+
+const FILTERS = [
+  { key: "category", label: "Category", all: "All categories", options: RESOURCE_CATEGORIES },
+  { key: "age", label: "Age group", all: "All ages (3–14)", options: AGE_GROUPS },
+  { key: "skill", label: "Reading skill", all: "All skills", options: READING_SKILLS },
+] as const;
 
 export const Route = createFileRoute("/literacy-resources")({
+  validateSearch: (search: Record<string, unknown>): ResourceFilters => {
+    const filters: ResourceFilters = {};
+    for (const { key, options } of FILTERS) {
+      const match = options.find((option) => option.slug === search[key]);
+      if (match) filters[key] = match.slug;
+    }
+    return filters;
+  },
   head: () =>
     pageHead(
       "/literacy-resources",
       "Literacy Resources | Reita Learning Studio",
-      "Phonics, flashcards, word activities and reading guides for families, being prepared by Reita Learning Studio.",
+      "Browse Reita's literacy resources for ages 3–14 by category, age group and reading skill. Free parent reading guides now, with worksheets and packs to come.",
     ),
   component: LiteracyResourcesPage,
 });
 
-/* Categories only. Add real resources here when they are ready; never show prices or stock before then. */
-const CATEGORIES = [
-  {
-    title: "Phonics",
-    text: "Letters and the sounds they make.",
-    tint: "bg-pink-soft",
-    art: (
-      <>
-        <LetterTile color="pink" className="-rotate-6">
-          sh
-        </LetterTile>
-        <LetterTile color="white" className="rotate-3">
-          ch
-        </LetterTile>
-        <LetterTile color="pink" className="-rotate-3">
-          th
-        </LetterTile>
-      </>
-    ),
-  },
-  {
-    title: "Flashcards",
-    text: "Quick practice, anywhere.",
-    tint: "bg-sky-soft",
-    art: (
-      <>
-        <LetterTile color="white" className="h-20 -rotate-12">
-          A
-        </LetterTile>
-        <LetterTile color="sky" className="-ml-7 h-20">
-          B
-        </LetterTile>
-        <LetterTile color="white" className="-ml-7 h-20 rotate-12">
-          C
-        </LetterTile>
-      </>
-    ),
-  },
-  {
-    title: "CVC words",
-    text: "Short words to build and read.",
-    tint: "bg-sunshine-soft",
-    art: (
-      <>
-        <LetterTile color="sunshine">d</LetterTile>
-        <LetterTile color="white">o</LetterTile>
-        <LetterTile color="sunshine">g</LetterTile>
-      </>
-    ),
-  },
-  {
-    title: "Blending and segmenting",
-    text: "Putting sounds together and pulling them apart.",
-    tint: "bg-mint-soft",
-    art: (
-      <>
-        <LetterTile color="mint" className="rounded-full">
-          s
-        </LetterTile>
-        <span aria-hidden className="h-1.5 w-6 rounded-full bg-navy" />
-        <LetterTile color="white" className="rounded-full">
-          un
-        </LetterTile>
-      </>
-    ),
-  },
-  {
-    title: "Sight words",
-    text: "Common words to know at a glance.",
-    tint: "bg-lavender-soft",
-    art: (
-      <>
-        <LetterTile color="lavender" className="w-20 -rotate-3">
-          the
-        </LetterTile>
-        <LetterTile color="white" className="w-20 rotate-3">
-          said
-        </LetterTile>
-      </>
-    ),
-  },
-  {
-    title: "Reading comprehension",
-    text: "Passages and questions to talk about.",
-    tint: "bg-sky-soft",
-    art: <BookBuddy className="size-24" />,
-  },
-  {
-    title: "Parent reading guides",
-    text: "Simple ways to help at home.",
-    tint: "bg-pink-soft",
-    art: <CloudBuddy className="size-24" />,
-  },
-  {
-    title: "Downloadable activities",
-    text: "Print, play and practise.",
-    tint: "bg-sunshine-soft",
-    art: <PencilBuddy className="size-24" />,
-  },
-];
-
 function LiteracyResourcesPage() {
+  const filters = Route.useSearch();
+  const navigate = useNavigate({ from: Route.fullPath });
+  const results = filterResources(filters);
+  const filtered = Object.keys(filters).length > 0;
+
+  const update = (key: keyof ResourceFilters, value: string) =>
+    navigate({
+      to: ".",
+      search: (prev) => {
+        const { [key]: _removed, ...rest } = prev;
+        return value === "all" ? rest : { ...rest, [key]: value };
+      },
+      replace: true,
+      resetScroll: false,
+    });
+
   return (
     <PageShell>
       <PageHero
-        title="Reading practice for home, coming soon"
-        text="We are creating reading and phonics materials for families. Here is what we are working on."
-        photo="letter-tray"
-        alt="A child's hand choosing a wooden letter from a tray"
-        tint="sunshine"
-        buddy={<StarBuddy />}
+        title="Literacy Resources"
+        text="A growing library to support reading at home. Our parent guides are free to read now, and more materials are being prepared."
+        photo="letter-card"
+        alt="A young girl sitting on the floor holding up a letter R card"
       >
-        <Link to="/parents-corner" className={buttonClass("pink", "w-full sm:w-auto")}>
-          Read Our Parent Tips
+        <Link to="/literacy-resources" hash="library" className={buttonClass("navy")}>
+          Browse the Library
         </Link>
       </PageHero>
 
-      <section className="container-px mx-auto max-w-7xl pt-10 pb-20 sm:pb-28">
-        <SectionHeading title="What we're preparing">
-          <p>
-            Nothing is available to buy or download yet. We'll add each resource when it's ready.
-          </p>
-        </SectionHeading>
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {CATEGORIES.map((category) => (
-            <li key={category.title} className={cn("rounded-[2rem] p-6", category.tint)}>
-              <div className="flex h-28 items-center justify-center gap-2">{category.art}</div>
-              <h3 className="mt-4 text-xl font-bold text-navy">{category.title}</h3>
-              <p className="mt-1 leading-relaxed text-body">{category.text}</p>
-            </li>
+      <section
+        id="library"
+        aria-label="Resource library"
+        className="container-px mx-auto max-w-7xl py-14 sm:py-20"
+      >
+        <div className="grid gap-5 md:grid-cols-3">
+          {FILTERS.map((filter) => (
+            <div key={filter.key}>
+              <span id={`filter-${filter.key}`} className="mb-2 block font-semibold text-navy">
+                {filter.label}
+              </span>
+              <Select
+                value={filters[filter.key] ?? "all"}
+                onValueChange={(value) => update(filter.key, value)}
+              >
+                <SelectTrigger
+                  aria-labelledby={`filter-${filter.key}`}
+                  className="h-13 bg-card px-4 text-base shadow-none"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all" className="min-h-11 text-base">
+                    {filter.all}
+                  </SelectItem>
+                  {filter.options.map((option) => (
+                    <SelectItem
+                      key={option.slug}
+                      value={option.slug}
+                      className="min-h-11 text-base"
+                    >
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
           ))}
-        </ul>
+        </div>
+
+        <div className="mt-8 flex min-h-11 flex-wrap items-center justify-between gap-x-6">
+          <p aria-live="polite" className="font-medium text-navy">
+            {results.length} {results.length === 1 ? "resource" : "resources"}
+          </p>
+          {filtered ? (
+            <Link
+              to="/literacy-resources"
+              search={{}}
+              resetScroll={false}
+              className={textLinkClass()}
+            >
+              Clear filters
+            </Link>
+          ) : null}
+        </div>
+
+        {results.length > 0 ? (
+          <ul className="mt-3 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {results.map((resource) => (
+              <ResourceCard key={resource.title} resource={resource} />
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-3 rounded-md bg-neutral p-8 text-lg text-body">
+            We don't have a resource for that combination yet. Try a different age group or skill.
+          </p>
+        )}
       </section>
     </PageShell>
+  );
+}
+
+function labels(options: readonly { slug: string; label: string }[], slugs: readonly string[]) {
+  return options.filter((option) => slugs.includes(option.slug)).map((option) => option.label);
+}
+
+function ResourceCard({ resource }: { resource: Resource }) {
+  const kind = labels(RESOURCE_CATEGORIES, resource.categories).find(
+    (label) => label !== "Free reading resources",
+  );
+  const ages =
+    resource.ages.length === AGE_GROUPS.length
+      ? "Ages 3–14"
+      : `Ages ${resource.ages[0]?.split("-")[0]}–${resource.ages.at(-1)?.split("-")[1]}`;
+
+  return (
+    <li className="flex flex-col rounded-md border border-rule p-6">
+      <p className="text-sm font-semibold text-navy">{kind}</p>
+      <h2 className="mt-3 text-2xl text-navy">{resource.title}</h2>
+      <p className="mt-2 leading-relaxed text-body">{resource.text}</p>
+      <p className="mt-4 mb-5 text-sm leading-relaxed text-body">
+        {ages} · {labels(READING_SKILLS, resource.skills).join(", ")}
+      </p>
+      <div className="mt-auto border-t border-rule pt-3">
+        {resource.guide ? (
+          <Link to="/parents-corner" hash={resource.guide} className={textLinkClass()}>
+            Read free guide<span className="sr-only">: {resource.title}</span>
+          </Link>
+        ) : resource.file ? (
+          <a href={resource.file} download className={textLinkClass()}>
+            Download<span className="sr-only">: {resource.title}</span>
+          </a>
+        ) : (
+          <p className="flex min-h-11 items-center font-medium text-body">Coming soon</p>
+        )}
+      </div>
+    </li>
   );
 }

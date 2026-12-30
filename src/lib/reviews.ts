@@ -36,3 +36,6 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     text: "I highly recommend Reita Teaching Studio! They do a wonderful job teaching children how to read and helping them build a strong foundation in learning. They also offer online classes, making it easy for children to learn from home. If you're looking for someone who can help your child read better and enjoy learning, Reita Teaching Studio is a great place to start. They are the best",
   },
 ];
+
+/* Video testimonials. Empty until a family sends one and agrees to it being shown. */
+export const FAMILY_VIDEOS: { title: string; src: string; poster: string }[] = [];

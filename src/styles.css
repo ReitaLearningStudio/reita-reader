@@ -30,72 +30,60 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-pink: var(--pink);
-  --color-pink-soft: var(--pink-soft);
-  --color-lavender: var(--lavender);
-  --color-lavender-soft: var(--lavender-soft);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
   --color-sky: var(--sky);
   --color-sky-soft: var(--sky-soft);
-  --color-sunshine: var(--sunshine);
-  --color-sunshine-soft: var(--sunshine-soft);
-  --color-mint: var(--mint);
-  --color-mint-soft: var(--mint-soft);
-  --color-cream: var(--cream);
-  --color-navy: var(--navy);
+  --color-butter: var(--butter);
+  --color-butter-soft: var(--butter-soft);
+  --color-neutral: var(--neutral);
+  --color-rule: var(--rule);
   --color-body: var(--body);
   --font-display: var(--font-display);
   --font-sans: var(--font-sans);
   --shadow-soft: var(--shadow-soft);
-  --shadow-press-pink: var(--shadow-press-pink);
-  --shadow-press-navy: var(--shadow-press-navy);
 }
 
 :root {
-  --radius: 1.25rem;
+  --radius: 0.375rem;
 
-  /* Brand palette, set by the owner */
-  --pink: #f47f9b;
-  --lavender: #a995e8;
-  --sky: #8ccdeb;
-  --sunshine: #ffc857;
-  --mint: #80cdb0;
-  --cream: #fff5e9;
-  --navy: #25345f;
+  /* Signature colours, set by the owner. Butter is for highlights and calls to action. */
+  --navy: #193653;
+  --sky: #8ccbe8;
+  --butter: #f5d16c;
 
-  /* Section and card tints of the same colours */
-  --pink-soft: color-mix(in oklab, var(--pink) 24%, white);
-  --lavender-soft: color-mix(in oklab, var(--lavender) 22%, white);
-  --sky-soft: color-mix(in oklab, var(--sky) 32%, white);
-  --sunshine-soft: color-mix(in oklab, var(--sunshine) 30%, white);
-  --mint-soft: color-mix(in oklab, var(--mint) 28%, white);
-  --body: color-mix(in oklab, var(--navy) 88%, white);
+  /* Supporting tints and neutrals mixed from the same three colours */
+  --navy-deep: color-mix(in oklab, var(--navy) 82%, black);
+  --sky-soft: color-mix(in oklab, var(--sky) 24%, white);
+  --butter-soft: color-mix(in oklab, var(--butter) 34%, white);
+  --neutral: color-mix(in oklab, var(--navy) 4%, white);
+  --rule: color-mix(in oklab, var(--navy) 18%, white);
+  --body: color-mix(in oklab, var(--navy) 84%, white);
 
-  --background: var(--cream);
+  --background: #ffffff;
   --foreground: var(--navy);
   --card: #ffffff;
   --card-foreground: var(--navy);
   --popover: #ffffff;
   --popover-foreground: var(--navy);
-  --primary: var(--pink);
+  --primary: var(--butter);
   --primary-foreground: var(--navy);
-  --secondary: var(--lavender-soft);
+  --secondary: var(--sky-soft);
   --secondary-foreground: var(--navy);
-  --muted: var(--lavender-soft);
+  --muted: var(--neutral);
   --muted-foreground: var(--body);
   --accent: var(--sky-soft);
   --accent-foreground: var(--navy);
-  --destructive: oklch(0.55 0.2 15);
+  --destructive: oklch(0.52 0.17 25);
   --destructive-foreground: #ffffff;
-  --border: color-mix(in oklab, var(--navy) 12%, var(--cream));
+  --border: var(--rule);
   --input: color-mix(in oklab, var(--navy) 55%, white);
   --ring: var(--navy);
 
-  --font-display: "Grandstander", "Trebuchet MS", ui-rounded, sans-serif;
-  --font-sans: "Lexend", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Lora", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
 
-  --shadow-soft: 0 18px 40px -24px color-mix(in oklab, var(--navy) 40%, transparent);
-  --shadow-press-pink: 0 5px 0 color-mix(in oklab, var(--pink) 72%, var(--navy));
-  --shadow-press-navy: 0 5px 0 color-mix(in oklab, var(--navy) 55%, black);
+  --shadow-soft: 0 12px 32px -20px color-mix(in oklab, var(--navy) 45%, transparent);
 }
 
 @layer base {
@@ -104,7 +92,7 @@
   }
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 7.5rem;
+    scroll-padding-top: 8.5rem;
   }
   body {
     background-color: var(--color-background);
@@ -115,10 +103,10 @@
   :where(a, button, input, textarea, select):focus-visible {
     outline: 3px solid var(--color-navy);
     outline-offset: 3px;
-    box-shadow: 0 0 0 5px var(--color-cream);
+    box-shadow: 0 0 0 5px white;
   }
   :where(.surface-navy) :where(a, button):focus-visible {
-    outline-color: var(--color-pink);
+    outline-color: var(--color-butter);
     box-shadow: none;
   }
   h1,
@@ -126,8 +114,9 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.015em;
-    line-height: 1.12;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    line-height: 1.14;
   }
 }
 
@@ -135,41 +124,12 @@
   padding-inline: clamp(1.25rem, 5vw, 4rem);
 }
 
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
+/* Text column beside a photograph that runs to the screen edge; lines up with max-w-7xl content. */
+@utility bleed-start {
+  padding-inline: clamp(1.25rem, 5vw, 4rem);
+  @media (width >= 48rem) {
+    padding-inline-start: calc(max(0px, (100vw - 80rem) / 2) + clamp(1.25rem, 5vw, 4rem));
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.animate-fade-up {
-  animation: fade-up 0.8s ease-out both;
-}
-
-@keyframes float-soft {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-.animate-float {
-  animation: float-soft 6s ease-in-out infinite;
-}
-
-/* Marker-pen highlight behind key words in a heading */
-.marker {
-  background: linear-gradient(
-    transparent 62%,
-    var(--marker, var(--color-sunshine)) 62% 94%,
-    transparent 94%
-  );
-  box-decoration-break: clone;
 }
 
 /* Expandable questions and guides */
@@ -188,9 +148,9 @@ details > summary::-webkit-details-marker {
   z-index: 100;
   opacity: 0;
   pointer-events: none;
-  border-radius: 9999px;
+  border-radius: var(--radius);
   background: var(--color-navy);
-  color: var(--color-cream);
+  color: white;
   padding: 0.75rem 1.25rem;
   font-weight: 600;
 }
@@ -210,9 +170,5 @@ details > summary::-webkit-details-marker {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
-  }
-  .animate-fade-up,
-  .animate-float {
-    animation: none;
   }
 }

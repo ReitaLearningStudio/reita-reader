@@ -1,0 +1,77 @@
+import type { PhotoName } from "@/components/photo";
+
+type ClassOption = {
+  id: string;
+  title: string;
+  text: string;
+  benefits: string[];
+  size: string;
+  photo: PhotoName;
+  alt: string;
+  to: "/one-on-one-classes" | "/reading-clubs";
+  hash?: string;
+  action: string;
+};
+
+/* The three learning options, given equal weight wherever they appear. */
+export const CLASS_OPTIONS: ClassOption[] = [
+  {
+    id: "one-on-one",
+    title: "One-on-One Reading Classes",
+    text: "Personal lessons built around your child's reading level, needs, pace and goals.",
+    benefits: [
+      "Your teacher's full attention",
+      "A plan made for your child",
+      "Monthly progress reports",
+    ],
+    size: "One child",
+    photo: "online-lesson",
+    alt: "A girl with braids in a live online lesson, her teacher giving two thumbs up on screen",
+    to: "/one-on-one-classes",
+    action: "Explore One-on-One Classes",
+  },
+  {
+    id: "small-group",
+    title: "Small-Group Reading Classes",
+    text: "Live, interactive classes where children read, take turns and learn from each other.",
+    benefits: [
+      "Classmates at a similar reading level",
+      "Plenty of chances to take part",
+      "Two 60-minute classes a week",
+    ],
+    size: "3–4 children",
+    photo: "small-group",
+    alt: "Three children leaning over a book together",
+    to: "/reading-clubs",
+    hash: "fee",
+    action: "See Group Class Details",
+  },
+  {
+    id: "reading-clubs",
+    title: "Reading Clubs",
+    text: "Five clubs that take children from first letter sounds to fluent, thoughtful reading.",
+    benefits: [
+      "A club for every reading stage",
+      "Placed by ability after an assessment",
+      "A clear next step as they grow",
+    ],
+    size: "3–4 children",
+    photo: "classmates-reading",
+    alt: "Three girls in school uniform sharing a book at a table",
+    to: "/reading-clubs",
+    hash: "clubs",
+    action: "Explore Reading Clubs",
+  },
+];
+
+/* Reading skills taught at Reita, from hearing sounds to reading with confidence. */
+export const LITERACY_SKILLS = [
+  { title: "Phonological awareness", text: "Hearing rhymes, syllables and the sounds in words." },
+  { title: "Phonics", text: "Linking letters to the sounds they make." },
+  { title: "Decoding", text: "Blending sounds to read unfamiliar words." },
+  { title: "Fluency", text: "Reading smoothly, accurately and with expression." },
+  { title: "Vocabulary", text: "Knowing what words mean and how to use them." },
+  { title: "Reading comprehension", text: "Understanding, questioning and enjoying a text." },
+  { title: "Spelling", text: "Using sounds and patterns to write words correctly." },
+  { title: "Reading confidence", text: "Feeling ready to pick up a book and try." },
+];

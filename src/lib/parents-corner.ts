@@ -4,7 +4,6 @@ type GuideCategory = {
   id: string;
   label: string;
   intro: string;
-  tint: string;
   note?: string;
   guides: Guide[];
 };
@@ -14,7 +13,6 @@ export const GUIDE_CATEGORIES: GuideCategory[] = [
     id: "reading-development",
     label: "How reading develops",
     intro: "Children move through these stages at their own pace.",
-    tint: "bg-pink-soft",
     guides: [
       {
         title: "First sounds and letters",
@@ -46,7 +44,6 @@ export const GUIDE_CATEGORIES: GuideCategory[] = [
     id: "reading-at-home",
     label: "Reading at home",
     intro: "Little and often works well.",
-    tint: "bg-sky-soft",
     guides: [
       {
         title: "Make a ten-minute reading habit",
@@ -79,7 +76,6 @@ export const GUIDE_CATEGORIES: GuideCategory[] = [
     label: "Common difficulties",
     intro: "What you may notice, and what it may mean.",
     note: "These are general pointers, not a diagnosis. If you are worried, speak to your child's school or a qualified professional.",
-    tint: "bg-sunshine-soft",
     guides: [
       {
         title: "Guessing words from the first letter",
@@ -108,7 +104,6 @@ export const GUIDE_CATEGORIES: GuideCategory[] = [
     id: "reading-confidence",
     label: "Building confidence",
     intro: "Small wins help children want to try again.",
-    tint: "bg-mint-soft",
     guides: [
       {
         title: "Praise the effort",
@@ -129,6 +124,36 @@ export const GUIDE_CATEGORIES: GuideCategory[] = [
         points: [
           "Read to a toy, a pet or a younger sibling.",
           "Try reading together at the same time.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "choosing-resources",
+    label: "Choosing reading resources",
+    intro: "The right book or activity is one your child can almost do alone.",
+    guides: [
+      {
+        title: "Check whether a book is the right level",
+        points: [
+          "Ask your child to read one page aloud.",
+          "If they stop at several words, read that book together instead.",
+          "If it is easy, enjoy it. Easy reading builds fluency.",
+        ],
+      },
+      {
+        title: "Choose phonics materials",
+        points: [
+          "Start with the sounds your child already knows.",
+          "Add one or two new sounds at a time.",
+          "Pick words they can sound out from start to finish.",
+        ],
+      },
+      {
+        title: "Mix what they read",
+        points: [
+          "Stories, facts, poems and comics all count.",
+          "Follow their interests, whatever they are.",
         ],
       },
     ],
@@ -155,6 +180,11 @@ export const FAQS = [
       "Online, in groups of 3–4 children. Sessions are 60 minutes, in four-week learning cycles.",
   },
   {
+    question: "Can we join from outside Nigeria?",
+    answer:
+      "Yes. Every class is live online, so your child can join from any country. We agree lesson times with you.",
+  },
+  {
     question: "Does sending a WhatsApp message confirm my booking?",
     answer:
       "No. We review your request and contact you to agree a date and time. Your booking is confirmed once we have both agreed.",
@@ -166,6 +196,6 @@ export const FAQS = [
   {
     question: "How much do classes cost?",
     answer:
-      "Send us a message on WhatsApp and we will talk you through the options for your child.",
+      "The monthly group fee is on our Reading Clubs page. For one-on-one classes, send us a message on WhatsApp and we will talk you through the options.",
   },
 ];

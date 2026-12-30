@@ -1,10 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { SectionHeading, buttonClass } from "@/components/brand";
-import { BookBuddy, LetterTile, StarBuddy, type TileColor } from "@/components/doodles";
+import { BookButton, SectionHeading, buttonClass, textLinkClass } from "@/components/brand";
 import { PageHero, PageShell } from "@/components/page-shell";
 import { Photo } from "@/components/photo";
 import { pageHead } from "@/lib/page-head";
-import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/one-on-one-classes")({
   head: () =>
@@ -17,98 +15,60 @@ export const Route = createFileRoute("/one-on-one-classes")({
 });
 
 const HIGHLIGHTS = [
-  {
-    title: "Individual attention",
-    text: "One child, one teacher, no distractions.",
-    tint: "bg-pink-soft",
-  },
-  {
-    title: "Personalised instruction",
-    text: "Lessons that start at your child's reading level.",
-    tint: "bg-sunshine-soft",
-  },
-  {
-    title: "Phonics and decoding",
-    text: "Step-by-step help with sounds and new words.",
-    tint: "bg-sky-soft",
-  },
-  {
-    title: "Fluency and comprehension",
-    text: "Reading smoothly, and understanding it.",
-    tint: "bg-mint-soft",
-  },
-  {
-    title: "Progress monitoring",
-    text: "A clear report for you every month.",
-    tint: "bg-lavender-soft",
-  },
-  {
-    title: "Tailored to your child",
-    text: "Their needs, their pace, their goals.",
-    tint: "bg-pink-soft",
-  },
+  { title: "Individual attention", text: "One child, one teacher, no distractions." },
+  { title: "Personalised instruction", text: "Lessons that start at your child's reading level." },
+  { title: "Phonics and decoding", text: "Step-by-step help with sounds and new words." },
+  { title: "Fluency and comprehension", text: "Reading smoothly, and understanding it." },
+  { title: "Progress monitoring", text: "A clear report for you every month." },
+  { title: "Tailored to your child", text: "Their needs, their pace, their goals." },
 ];
 
-const FOCUS: { label: string; tile: string; color: TileColor }[] = [
-  { label: "Phonics", tile: "sh", color: "pink" },
-  { label: "Decoding", tile: "c-a-t", color: "sunshine" },
-  { label: "Fluency", tile: "~", color: "sky" },
-  { label: "Vocabulary", tile: "Aa", color: "mint" },
-  { label: "Comprehension", tile: "?", color: "lavender" },
-  { label: "Spelling", tile: "abc", color: "pink" },
-];
+const FOCUS = ["Phonics", "Decoding", "Fluency", "Vocabulary", "Comprehension", "Spelling"];
 
 function OneOnOnePage() {
   return (
     <PageShell>
       <PageHero
         title="Reading lessons made just for your child"
-        text="Live, one-on-one online classes shaped around your child's reading level, learning needs, pace and goals."
-        photo="online-teacher"
-        alt="A girl with braids listening to her teacher on a laptop during a live lesson"
-        tint="pink"
-        buddy={<BookBuddy className="-rotate-6" />}
-      />
+        text="Live, one-on-one online classes for ages 3–14, shaped around your child's reading level, learning needs, pace and goals."
+        photo="online-lesson"
+        alt="A girl with braids in a live online lesson, her teacher giving two thumbs up on screen"
+      >
+        <BookButton className="w-full sm:w-auto" />
+        <Link to="/classes" className={textLinkClass()}>
+          Compare all classes
+        </Link>
+      </PageHero>
 
-      <section className="container-px mx-auto max-w-7xl pt-10 pb-20">
+      <section className="container-px mx-auto max-w-7xl py-16 sm:py-24">
         <SectionHeading title="What your child gets" />
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-10 grid gap-x-12 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {HIGHLIGHTS.map((item) => (
-            <li key={item.title} className={cn("rounded-[2rem] p-6 sm:p-7", item.tint)}>
-              <h3 className="text-2xl font-bold text-navy">{item.title}</h3>
-              <p className="mt-2 leading-relaxed text-body">{item.text}</p>
+            <li key={item.title} className="border-t border-rule pt-5">
+              <h3 className="text-xl text-navy">{item.title}</h3>
+              <p className="mt-1.5 leading-relaxed text-body">{item.text}</p>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="bg-card py-16 sm:py-24">
+      <section className="bg-neutral py-16 sm:py-24">
         <div className="container-px mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2 lg:gap-20">
           <Photo
-            name="park-reader"
-            alt="A boy sitting under a tree reading a book"
+            name="older-reader"
+            alt="An older boy sitting on the floor with an open book"
             sizes="(min-width: 768px) 45vw, 90vw"
-            className="mx-auto aspect-[4/5] max-w-md rounded-t-full rounded-b-[3rem]"
+            className="aspect-[4/3] rounded-md"
           />
           <div>
             <SectionHeading title="We work on what they need most" />
-            <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-5">
-              {FOCUS.map((item, index) => (
+            <ul className="mt-7 grid grid-cols-2 gap-x-8">
+              {FOCUS.map((item) => (
                 <li
-                  key={item.label}
-                  className="flex flex-col items-start gap-2 lg:flex-row lg:items-center lg:gap-4"
+                  key={item}
+                  className="border-t border-rule py-3.5 font-display text-lg text-navy sm:text-xl"
                 >
-                  <LetterTile
-                    color={item.color}
-                    className={cn(
-                      "size-16",
-                      item.tile.length > 2 && "text-xl",
-                      index % 2 ? "rotate-3" : "-rotate-3",
-                    )}
-                  >
-                    {item.tile}
-                  </LetterTile>
-                  <span className="font-semibold text-navy">{item.label}</span>
+                  {item}
                 </li>
               ))}
             </ul>
@@ -116,16 +76,13 @@ function OneOnOnePage() {
         </div>
       </section>
 
-      <section className="container-px mx-auto grid max-w-5xl items-center gap-8 py-16 sm:py-24 md:grid-cols-[1fr_auto] md:gap-14">
-        <div>
-          <SectionHeading title="Prefer learning with others?">
-            <p>Our Reading Clubs bring together 3–4 children at a similar reading level.</p>
-          </SectionHeading>
-          <Link to="/reading-clubs" className={buttonClass("outline", "mt-7")}>
-            Explore Reading Clubs
-          </Link>
-        </div>
-        <StarBuddy className="order-first size-32 md:order-last md:size-48" />
+      <section className="container-px mx-auto max-w-7xl py-16 sm:py-24">
+        <SectionHeading title="Prefer learning with others?">
+          <p>Our Reading Clubs bring together 3–4 children at a similar reading level.</p>
+        </SectionHeading>
+        <Link to="/reading-clubs" className={buttonClass("outline", "mt-7")}>
+          Explore Reading Clubs
+        </Link>
       </section>
     </PageShell>
   );

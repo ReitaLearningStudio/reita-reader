@@ -26,12 +26,21 @@ export const EMAIL_URL = `mailto:${EMAIL}?subject=${encodeURIComponent(
   "Hello Reita Learning Studio,\n\nI'd like to request a free 30-minute reading assessment for my child.\n\nChild's age:\nPreferred days/times:\nAny notes:\n\nThank you!",
 )}`;
 
+export const STORY_EMAIL_URL = `mailto:${EMAIL}?subject=${encodeURIComponent("Our Reita story")}`;
+export const SOCIAL_LINKS = {
+  instagram: "https://www.instagram.com/reitalearningstudio",
+  linkedin: "https://www.linkedin.com/in/onyia-rita-305927278",
+  tiktok: "https://www.tiktok.com/@reitalearningstudi",
+} as const;
+export const TAGLINE = "Let's Build Confident Readers Together.";
+
 /* Order set by the owner. */
 export const MAIN_NAV = [
   { to: "/discover", label: "Discover Reita" },
-  { to: "/reading-clubs", label: "Our Reading Clubs" },
-  { to: "/one-on-one-classes", label: "One-on-One Classes" },
+  { to: "/classes", label: "Classes" },
+  { to: "/parent-stories", label: "Parent Stories" },
   { to: "/literacy-resources", label: "Literacy Resources" },
+  { to: "/reita-explores", label: "Reita Explores" },
   { to: "/programmes", label: "Our Programmes" },
   { to: "/meet-rita", label: "Meet Rita" },
   { to: "/parents-corner", label: "Parents' Corner" },

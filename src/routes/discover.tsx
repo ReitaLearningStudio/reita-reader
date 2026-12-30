@@ -1,10 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BookButton, SectionHeading, StarShape, buttonClass } from "@/components/brand";
-import { BookBuddy, StarBuddy } from "@/components/doodles";
+import { BookButton, SectionHeading, buttonClass, textLinkClass } from "@/components/brand";
 import { PageHero, PageShell } from "@/components/page-shell";
-import { SuccessStories } from "@/components/success-stories";
+import { LITERACY_SKILLS } from "@/lib/classes";
 import { pageHead } from "@/lib/page-head";
-import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/discover")({
   head: () =>
@@ -16,43 +14,31 @@ export const Route = createFileRoute("/discover")({
   component: DiscoverPage,
 });
 
-/* Drawn as a stack of books: the last item sits at the bottom and holds up the rest. */
-const READING_STACK = [
-  { title: "Comprehension", text: "Understanding stories and ideas", spine: "bg-pink ml-6 mr-10" },
-  { title: "Vocabulary", text: "Knowing what words mean", spine: "bg-sunshine ml-12 mr-3" },
-  { title: "Fluency", text: "Reading smoothly, with expression", spine: "bg-sky ml-3 mr-8" },
-  { title: "Decoding", text: "Blending sounds into words", spine: "bg-mint ml-9 mr-2" },
-  { title: "Phonics", text: "Linking letters to sounds", spine: "bg-lavender ml-3 mr-7" },
-  { title: "Foundations", text: "Books, sounds and first letters", spine: "bg-card" },
+const BELIEFS = [
+  {
+    title: "Our vision",
+    text: "Children who have the skills, confidence and love of reading they need to thrive, wherever they live.",
+  },
+  {
+    title: "Our philosophy",
+    text: "Children learn best where they feel safe to try, struggle and succeed. We teach the child first, then the lesson.",
+  },
+  {
+    title: "Our commitment",
+    text: "We begin where your child needs support, build from there, and keep you informed every month.",
+  },
 ];
 
 const REASONS = [
   {
     title: "Personalised learning",
     text: "Matched to your child's age, level and learning style.",
-    star: "text-pink",
   },
-  {
-    title: "Qualified literacy specialists",
-    text: "Lessons led by trained educators.",
-    star: "text-lavender",
-  },
-  {
-    title: "Flexible online lessons",
-    text: "Times that fit family life, wherever you are.",
-    star: "text-sky",
-  },
-  {
-    title: "Monthly progress reports",
-    text: "Clear updates on how your child is growing.",
-    star: "text-mint",
-  },
-  {
-    title: "Evidence-based teaching",
-    text: "Methods grounded in reading research.",
-    star: "text-sunshine",
-  },
-  { title: "Child-centred", text: "A safe place to try, struggle and succeed.", star: "text-pink" },
+  { title: "Qualified literacy specialists", text: "Lessons led by trained educators." },
+  { title: "Flexible online lessons", text: "Times that fit family life, wherever you are." },
+  { title: "Monthly progress reports", text: "Clear updates on how your child is growing." },
+  { title: "Evidence-based teaching", text: "Methods grounded in reading research." },
+  { title: "Child-centred", text: "A safe place to try, struggle and succeed." },
 ];
 
 const ASSESSMENT_AREAS = [
@@ -65,66 +51,73 @@ function DiscoverPage() {
   return (
     <PageShell>
       <PageHero
-        title="A lovely place to learn to read"
-        text="Reita is an online reading and literacy academy for children aged 3–14. We find out where your child is, then help them take the next step."
-        photo="bedtime-story"
-        alt="A mother and her young daughter reading a picture book together"
-        tint="lavender"
-        buddy={<StarBuddy className="-rotate-6" />}
+        title="Strong readers start with strong foundations"
+        text="Reita Learning Studio is an online literacy education brand for children aged 3–14. We find out where your child is, then help them take the next step."
+        photo="picture-book"
+        alt="A girl absorbed in a colourful picture book"
       >
         <BookButton className="w-full sm:w-auto" />
-        <Link to="/programmes" className={buttonClass("outline", "w-full sm:w-auto")}>
-          See Our Programmes
+        <Link to="/classes" className={textLinkClass()}>
+          Explore our classes
         </Link>
       </PageHero>
 
-      <section
-        id="approach"
-        className="container-px mx-auto grid max-w-7xl items-center gap-12 pt-10 pb-20 md:grid-cols-2 lg:gap-20"
-      >
-        <SectionHeading title="Reading is built like a stack of books">
-          <p>
-            Each skill rests on the one beneath it. We begin where your child needs support, then
-            build up from there.
-          </p>
-        </SectionHeading>
-        <div>
-          <BookBuddy className="mx-auto size-32" />
-          <ul className="space-y-1.5">
-            {READING_STACK.map((book) => (
+      <section className="container-px mx-auto max-w-7xl py-16 sm:py-24">
+        <ul className="grid gap-10 md:grid-cols-3 lg:gap-14">
+          {BELIEFS.map((belief) => (
+            <li key={belief.title} className="border-t-2 border-navy pt-5">
+              <h2 className="text-2xl text-navy">{belief.title}</h2>
+              <p className="mt-3 text-lg leading-relaxed text-body">{belief.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="approach" className="bg-neutral py-16 sm:py-24">
+        <div className="container-px mx-auto grid max-w-7xl gap-10 lg:grid-cols-[2fr_3fr] lg:gap-20">
+          <SectionHeading
+            title="How we teach reading"
+            className="lg:sticky lg:top-40 lg:self-start"
+          >
+            <p>
+              Each skill rests on the one before it. We begin where your child needs support, then
+              build up from there.
+            </p>
+          </SectionHeading>
+          <ol>
+            {LITERACY_SKILLS.map((skill, index) => (
               <li
-                key={book.title}
-                className={cn("rounded-l-2xl rounded-r-md px-5 py-3 text-navy", book.spine)}
+                key={skill.title}
+                className="grid grid-cols-[2.5rem_1fr] gap-x-3 border-t border-rule py-5 sm:grid-cols-[2.5rem_2fr_3fr] sm:items-baseline"
               >
-                <h3 className="text-xl font-bold">{book.title}</h3>
-                <p className="leading-snug">{book.text}</p>
+                <span aria-hidden className="font-display text-xl text-navy">
+                  {index + 1}
+                </span>
+                <h3 className="text-xl text-navy">{skill.title}</h3>
+                <p className="leading-relaxed text-body max-sm:col-start-2">{skill.text}</p>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       </section>
 
-      <section id="why" className="bg-card py-16 sm:py-24">
-        <div className="container-px mx-auto max-w-7xl">
-          <SectionHeading title="Why families choose Reita" />
-          <ul className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-            {REASONS.map((reason) => (
-              <li key={reason.title} className="flex gap-4">
-                <StarShape className={cn("size-9 shrink-0", reason.star)} />
-                <div>
-                  <h3 className="text-xl font-bold text-navy">{reason.title}</h3>
-                  <p className="mt-1 leading-relaxed text-body">{reason.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section id="why" className="container-px mx-auto max-w-7xl py-16 sm:py-24">
+        <SectionHeading title="Why families choose Reita" />
+        <ul className="mt-10 grid gap-x-12 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          {REASONS.map((reason) => (
+            <li key={reason.title} className="border-t border-rule pt-5">
+              <h3 className="text-xl text-navy">{reason.title}</h3>
+              <p className="mt-1.5 leading-relaxed text-body">{reason.text}</p>
+            </li>
+          ))}
+        </ul>
+        <Link to="/parent-stories" className={buttonClass("outline", "mt-10")}>
+          Read Parent Stories
+        </Link>
       </section>
 
-      <SuccessStories />
-
-      <section id="assessment" className="container-px mx-auto max-w-7xl py-16 sm:py-24">
-        <div className="grid gap-10 rounded-[2.5rem] bg-sky-soft p-6 sm:p-10 md:grid-cols-2 lg:gap-16 lg:p-14">
+      <section id="assessment" className="bg-sky-soft py-16 sm:py-24">
+        <div className="container-px mx-auto grid max-w-7xl gap-10 md:grid-cols-2 lg:gap-20">
           <div>
             <SectionHeading title="Your free 30-minute assessment">
               <p>
@@ -138,14 +131,14 @@ function DiscoverPage() {
               Your booking is confirmed only once we have both agreed.
             </p>
           </div>
-          <ol className="space-y-4">
+          <ul>
             {ASSESSMENT_AREAS.map((area) => (
-              <li key={area.title} className="rounded-3xl bg-card p-5 sm:p-6">
-                <h3 className="text-xl font-bold text-navy">{area.title}</h3>
+              <li key={area.title} className="border-t border-navy/25 py-5">
+                <h3 className="text-xl text-navy">{area.title}</h3>
                 <p className="mt-1 leading-relaxed text-body">{area.text}</p>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
     </PageShell>

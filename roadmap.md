@@ -19,4 +19,8 @@
 - [x] Second redesign: new palette, original logo, seven-item menu, seven pages, shorter homepage, natural photographs, Parents' Corner and FAQs; checked at six screen sizes.
 - [x] Six Google reviews added to the homepage; success stories kept on Discover Reita.
 - [ ] Waiting for owner: full text and stars of the seventh Google review (Olarewaju Adebulu), to add in `src/lib/reviews.ts`.
+- [x] Premium redesign (navy, sky blue, butter yellow; Lora and DM Sans): new menu, homepage journey, Classes, Parent Stories, Reita Explores and resource library.
+- [ ] Waiting for owner: Reita Explores videos (none exist yet), added in `src/lib/explores.ts`.
+- [ ] Waiting for owner: downloadable resources, added in `src/lib/resources.ts`.
+- [ ] Waiting for owner: family photos and video testimonials, added in `src/lib/reviews.ts`.
 - [ ] Waiting for owner: review the redesign, then publish on Lovable first and deploy the same version through Netlify.

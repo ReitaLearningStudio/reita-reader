@@ -1,8 +1,3 @@
-import { SectionHeading } from "@/components/brand";
-import { cn } from "@/lib/utils";
-
-const TINTS = ["bg-pink-soft", "bg-sky-soft", "bg-lavender-soft"];
-
 /* Genuine learner stories: keep the owner's wording exactly. */
 const STORIES = [
   {
@@ -21,22 +16,24 @@ const STORIES = [
 
 export function SuccessStories() {
   return (
-    <section
-      id="stories"
-      aria-labelledby="stories-title"
-      className="container-px mx-auto max-w-7xl pt-16 sm:pt-24"
-    >
-      <SectionHeading id="stories-title" title="Small wins. Big confidence. Lifelong readers.">
-        <p>Student success stories from Reita learners.</p>
-      </SectionHeading>
-      <ul className="mt-10 grid gap-5 md:grid-cols-3 lg:gap-7">
-        {STORIES.map((story, index) => (
-          <li key={story.title} className={cn("rounded-[2rem] p-6 sm:p-8", TINTS[index])}>
-            <h3 className="text-2xl font-bold text-balance text-navy">{story.title}</h3>
-            <p className="mt-3 leading-relaxed text-body">{story.text}</p>
-          </li>
-        ))}
-      </ul>
+    <section id="stories" aria-labelledby="stories-title" className="bg-navy text-white">
+      <div className="container-px mx-auto max-w-7xl py-16 sm:py-24">
+        <h2
+          id="stories-title"
+          className="max-w-2xl text-[2rem] text-balance sm:text-4xl lg:text-[2.75rem]"
+        >
+          Small wins. Big confidence. Lifelong readers.
+        </h2>
+        <p className="mt-4 text-lg text-white/85">Student success stories from Reita learners.</p>
+        <ul className="mt-12 grid gap-10 md:grid-cols-3 lg:gap-14">
+          {STORIES.map((story) => (
+            <li key={story.title} className="border-t-2 border-butter pt-6">
+              <h3 className="text-2xl text-balance">{story.title}</h3>
+              <p className="mt-3 text-lg leading-relaxed text-white/85">{story.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
