@@ -34,3 +34,4 @@
 - [x] Portrait and logo confirmed as the owner's own.
 - [x] Every stock photograph with an identifiable person replaced by an original AI image; Parent Stories picture shows no people.
 - [ ] Waiting for owner: approve the preview, then publish on Lovable and deploy on Netlify, then confirm the two old photographs are gone from both sites.
+- [x] Review AI images for realism; selectively refine small-group, Upper learner and smiling reader; use the owner's exact shared disclosure and preserve her original portrait.
