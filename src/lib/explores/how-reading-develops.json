@@ -1,0 +1,52 @@
+{
+  "intro": "Reading grows from several skills that work together. These four matter at every step.",
+  "link": "Phonological awareness is about hearing sounds. Phonics links those sounds to letters. Decoding uses phonics to read words. Comprehension brings meaning, and it also depends on the language a child hears and speaks every day.",
+  "note": "These skills overlap. A child can enjoy stories and build understanding by listening long before reading alone.",
+  "topics": [
+    {
+      "id": "phonological-awareness",
+      "title": "Phonological Awareness",
+      "short": "Hear it",
+      "picture": "ear",
+      "explain": "Noticing and playing with the sounds in spoken words: rhymes, syllables and single sounds. No letters are needed. Hearing and changing single sounds is called phonemic awareness.",
+      "why": "A child who can hear the separate sounds in a word is ready to match those sounds to letters.",
+      "example": "“Cat” has three sounds: /k/ /a/ /t/. Take away /k/ and you have “at”.",
+      "activity": "Play “I spy” with sounds. Say, “I spy something that starts with /s/.” Use the sound, not the letter name."
+    },
+    {
+      "id": "phonics",
+      "title": "Phonics",
+      "short": "Link it",
+      "picture": "apple",
+      "explain": "Learning which letters, or groups of letters, stand for which sounds, taught clearly and in a planned order.",
+      "why": "Phonics gives children a dependable way to work out new words instead of guessing.",
+      "example": "The letters “sh” work together to make one sound in “ship”, “shell” and “fish”.",
+      "activity": "Choose one sound. Write its letters on five small notes and stick them on things at home that have that sound."
+    },
+    {
+      "id": "decoding",
+      "title": "Decoding",
+      "short": "Read it",
+      "picture": "log",
+      "explain": "Using letter sounds to read a word: look at the letters, say the sounds and blend them together. With practice, words become familiar and are read at once.",
+      "why": "When words are read easily, a child has more attention left for meaning.",
+      "example": "A child sees “ship”, says /sh/ /i/ /p/ and blends the sounds to read “ship”.",
+      "activity": "Write “cat”. Change one letter at a time and read each new word: cat, hat, hot, pot."
+    },
+    {
+      "id": "reading-comprehension",
+      "title": "Reading Comprehension",
+      "short": "Understand it",
+      "picture": "book",
+      "explain": "Making meaning from what we read, using the words on the page, vocabulary and what we already know.",
+      "why": "Understanding is the purpose of reading. It needs both word reading and spoken language.",
+      "example": "“Kemi put on her boots and took an umbrella.” We can work out that it is raining, although the text does not say so.",
+      "activity": "Stop once or twice in a story. Ask, “What just happened?”, “Why?” and “What might happen next?”"
+    }
+  ],
+  "sources": [
+    "Gough, P. B. and Tunmer, W. E. (1986). Decoding, reading, and reading disability. Remedial and Special Education, 7(1).",
+    "National Reading Panel (2000). Teaching Children to Read. National Institute of Child Health and Human Development.",
+    "Scarborough, H. S. (2001). Connecting early language and literacy to later reading (dis)abilities. In Handbook of Early Literacy Research."
+  ]
+}

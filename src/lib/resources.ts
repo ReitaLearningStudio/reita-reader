@@ -1,3 +1,4 @@
+import { DOWNLOADS } from "@/lib/explores/library";
 import { GUIDE_CATEGORIES } from "@/lib/parents-corner";
 
 /*
@@ -46,20 +47,42 @@ export type Resource = {
   skills: SkillSlug[];
   access?: "free" | "paid";
   guide?: string;
+  /* A page of its own on this site, shown as well as any file. */
+  page?: "/how-reading-develops";
   file?: string;
+  pages?: number;
   preview?: string;
 };
 
 const ALL_AGES = AGE_GROUPS.map((age) => age.slug);
 const GUIDE_SKILLS: Record<string, SkillSlug[]> = {
-  "reading-development": ["phonological-awareness", "phonics", "decoding", "comprehension"],
   "reading-at-home": ["fluency", "comprehension", "confidence"],
   "reading-difficulties": ["decoding", "fluency", "comprehension"],
   "reading-confidence": ["confidence"],
   "choosing-resources": ["phonics", "fluency"],
 };
 
+/* Reita Explores PDFs, listed here with this library's own filters. */
+const pack = (slug: string, filters: Pick<Resource, "categories" | "ages" | "skills" | "page">) =>
+  DOWNLOADS.filter((item) => item.slug === slug).map(
+    ({ title, text, file, pages, preview }): Resource => ({
+      title,
+      text,
+      file,
+      access: "free",
+      ...(pages ? { pages } : {}),
+      ...(preview ? { preview } : {}),
+      ...filters,
+    }),
+  );
+
 export const RESOURCES: Resource[] = [
+  ...pack("how-reading-develops", {
+    categories: ["free", "parent-guides", "downloads"],
+    ages: ALL_AGES,
+    skills: ["phonological-awareness", "phonics", "decoding", "comprehension"],
+    page: "/how-reading-develops",
+  }),
   {
     title: "Can your child read this?",
     text: "A five-page reading level checker for ages 3–14. Try age-specific activities for early literacy, word reading and comprehension. A quick guide, not a diagnosis.",
@@ -68,9 +91,41 @@ export const RESOURCES: Resource[] = [
     skills: ["phonological-awareness", "phonics", "decoding", "comprehension"],
     access: "free",
     file: "/downloads/Reita-Reading-Level-Checker.pdf",
+    pages: 5,
     preview: "/downloads/reading-level-checker-preview.webp",
   },
-  ...GUIDE_CATEGORIES.map(
+  ...pack("letter-sounds", {
+    categories: ["phonics-worksheets", "free", "downloads"],
+    ages: ["3-5", "6-8"],
+    skills: ["phonics"],
+  }),
+  ...pack("sound-teams", {
+    categories: ["phonics-worksheets", "free", "downloads"],
+    ages: ["3-5", "6-8"],
+    skills: ["phonics", "decoding"],
+  }),
+  ...pack("blending-and-segmenting", {
+    categories: ["phonics-worksheets", "free", "downloads"],
+    ages: ["3-5", "6-8"],
+    skills: ["phonological-awareness", "decoding"],
+  }),
+  ...pack("cvc-word-building", {
+    categories: ["phonics-worksheets", "printables", "free", "downloads"],
+    ages: ["3-5", "6-8"],
+    skills: ["decoding", "spelling"],
+  }),
+  ...pack("vocabulary-adventures", {
+    categories: ["activity-packs", "free", "downloads"],
+    ages: ["6-8", "9-11"],
+    skills: ["vocabulary"],
+  }),
+  ...pack("read-and-understand", {
+    categories: ["activity-packs", "free", "downloads"],
+    ages: ["6-8", "9-11", "12-14"],
+    skills: ["comprehension"],
+  }),
+  /* How Reading Develops above is the fuller version of the first guide. */
+  ...GUIDE_CATEGORIES.filter((guide) => guide.id !== "reading-development").map(
     (guide): Resource => ({
       title: guide.label,
       text: guide.intro,
@@ -81,27 +136,6 @@ export const RESOURCES: Resource[] = [
       guide: guide.id,
     }),
   ),
-  {
-    title: "Letter sounds",
-    text: "Letters and the sounds they make.",
-    categories: ["phonics-worksheets", "downloads"],
-    ages: ["3-5", "6-8"],
-    skills: ["phonics"],
-  },
-  {
-    title: "CVC words",
-    text: "Short words to build and read.",
-    categories: ["phonics-worksheets", "downloads"],
-    ages: ["3-5", "6-8"],
-    skills: ["decoding", "spelling"],
-  },
-  {
-    title: "Blending and segmenting",
-    text: "Putting sounds together and pulling them apart.",
-    categories: ["phonics-worksheets", "downloads"],
-    ages: ["3-5", "6-8"],
-    skills: ["phonological-awareness", "decoding"],
-  },
   {
     title: "Phonics flashcards",
     text: "Quick practice, anywhere.",
@@ -115,13 +149,6 @@ export const RESOURCES: Resource[] = [
     categories: ["printables", "downloads"],
     ages: ["3-5", "6-8"],
     skills: ["fluency", "vocabulary"],
-  },
-  {
-    title: "Reading comprehension",
-    text: "Passages and questions to talk about.",
-    categories: ["activity-packs", "downloads"],
-    ages: ["6-8", "9-11", "12-14"],
-    skills: ["comprehension", "vocabulary"],
   },
   {
     title: "Reading tracker",

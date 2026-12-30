@@ -5,12 +5,12 @@ import { AccordionItem } from "@/components/accordion-item";
 import { BookButton, SectionHeading, buttonClass, textLinkClass } from "@/components/brand";
 import { ClassOptions } from "@/components/class-options";
 import { EnrolmentSteps } from "@/components/enrolment-steps";
-import { ExploresCard } from "@/components/explores-video";
+import { AreaCard } from "@/components/explores/cards";
 import { PageShell } from "@/components/page-shell";
 import { ParentReviews } from "@/components/parent-reviews";
 import { Photo } from "@/components/photo";
 import { LITERACY_SKILLS } from "@/lib/classes";
-import { EXPLORES_VIDEOS } from "@/lib/explores";
+import { AREAS } from "@/lib/explores/areas";
 import { pageHead } from "@/lib/page-head";
 import { FAQS } from "@/lib/parents-corner";
 import { PROGRAMMES } from "@/lib/programmes";
@@ -239,7 +239,7 @@ function Resources() {
       <div>
         <SectionHeading title="Literacy Resources">
           <p>
-            Free reading resources and parent guides. Worksheets and packs coming soon.
+            Free worksheets, learning packs and parent guides.
           </p>
         </SectionHeading>
         <ul className="mt-7 border-t border-rule">
@@ -276,21 +276,19 @@ function Explores() {
         <div className="grid items-end gap-6 md:grid-cols-[3fr_2fr]">
           <h2 className="text-5xl text-navy sm:text-6xl lg:text-7xl">Reita Explores</h2>
           <p className="text-lg leading-relaxed text-navy">
-            Sounds, words, stories and challenges for ages 3–14. Our educational video series is
-            coming soon.
+            Sounds, words, stories and challenges for ages 3–14. Free activities,
+            videos and worksheets.
           </p>
         </div>
-        <ul className="mt-10 grid gap-x-7 gap-y-9 sm:grid-cols-3">
-          {EXPLORES_VIDEOS.filter((_, index) => index % 2 === 0)
-            .slice(0, 3)
-            .map((video) => (
-              <li key={video.slug}>
-                <ExploresCard video={video} />
-              </li>
-            ))}
+        <ul className="mt-10 grid gap-x-7 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+          {AREAS.map((area) => (
+            <li key={area.slug}>
+              <AreaCard area={area} />
+            </li>
+          ))}
         </ul>
         <Link to="/reita-explores" className={buttonClass("navy", "mt-10")}>
-          Explore the Series
+          Start Exploring
         </Link>
       </div>
     </section>

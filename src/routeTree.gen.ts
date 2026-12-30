@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ClassesRouteImport } from './routes/classes'
 import { Route as DiscoverRouteImport } from './routes/discover'
+import { Route as HowReadingDevelopsRouteImport } from './routes/how-reading-develops'
 import { Route as LiteracyResourcesRouteImport } from './routes/literacy-resources'
 import { Route as MeetRitaRouteImport } from './routes/meet-rita'
 import { Route as OneOnOneClassesRouteImport } from './routes/one-on-one-classes'
@@ -20,9 +21,15 @@ import { Route as ParentsCornerRouteImport } from './routes/parents-corner'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProgrammesRouteImport } from './routes/programmes'
 import { Route as ReadingClubsRouteImport } from './routes/reading-clubs'
+import { Route as StudioRouteImport } from './routes/studio'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ReitaExploresIndexRouteImport } from './routes/reita-explores.index'
 import { Route as ReitaExploresSlugRouteImport } from './routes/reita-explores.$slug'
+import { Route as ReitaExploresWorksheetsRouteImport } from './routes/reita-explores.worksheets'
+import { Route as ReitaExploresActivitiesSlugRouteImport } from './routes/reita-explores.activities.$slug'
+import { Route as ReitaExploresStoriesSlugRouteImport } from './routes/reita-explores.stories.$slug'
+import { Route as ReitaExploresVideosIndexRouteImport } from './routes/reita-explores.videos.index'
+import { Route as ReitaExploresVideosSlugRouteImport } from './routes/reita-explores.videos.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -37,6 +44,11 @@ const ClassesRoute = ClassesRouteImport.update({
 const DiscoverRoute = DiscoverRouteImport.update({
   id: '/discover',
   path: '/discover',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowReadingDevelopsRoute = HowReadingDevelopsRouteImport.update({
+  id: '/how-reading-develops',
+  path: '/how-reading-develops',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LiteracyResourcesRoute = LiteracyResourcesRouteImport.update({
@@ -79,6 +91,11 @@ const ReadingClubsRoute = ReadingClubsRouteImport.update({
   path: '/reading-clubs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudioRoute = StudioRouteImport.update({
+  id: '/studio',
+  path: '/studio',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -94,11 +111,40 @@ const ReitaExploresSlugRoute = ReitaExploresSlugRouteImport.update({
   path: '/reita-explores/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReitaExploresWorksheetsRoute = ReitaExploresWorksheetsRouteImport.update({
+  id: '/reita-explores/worksheets',
+  path: '/reita-explores/worksheets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReitaExploresActivitiesSlugRoute =
+  ReitaExploresActivitiesSlugRouteImport.update({
+    id: '/reita-explores/activities/$slug',
+    path: '/reita-explores/activities/$slug',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ReitaExploresStoriesSlugRoute =
+  ReitaExploresStoriesSlugRouteImport.update({
+    id: '/reita-explores/stories/$slug',
+    path: '/reita-explores/stories/$slug',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ReitaExploresVideosIndexRoute =
+  ReitaExploresVideosIndexRouteImport.update({
+    id: '/reita-explores/videos/',
+    path: '/reita-explores/videos/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ReitaExploresVideosSlugRoute = ReitaExploresVideosSlugRouteImport.update({
+  id: '/reita-explores/videos/$slug',
+  path: '/reita-explores/videos/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/classes': typeof ClassesRoute
   '/discover': typeof DiscoverRoute
+  '/how-reading-develops': typeof HowReadingDevelopsRoute
   '/literacy-resources': typeof LiteracyResourcesRoute
   '/meet-rita': typeof MeetRitaRoute
   '/one-on-one-classes': typeof OneOnOneClassesRoute
@@ -107,14 +153,21 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/programmes': typeof ProgrammesRoute
   '/reading-clubs': typeof ReadingClubsRoute
+  '/studio': typeof StudioRoute
   '/terms': typeof TermsRoute
   '/reita-explores/$slug': typeof ReitaExploresSlugRoute
+  '/reita-explores/worksheets': typeof ReitaExploresWorksheetsRoute
   '/reita-explores/': typeof ReitaExploresIndexRoute
+  '/reita-explores/activities/$slug': typeof ReitaExploresActivitiesSlugRoute
+  '/reita-explores/stories/$slug': typeof ReitaExploresStoriesSlugRoute
+  '/reita-explores/videos/$slug': typeof ReitaExploresVideosSlugRoute
+  '/reita-explores/videos/': typeof ReitaExploresVideosIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/classes': typeof ClassesRoute
   '/discover': typeof DiscoverRoute
+  '/how-reading-develops': typeof HowReadingDevelopsRoute
   '/literacy-resources': typeof LiteracyResourcesRoute
   '/meet-rita': typeof MeetRitaRoute
   '/one-on-one-classes': typeof OneOnOneClassesRoute
@@ -123,15 +176,22 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/programmes': typeof ProgrammesRoute
   '/reading-clubs': typeof ReadingClubsRoute
+  '/studio': typeof StudioRoute
   '/terms': typeof TermsRoute
   '/reita-explores/$slug': typeof ReitaExploresSlugRoute
+  '/reita-explores/worksheets': typeof ReitaExploresWorksheetsRoute
   '/reita-explores': typeof ReitaExploresIndexRoute
+  '/reita-explores/activities/$slug': typeof ReitaExploresActivitiesSlugRoute
+  '/reita-explores/stories/$slug': typeof ReitaExploresStoriesSlugRoute
+  '/reita-explores/videos/$slug': typeof ReitaExploresVideosSlugRoute
+  '/reita-explores/videos': typeof ReitaExploresVideosIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/classes': typeof ClassesRoute
   '/discover': typeof DiscoverRoute
+  '/how-reading-develops': typeof HowReadingDevelopsRoute
   '/literacy-resources': typeof LiteracyResourcesRoute
   '/meet-rita': typeof MeetRitaRoute
   '/one-on-one-classes': typeof OneOnOneClassesRoute
@@ -140,9 +200,15 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/programmes': typeof ProgrammesRoute
   '/reading-clubs': typeof ReadingClubsRoute
+  '/studio': typeof StudioRoute
   '/terms': typeof TermsRoute
   '/reita-explores/$slug': typeof ReitaExploresSlugRoute
+  '/reita-explores/worksheets': typeof ReitaExploresWorksheetsRoute
   '/reita-explores/': typeof ReitaExploresIndexRoute
+  '/reita-explores/activities/$slug': typeof ReitaExploresActivitiesSlugRoute
+  '/reita-explores/stories/$slug': typeof ReitaExploresStoriesSlugRoute
+  '/reita-explores/videos/$slug': typeof ReitaExploresVideosSlugRoute
+  '/reita-explores/videos/': typeof ReitaExploresVideosIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -150,6 +216,7 @@ export interface FileRouteTypes {
     | '/'
     | '/classes'
     | '/discover'
+    | '/how-reading-develops'
     | '/literacy-resources'
     | '/meet-rita'
     | '/one-on-one-classes'
@@ -158,14 +225,21 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/programmes'
     | '/reading-clubs'
+    | '/studio'
     | '/terms'
     | '/reita-explores/$slug'
+    | '/reita-explores/worksheets'
     | '/reita-explores/'
+    | '/reita-explores/activities/$slug'
+    | '/reita-explores/stories/$slug'
+    | '/reita-explores/videos/$slug'
+    | '/reita-explores/videos/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/classes'
     | '/discover'
+    | '/how-reading-develops'
     | '/literacy-resources'
     | '/meet-rita'
     | '/one-on-one-classes'
@@ -174,14 +248,21 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/programmes'
     | '/reading-clubs'
+    | '/studio'
     | '/terms'
     | '/reita-explores/$slug'
+    | '/reita-explores/worksheets'
     | '/reita-explores'
+    | '/reita-explores/activities/$slug'
+    | '/reita-explores/stories/$slug'
+    | '/reita-explores/videos/$slug'
+    | '/reita-explores/videos'
   id:
     | '__root__'
     | '/'
     | '/classes'
     | '/discover'
+    | '/how-reading-develops'
     | '/literacy-resources'
     | '/meet-rita'
     | '/one-on-one-classes'
@@ -190,15 +271,22 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/programmes'
     | '/reading-clubs'
+    | '/studio'
     | '/terms'
     | '/reita-explores/$slug'
+    | '/reita-explores/worksheets'
     | '/reita-explores/'
+    | '/reita-explores/activities/$slug'
+    | '/reita-explores/stories/$slug'
+    | '/reita-explores/videos/$slug'
+    | '/reita-explores/videos/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ClassesRoute: typeof ClassesRoute
   DiscoverRoute: typeof DiscoverRoute
+  HowReadingDevelopsRoute: typeof HowReadingDevelopsRoute
   LiteracyResourcesRoute: typeof LiteracyResourcesRoute
   MeetRitaRoute: typeof MeetRitaRoute
   OneOnOneClassesRoute: typeof OneOnOneClassesRoute
@@ -207,9 +295,15 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   ProgrammesRoute: typeof ProgrammesRoute
   ReadingClubsRoute: typeof ReadingClubsRoute
+  StudioRoute: typeof StudioRoute
   TermsRoute: typeof TermsRoute
   ReitaExploresSlugRoute: typeof ReitaExploresSlugRoute
+  ReitaExploresWorksheetsRoute: typeof ReitaExploresWorksheetsRoute
   ReitaExploresIndexRoute: typeof ReitaExploresIndexRoute
+  ReitaExploresActivitiesSlugRoute: typeof ReitaExploresActivitiesSlugRoute
+  ReitaExploresStoriesSlugRoute: typeof ReitaExploresStoriesSlugRoute
+  ReitaExploresVideosSlugRoute: typeof ReitaExploresVideosSlugRoute
+  ReitaExploresVideosIndexRoute: typeof ReitaExploresVideosIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -233,6 +327,13 @@ declare module '@tanstack/react-router' {
       path: '/discover'
       fullPath: '/discover'
       preLoaderRoute: typeof DiscoverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-reading-develops': {
+      id: '/how-reading-develops'
+      path: '/how-reading-develops'
+      fullPath: '/how-reading-develops'
+      preLoaderRoute: typeof HowReadingDevelopsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/literacy-resources': {
@@ -291,6 +392,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReadingClubsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/studio': {
+      id: '/studio'
+      path: '/studio'
+      fullPath: '/studio'
+      preLoaderRoute: typeof StudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -312,6 +420,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReitaExploresSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reita-explores/worksheets': {
+      id: '/reita-explores/worksheets'
+      path: '/reita-explores/worksheets'
+      fullPath: '/reita-explores/worksheets'
+      preLoaderRoute: typeof ReitaExploresWorksheetsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reita-explores/activities/$slug': {
+      id: '/reita-explores/activities/$slug'
+      path: '/reita-explores/activities/$slug'
+      fullPath: '/reita-explores/activities/$slug'
+      preLoaderRoute: typeof ReitaExploresActivitiesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reita-explores/stories/$slug': {
+      id: '/reita-explores/stories/$slug'
+      path: '/reita-explores/stories/$slug'
+      fullPath: '/reita-explores/stories/$slug'
+      preLoaderRoute: typeof ReitaExploresStoriesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reita-explores/videos/': {
+      id: '/reita-explores/videos/'
+      path: '/reita-explores/videos'
+      fullPath: '/reita-explores/videos/'
+      preLoaderRoute: typeof ReitaExploresVideosIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reita-explores/videos/$slug': {
+      id: '/reita-explores/videos/$slug'
+      path: '/reita-explores/videos/$slug'
+      fullPath: '/reita-explores/videos/$slug'
+      preLoaderRoute: typeof ReitaExploresVideosSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -319,6 +462,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ClassesRoute: ClassesRoute,
   DiscoverRoute: DiscoverRoute,
+  HowReadingDevelopsRoute: HowReadingDevelopsRoute,
   LiteracyResourcesRoute: LiteracyResourcesRoute,
   MeetRitaRoute: MeetRitaRoute,
   OneOnOneClassesRoute: OneOnOneClassesRoute,
@@ -327,9 +471,15 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   ProgrammesRoute: ProgrammesRoute,
   ReadingClubsRoute: ReadingClubsRoute,
+  StudioRoute: StudioRoute,
   TermsRoute: TermsRoute,
   ReitaExploresSlugRoute: ReitaExploresSlugRoute,
+  ReitaExploresWorksheetsRoute: ReitaExploresWorksheetsRoute,
   ReitaExploresIndexRoute: ReitaExploresIndexRoute,
+  ReitaExploresActivitiesSlugRoute: ReitaExploresActivitiesSlugRoute,
+  ReitaExploresStoriesSlugRoute: ReitaExploresStoriesSlugRoute,
+  ReitaExploresVideosSlugRoute: ReitaExploresVideosSlugRoute,
+  ReitaExploresVideosIndexRoute: ReitaExploresVideosIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

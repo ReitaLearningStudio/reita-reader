@@ -1,0 +1,120 @@
+import { useState, type FormEvent } from "react";
+import { buttonClass, textLinkClass } from "@/components/brand";
+import { TextField } from "@/components/studio/fields";
+import { supabase } from "@/integrations/supabase/client";
+import { STUDIO_EMAIL } from "@/lib/studio";
+
+export function SignIn() {
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [problem, setProblem] = useState("");
+
+  const run = async (work: () => Promise<void>) => {
+    setBusy(true);
+    setMessage("");
+    setProblem("");
+    try {
+      await work();
+    } catch {
+      setProblem("We couldn't connect. Check your internet and try again.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const signIn = (event: FormEvent) => {
+    event.preventDefault();
+    void run(async () => {
+      const { error } = await supabase.auth.signInWithPassword({ email: STUDIO_EMAIL, password });
+      if (error)
+        setProblem("That password didn't work. If this is your first visit, use the email link.");
+    });
+  };
+
+  /* The emailed link proves who owns the address, for a first visit and a forgotten password alike. */
+  const sendLink = () =>
+    run(async () => {
+      const { error } = await supabase.auth.signInWithOtp({
+        email: STUDIO_EMAIL,
+        options: { emailRedirectTo: `${window.location.origin}/studio` },
+      });
+      if (error) setProblem("The email wasn't sent. Wait a minute, then try again.");
+      else setMessage(`We sent a sign-in link to ${STUDIO_EMAIL}. Open it on this device.`);
+    });
+
+  return (
+    <form onSubmit={signIn} className="grid max-w-md gap-5">
+      <p className="text-lg text-body">
+        This private page is for <strong className="text-navy">{STUDIO_EMAIL}</strong> only.
+      </p>
+      <input type="hidden" name="username" value={STUDIO_EMAIL} autoComplete="username" />
+      <TextField
+        label="Password"
+        type="password"
+        autoComplete="current-password"
+        value={password}
+        onChange={setPassword}
+      />
+      <button type="submit" disabled={busy || !password} className={buttonClass("navy", "disabled:opacity-60")}>
+        Sign In
+      </button>
+      <div className="border-t border-rule pt-4">
+        <p className="text-body">First visit, or forgotten your password?</p>
+        <button type="button" disabled={busy} onClick={() => void sendLink()} className={textLinkClass()}>
+          Email me a sign-in link
+        </button>
+      </div>
+      <div aria-live="polite" className="font-semibold text-navy">
+        {message}
+        {problem ? <p className="text-destructive">{problem}</p> : null}
+      </div>
+    </form>
+  );
+}
+
+export function PasswordForm() {
+  const [password, setPassword] = useState("");
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const save = async (event: FormEvent) => {
+    event.preventDefault();
+    setBusy(true);
+    const { error } = await supabase.auth.updateUser({ password });
+    setBusy(false);
+    if (!error) setPassword("");
+    setMessage(
+      error
+        ? error.code === "weak_password"
+          ? "Choose a stronger password: longer, and not one used elsewhere."
+          : error.code === "same_password"
+            ? "That is already your password."
+            : "The password didn't save. Sign out, use a new email link and try again."
+        : "Password saved. Use it next time you sign in.",
+    );
+  };
+
+  return (
+    <form onSubmit={save} className="grid max-w-md gap-4">
+      <TextField
+        label="New password"
+        type="password"
+        autoComplete="new-password"
+        hint="At least 8 characters."
+        value={password}
+        onChange={setPassword}
+      />
+      <button
+        type="submit"
+        disabled={busy || password.length < 8}
+        className={buttonClass("navy", "disabled:opacity-60")}
+      >
+        Save Password
+      </button>
+      <p aria-live="polite" className="font-semibold text-navy">
+        {message}
+      </p>
+    </form>
+  );
+}

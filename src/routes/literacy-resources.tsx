@@ -37,7 +37,7 @@ export const Route = createFileRoute("/literacy-resources")({
     pageHead(
       "/literacy-resources",
       "Literacy Resources | Reita Learning Studio",
-      "Browse free literacy resources for ages 3–14 by category, age group and reading skill. Download Reita's reading level checker and read parent guides.",
+      "Browse free literacy resources for ages 3–14 by category, age group and reading skill. Download worksheets, learning packs and parent guides.",
     ),
   component: LiteracyResourcesPage,
 });
@@ -63,7 +63,7 @@ function LiteracyResourcesPage() {
     <PageShell>
       <PageHero
         title="Literacy Resources"
-        text="Support reading at home for ages 3–14. Download our free reading level checker or browse parent guides; worksheets and packs are coming soon."
+        text="Support reading at home for ages 3–14. Download free worksheets, learning packs and our reading level checker, or browse parent guides."
         photo="letter-card"
         alt="A young girl sitting on the floor holding up a letter R card"
       >
@@ -166,7 +166,7 @@ function ResourceCard({ resource }: { resource: Resource }) {
         <a href={resource.file} target="_blank" rel="noopener noreferrer" aria-label={`Preview PDF: ${resource.title}`}>
           <img
             src={resource.preview}
-            alt="First page of Reita's reading level checker: Can your child read this?"
+            alt={`First page of ${resource.title}`}
             width={637}
             height={900}
             loading="lazy"
@@ -176,7 +176,7 @@ function ResourceCard({ resource }: { resource: Resource }) {
       ) : null}
       <p className="text-sm font-semibold text-navy">{kind}</p>
       {resource.file && resource.access === "free" ? (
-        <p className="mt-2 text-sm font-semibold text-navy">FREE · PDF · 5 pages</p>
+        <p className="mt-2 text-sm font-semibold text-navy">FREE · PDF{resource.pages ? ` · ${resource.pages} pages` : ""}</p>
       ) : null}
       <h2 className="mt-3 text-2xl text-navy">{resource.title}</h2>
       <p className="mt-2 leading-relaxed text-body">{resource.text}</p>
@@ -193,6 +193,11 @@ function ResourceCard({ resource }: { resource: Resource }) {
             <a href={resource.file} download className={buttonClass("navy")}>
               Download Free Resource<span className="sr-only">: {resource.title}</span>
             </a>
+            {resource.page ? (
+              <Link to={resource.page} className={textLinkClass()}>
+                Read online<span className="sr-only">: {resource.title}</span>
+              </Link>
+            ) : null}
             <a href={resource.file} target="_blank" rel="noopener noreferrer" className={textLinkClass()}>
               Preview PDF<span className="sr-only">: {resource.title} (opens in a new tab)</span>
             </a>

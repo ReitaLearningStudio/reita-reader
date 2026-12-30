@@ -1,137 +1,184 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { buttonClass, textLinkClass } from "@/components/brand";
-import { ExploresCard, ExploresCover } from "@/components/explores-video";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
+import { buttonClass, SectionHeading, textLinkClass } from "@/components/brand";
+import {
+  ActivityCard,
+  AreaCard,
+  DownloadCard,
+  StoryFeature,
+  VideoCard,
+} from "@/components/explores/cards";
+import { ExploresIntro, ExploresMissing } from "@/components/explores/page-parts";
+import { SoundExplorer } from "@/components/explores/sound-explorer";
 import { PageShell } from "@/components/page-shell";
-import { EXPLORES_CATEGORIES, EXPLORES_VIDEOS, relatedVideos } from "@/lib/explores";
+import { AREAS, LEVELS, OLD_PAGES, VIDEO_TOPICS } from "@/lib/explores/areas";
+import { library, loadStudio } from "@/lib/explores/content";
+import type { Activity } from "@/lib/explores/types";
 import { pageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/reita-explores/$slug")({
-  loader: ({ params }) => {
-    const video = EXPLORES_VIDEOS.find((item) => item.slug === params.slug);
-    if (!video) throw notFound();
-    return { video };
+  loader: async ({ params }) => {
+    const old = OLD_PAGES[params.slug];
+    if (old)
+      throw redirect({
+        to: "/reita-explores/$slug",
+        params: { slug: old.slug },
+        ...(old.hash ? { hash: old.hash } : {}),
+        statusCode: 301,
+      });
+    const area = AREAS.find((item) => item.slug === params.slug);
+    if (!area) throw notFound();
+    return { slug: area.slug, studio: await loadStudio() };
   },
-  head: ({ loaderData, params }) => {
-    const video = loaderData?.video;
-    const head = pageHead(
+  head: ({ params }) => {
+    const area = AREAS.find((item) => item.slug === params.slug);
+    return pageHead(
       `/reita-explores/${params.slug}`,
-      `${video?.title ?? "Video not found"} | Reita Explores`,
-      video?.text ?? "This Reita Explores video could not be found.",
+      `${area?.title ?? "Page not found"} | Reita Explores`,
+      area
+        ? `${area.text} Free activities for children from Reita Explores.`
+        : "This Reita Explores page could not be found.",
     );
-    /* Keep pages without a video out of search results until it is added. */
-    return video?.youtubeId
-      ? head
-      : { ...head, meta: [...head.meta, { name: "robots", content: "noindex" }] };
   },
-  component: ExploresVideoPage,
-  notFoundComponent: VideoNotFound,
-  errorComponent: VideoError,
+  component: AreaPage,
+  notFoundComponent: () => <ExploresMissing title="We couldn't find that page" />,
+  errorComponent: () => <ExploresMissing title="This page didn't load" />,
 });
 
-function VideoError() {
-  return (
-    <PageShell>
-      <section className="container-px mx-auto max-w-7xl py-20">
-        <h1 className="text-4xl text-navy">This video page didn't load</h1>
-        <Link to="/reita-explores" className={buttonClass("navy", "mt-8")}>
-          See All Videos
-        </Link>
-      </section>
-    </PageShell>
-  );
-}
-
-function VideoNotFound() {
-  return (
-    <PageShell>
-      <section className="container-px mx-auto max-w-7xl py-20">
-        <h1 className="text-4xl text-navy">We couldn't find that video</h1>
-        <Link to="/reita-explores" className={buttonClass("navy", "mt-8")}>
-          See All Videos
-        </Link>
-      </section>
-    </PageShell>
-  );
-}
-
-function ExploresVideoPage() {
-  const { video } = Route.useLoaderData();
-  const category = EXPLORES_CATEGORIES.find((item) => item.slug === video.category);
+function AreaPage() {
+  const { slug, studio } = Route.useLoaderData();
+  const { activities, stories, downloads, videos, recordings } = library(studio);
+  const area = AREAS.find((item) => item.slug === slug)!;
+  const features: readonly { id: string; title: string; text: string }[] = area.features;
+  const topics = features.map((item) => item.id);
+  const areaDownloads = downloads.filter((item) => topics.includes(item.topic));
+  const videoTopics = VIDEO_TOPICS.filter((topic) => topic.area === slug).map((t) => t.slug);
+  const areaVideos = videos.filter((video) => videoTopics.includes(video.topic));
 
   return (
     <PageShell>
-      <section className="bg-butter">
-        <div className="container-px mx-auto max-w-5xl pt-6 pb-12 sm:pb-16">
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-3">
-            <Link to="/reita-explores" className={textLinkClass("decoration-navy")}>
-              Reita Explores
-            </Link>
-            {category ? (
-              <>
-                <span aria-hidden>/</span>
-                <Link
-                  to="/reita-explores"
-                  search={{ category: category.slug }}
-                  className={textLinkClass("decoration-navy")}
-                >
-                  {category.label}
-                </Link>
-              </>
-            ) : null}
-          </nav>
-          <h1 className="mt-4 text-4xl text-balance text-navy sm:text-5xl">{video.title}</h1>
-          <p className="mt-3 text-lg text-navy">{video.text}</p>
-          <div className="mt-8">
-            {video.youtubeId ? (
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?rel=0`}
-                title={video.title}
-                allow="encrypted-media; picture-in-picture"
-                allowFullScreen
-                className="aspect-video w-full rounded-md bg-navy"
-              />
-            ) : (
-              <>
-                <ExploresCover video={video} large />
-                <p className="mt-4 font-medium text-navy">
-                  This video is being prepared. Try the activity below while you wait.
-                </p>
-              </>
-            )}
-          </div>
-        </div>
-      </section>
-
-      <section className="container-px mx-auto grid max-w-5xl gap-10 py-14 sm:py-20 md:grid-cols-2 lg:gap-16">
-        <div className="border-t-2 border-navy pt-5">
-          <h2 className="text-2xl text-navy">Try this at home</h2>
-          <p className="mt-3 text-lg leading-relaxed text-body">{video.activity}</p>
-        </div>
-        <div className="border-t-2 border-navy pt-5">
-          <h2 className="text-2xl text-navy">What children practise</h2>
-          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-lg text-body marker:text-navy">
-            {video.practise.map((item) => (
-              <li key={item}>{item}</li>
+      <ExploresIntro title={area.title} text={area.text}>
+        {features.length > 1 ? (
+          <p className="mt-5 flex flex-wrap gap-x-7">
+            {features.map((feature) => (
+              <a key={feature.id} href={`#${feature.id}`} className={textLinkClass("decoration-navy")}>
+                {feature.title}
+              </a>
             ))}
-          </ul>
-        </div>
-      </section>
+          </p>
+        ) : null}
+      </ExploresIntro>
 
-      <section className="bg-neutral py-14 sm:py-20">
-        <div className="container-px mx-auto max-w-7xl">
-          <h2 className="text-3xl text-navy">Related videos</h2>
-          <ul className="mt-8 grid gap-x-7 gap-y-10 sm:grid-cols-3">
-            {relatedVideos(video).map((item) => (
-              <li key={item.slug}>
-                <ExploresCard video={item} />
+      {slug === "story-world" ? (
+        <section aria-label="Stories" className="container-px mx-auto max-w-7xl py-14 sm:py-20">
+          <SectionHeading title="Stories" />
+          <div className="mt-9 grid gap-16">
+            {stories.map((story) => (
+              <StoryFeature key={story.slug} story={story} watch />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {features.map((feature, index) => (
+        <section
+          key={feature.id}
+          id={feature.id}
+          className={`scroll-mt-20 py-14 sm:py-20 ${index % 2 || slug === "story-world" ? "bg-sky-soft" : ""}`}
+        >
+          <div className="container-px mx-auto max-w-7xl">
+            <SectionHeading title={feature.title}>{feature.text}</SectionHeading>
+            {feature.id === "phonics" ? (
+              <div className="mt-9">
+                <SoundExplorer recordings={recordings} />
+                <p className="mt-4 text-body">
+                  A letter between lines, such as /s/, means the sound, not the letter's name.
+                </p>
+              </div>
+            ) : null}
+            <ByLevel activities={activities.filter((item) => item.topic === feature.id)} />
+          </div>
+        </section>
+      ))}
+
+      {slug === "reading-challenges" ? (
+        <section className="bg-sky-soft py-14 sm:py-20">
+          <div className="container-px mx-auto max-w-7xl">
+            <SectionHeading title="More challenges by level">
+              Sounds, words and meaning from across Reita Explores.
+            </SectionHeading>
+            <ByLevel activities={activities.filter((item) => item.topic !== "quizzes")} />
+          </div>
+        </section>
+      ) : null}
+
+      {areaVideos.length ? (
+        <section className="container-px mx-auto max-w-7xl py-14 sm:py-20">
+          <SectionHeading title="Watch" />
+          <ul className="mt-9 grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {areaVideos.map((video) => (
+              <li key={video.slug}>
+                <VideoCard video={video} />
               </li>
             ))}
           </ul>
-          <Link to="/reita-explores" className={textLinkClass("mt-8")}>
-            See all videos
-          </Link>
-        </div>
+        </section>
+      ) : null}
+
+      {areaDownloads.length ? (
+        <section className="bg-neutral py-14 sm:py-20">
+          <div className="container-px mx-auto max-w-7xl">
+            <SectionHeading title="Print and practise" />
+            <ul className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {areaDownloads.map((item) => (
+                <li key={item.slug}>
+                  <DownloadCard item={item} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
+
+      <section className="container-px mx-auto max-w-7xl py-14 sm:py-20">
+        <SectionHeading title="Keep exploring" />
+        <ul className="mt-9 grid gap-x-7 gap-y-10 sm:grid-cols-3">
+          {AREAS.filter((item) => item.slug !== slug).map((item) => (
+            <li key={item.slug}>
+              <AreaCard area={item} />
+            </li>
+          ))}
+        </ul>
+        <Link to="/reita-explores/videos" className={buttonClass("outline", "mt-10")}>
+          Open the Video Library
+        </Link>
       </section>
     </PageShell>
+  );
+}
+
+function ByLevel({ activities }: { activities: Activity[] }) {
+  return (
+    <div className="mt-10 grid gap-12">
+      {LEVELS.map((level) => {
+        const items = activities.filter((item) => item.level === level.level);
+        return items.length ? (
+          <div key={level.level}>
+            <h3 className="border-t-2 border-navy pt-4 text-2xl text-navy">
+              {level.label}
+              <span className="ml-3 font-sans text-base font-medium text-body">
+                {level.text} · {level.ages}
+              </span>
+            </h3>
+            <ul className="mt-6 grid gap-x-7 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+              {items.map((activity) => (
+                <li key={activity.slug}>
+                  <ActivityCard activity={activity} heading="h4" />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null;
+      })}
+    </div>
   );
 }
