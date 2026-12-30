@@ -4,12 +4,7 @@ import { buttonClass, textLinkClass } from "@/components/brand";
 import { SayButton } from "@/components/explores/say-button";
 import { Picture } from "@/components/explores/cards";
 import { isBuilt, mix, mixTiles } from "@/lib/explores/play";
-import type {
-  BuildQuestion,
-  ChoiceQuestion,
-  MatchQuestion,
-  Question,
-} from "@/lib/explores/types";
+import type { BuildQuestion, ChoiceQuestion, MatchQuestion, Question } from "@/lib/explores/types";
 import { cn } from "@/lib/utils";
 
 type AnswerProps<T> = {
@@ -78,7 +73,11 @@ export function QuestionPlayer({
           ))}
         </p>
         <h2 ref={top} tabIndex={-1} className="mt-5 text-4xl text-navy outline-hidden">
-          {stars === 3 ? "Brilliant! Every one right." : stars === 2 ? "Good work!" : "You finished!"}
+          {stars === 3
+            ? "Brilliant! Every one right."
+            : stars === 2
+              ? "Good work!"
+              : "You finished!"}
         </h2>
         <p className="mt-3 text-lg text-navy">
           You got {score} of {total} right the first time.
@@ -145,7 +144,9 @@ export function QuestionPlayer({
         </h2>
         {question.type !== "match" && (question.picture || question.say) ? (
           <div className="mt-5 flex flex-wrap items-center gap-5">
-            {question.picture ? <Picture name={question.picture} className="size-32 sm:size-40" /> : null}
+            {question.picture ? (
+              <Picture name={question.picture} className="size-32 sm:size-40" />
+            ) : null}
             {question.say ? (
               <SayButton src={question.say} label={question.picture ? "Hear the word" : "Listen"} />
             ) : null}
@@ -268,7 +269,10 @@ function Build({ question, seed, done, onRight, onWrong }: AnswerProps<BuildQues
     <div>
       <ol
         aria-label={isWord ? "Your word" : "Your sentence"}
-        className={cn("flex flex-wrap gap-2.5", !isWord && "min-h-16 border-b-2 border-navy pb-2.5")}
+        className={cn(
+          "flex flex-wrap gap-2.5",
+          !isWord && "min-h-16 border-b-2 border-navy pb-2.5",
+        )}
       >
         {isWord
           ? question.parts.map((_, slot) => (
@@ -360,7 +364,11 @@ function PlacedTile({
 
 function Match({ question, seed, done, onRight, onWrong }: AnswerProps<MatchQuestion>) {
   const rights = useMemo(
-    () => mix(question.pairs.map((_, index) => index), seed),
+    () =>
+      mix(
+        question.pairs.map((_, index) => index),
+        seed,
+      ),
     [question, seed],
   );
   const [chosen, setChosen] = useState<number>();

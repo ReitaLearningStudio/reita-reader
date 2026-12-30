@@ -1,7 +1,6 @@
 import type { Json } from "@/integrations/supabase/types";
 import { supabase } from "@/integrations/supabase/client";
-import { BUCKET } from "@/lib/explores/content";
-import { SCHEMAS, type Kind } from "@/lib/explores/types";
+import { BUCKET, SCHEMAS, type Kind } from "@/lib/explores/types";
 
 /* The only account allowed to change content; the database enforces the same address. */
 export const STUDIO_EMAIL = "ReitaLearningStudio@gmail.com";
@@ -123,7 +122,10 @@ export async function saveContent(draft: Draft, published: boolean): Promise<Dra
     if (!error)
       return { ...draft, slug, published, saved: true, data: checked.data as Draft["data"] };
     /* Another item already uses this web address: try the next number. */
-    if (error.code === "23505" && !draft.slug) continue;
+    if (error.code === "23505") {
+      if (!draft.slug) continue;
+      throw new Error("You already have one of these. Go back to the list and edit it instead.");
+    }
     throw new Error("It didn't save. Check your connection and try again.");
   }
   throw new Error("Another item already has this title. Change the title and try again.");
@@ -147,7 +149,13 @@ export async function uploadFile(id: string, file: File, onProgress: (percent: n
   const token = data.session?.access_token;
   if (!token) throw new Error("Your sign-in has ended. Sign in again to upload.");
   const dot = file.name.lastIndexOf(".");
-  const extension = dot > 0 ? file.name.slice(dot + 1).toLowerCase().replace(/[^a-z0-9]/g, "") : "";
+  const extension =
+    dot > 0
+      ? file.name
+          .slice(dot + 1)
+          .toLowerCase()
+          .replace(/[^a-z0-9]/g, "")
+      : "";
   const name = slugify(dot > 0 ? file.name.slice(0, dot) : file.name) || "file";
   const path = `${id}/${Date.now()}-${name}${extension ? `.${extension}` : ""}`;
 

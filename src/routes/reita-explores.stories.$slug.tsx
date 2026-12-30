@@ -50,7 +50,10 @@ function StoryPage() {
           ) : null}
         </div>
       </ExploresIntro>
-      <section aria-label="Read the story" className="container-px mx-auto max-w-5xl py-10 sm:py-14">
+      <section
+        aria-label="Read the story"
+        className="container-px mx-auto max-w-5xl py-10 sm:py-14"
+      >
         <StoryReader key={story.slug} story={story} />
       </section>
       {story.words?.length ? (
@@ -68,7 +71,10 @@ function StoryPage() {
           </div>
         </section>
       ) : null}
-      <section id="questions" className="container-px mx-auto max-w-5xl scroll-mt-20 py-12 sm:py-16">
+      <section
+        id="questions"
+        className="container-px mx-auto max-w-5xl scroll-mt-20 py-12 sm:py-16"
+      >
         {story.questions.length ? (
           <>
             <h2 className="mb-7 text-3xl text-navy">What do you remember?</h2>

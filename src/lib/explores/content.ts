@@ -2,6 +2,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { ACTIVITIES } from "@/lib/explores/activities";
 import { DOWNLOADS, STORIES, VIDEOS } from "@/lib/explores/library";
 import {
+  BUCKET,
   SCHEMAS,
   type Activity,
   type Download,
@@ -10,7 +11,6 @@ import {
   type Video,
 } from "@/lib/explores/types";
 
-export const BUCKET = "explores";
 const STORED = "storage:";
 const DAY = 60 * 60 * 24;
 
@@ -23,7 +23,13 @@ export type StudioContent = {
   sound: { slug: string; audio: string }[];
 };
 
-const empty = (): StudioContent => ({ activity: [], story: [], download: [], video: [], sound: [] });
+const empty = (): StudioContent => ({
+  activity: [],
+  story: [],
+  download: [],
+  video: [],
+  sound: [],
+});
 
 function storedPaths(value: unknown, found = new Set<string>()) {
   if (typeof value === "string") {

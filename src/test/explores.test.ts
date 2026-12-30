@@ -95,7 +95,7 @@ test("every PDF in the library exists and is a real PDF", () => {
   const slugs = [...source.matchAll(/pack\(\n\s+"([a-z-]+)"/g)].map((match) => match[1]);
   expect(slugs.length).toBe(7);
   for (const slug of slugs)
-    expect(readFileSync(`public/downloads/reita-explores-${slug}.pdf`).subarray(0, 5).toString()).toBe(
-      "%PDF-",
-    );
+    expect(
+      readFileSync(`public/downloads/reita-explores-${slug}.pdf`).subarray(0, 5).toString(),
+    ).toBe("%PDF-");
 });

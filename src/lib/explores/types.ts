@@ -7,6 +7,9 @@ import { z } from "zod";
  *
  * Pictures and audio are a name from the built-in bank, a web address, or "storage:<path>".
  */
+/* Private storage for files the owner uploads. */
+export const BUCKET = "explores";
+
 const text = z.string().trim();
 const media = text.min(1);
 

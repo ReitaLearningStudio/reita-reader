@@ -263,7 +263,8 @@ export const ACTIVITIES: Activity[] = [
     topic: "word-building",
     level: 2,
     picture: "cup",
-    instructions: "Say the word slowly. Is the sound at the beginning, in the middle or at the end?",
+    instructions:
+      "Say the word slowly. Is the sound at the beginning, in the middle or at the end?",
     questions: [
       where("cup", "p", 2),
       where("map", "m", 0),
@@ -477,16 +478,16 @@ export const ACTIVITIES: Activity[] = [
         "Far too hot",
         "Easy to make",
       ]),
-      clue(
-        "Water was scarce during the dry months, so every family saved each drop.",
-        "scarce",
-        ["In short supply", "Bright and clear", "Free for everyone"],
-      ),
-      clue(
-        "Her instructions were so concise that they fitted on one small card.",
-        "concise",
-        ["Short and clear", "Hard to follow", "Written long ago"],
-      ),
+      clue("Water was scarce during the dry months, so every family saved each drop.", "scarce", [
+        "In short supply",
+        "Bright and clear",
+        "Free for everyone",
+      ]),
+      clue("Her instructions were so concise that they fitted on one small card.", "concise", [
+        "Short and clear",
+        "Hard to follow",
+        "Written long ago",
+      ]),
     ],
   },
   {

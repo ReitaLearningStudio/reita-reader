@@ -71,7 +71,11 @@ export function AreaCard({ area, heading: Heading = "h3" }: { area: Area; headin
     "reading-challenges": "bg-sky",
   }[area.slug];
   return (
-    <Link to="/reita-explores/$slug" params={{ slug: area.slug }} className="group block rounded-md">
+    <Link
+      to="/reita-explores/$slug"
+      params={{ slug: area.slug }}
+      className="group block rounded-md"
+    >
       <Cover tint={tint} label={<ArrowRight className="size-4" />}>
         {area.pictures.map((name) => (
           <Picture key={name} name={name} className="h-[88%] w-[29%]" />
@@ -236,12 +240,7 @@ export function DownloadCard({ item }: { item: Download }) {
         <a href={downloadUrl(item)} download className={buttonClass("navy")}>
           Download PDF<span className="sr-only">: {item.title}</span>
         </a>
-        <a
-          href={item.file}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={textLinkClass()}
-        >
+        <a href={item.file} target="_blank" rel="noopener noreferrer" className={textLinkClass()}>
           Preview<span className="sr-only">: {item.title} (opens in a new tab)</span>
         </a>
       </div>

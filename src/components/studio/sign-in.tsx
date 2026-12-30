@@ -56,12 +56,21 @@ export function SignIn() {
         value={password}
         onChange={setPassword}
       />
-      <button type="submit" disabled={busy || !password} className={buttonClass("navy", "disabled:opacity-60")}>
+      <button
+        type="submit"
+        disabled={busy || !password}
+        className={buttonClass("navy", "disabled:opacity-60")}
+      >
         Sign In
       </button>
       <div className="border-t border-rule pt-4">
         <p className="text-body">First visit, or forgotten your password?</p>
-        <button type="button" disabled={busy} onClick={() => void sendLink()} className={textLinkClass()}>
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => void sendLink()}
+          className={textLinkClass()}
+        >
           Email me a sign-in link
         </button>
       </div>

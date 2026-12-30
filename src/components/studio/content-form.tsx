@@ -46,7 +46,12 @@ export function ContentForm({
   const set = (key: string, value: unknown) =>
     onChange({ ...draft, data: { ...data, [key]: value } });
   const field = (key: string, label: string, more: { hint?: string; multiline?: boolean } = {}) => (
-    <TextField label={label} value={str(data[key])} onChange={(value) => set(key, value)} {...more} />
+    <TextField
+      label={label}
+      value={str(data[key])}
+      onChange={(value) => set(key, value)}
+      {...more}
+    />
   );
 
   if (draft.kind === "sound") {
@@ -120,7 +125,13 @@ export function ContentForm({
           <SelectField
             label="Topic"
             value={str(data["topic"])}
-            options={topics(["phonics", "word-building", "vocabulary", "comprehension", "literacy"])}
+            options={topics([
+              "phonics",
+              "word-building",
+              "vocabulary",
+              "comprehension",
+              "literacy",
+            ])}
             onChange={(value) => set("topic", value)}
           />
           {field("ages", "Ages")}
@@ -148,7 +159,13 @@ export function ContentForm({
             <SelectField
               label="Topic"
               value={str(data["topic"])}
-              options={topics(["phonics", "word-building", "vocabulary", "comprehension", "quizzes"])}
+              options={topics([
+                "phonics",
+                "word-building",
+                "vocabulary",
+                "comprehension",
+                "quizzes",
+              ])}
               onChange={(value) => set("topic", value)}
             />
             <SelectField
@@ -169,7 +186,11 @@ export function ContentForm({
             value={str(data["picture"])}
             onChange={(value) => set("picture", value)}
           />
-          <Questions id={id} items={list(data["questions"])} onChange={(v) => set("questions", v)} />
+          <Questions
+            id={id}
+            items={list(data["questions"])}
+            onChange={(v) => set("questions", v)}
+          />
         </>
       ) : null}
 
@@ -236,7 +257,11 @@ export function ContentForm({
               </div>
             )}
           </ListField>
-          <Questions id={id} items={list(data["questions"])} onChange={(v) => set("questions", v)} />
+          <Questions
+            id={id}
+            items={list(data["questions"])}
+            onChange={(v) => set("questions", v)}
+          />
         </>
       ) : null}
     </>
@@ -292,7 +317,11 @@ function Questions({
       {(item, update) => {
         const type =
           item["type"] === "build" && item["joins"] === "sentence" ? "sentence" : str(item["type"]);
-        const text = (key: string, label: string, more: { hint?: string; multiline?: boolean } = {}) => (
+        const text = (
+          key: string,
+          label: string,
+          more: { hint?: string; multiline?: boolean } = {},
+        ) => (
           <TextField
             label={label}
             value={str(item[key])}
@@ -390,15 +419,7 @@ function Questions({
   );
 }
 
-function Options({
-  id,
-  item,
-  update,
-}: {
-  id: string;
-  item: Loose;
-  update: (item: Loose) => void;
-}) {
+function Options({ id, item, update }: { id: string; item: Loose; update: (item: Loose) => void }) {
   const answer = Number(item["answer"] ?? 0);
   return (
     <ListField

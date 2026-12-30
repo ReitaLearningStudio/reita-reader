@@ -60,7 +60,11 @@ function AreaPage() {
         {features.length > 1 ? (
           <p className="mt-5 flex flex-wrap gap-x-7">
             {features.map((feature) => (
-              <a key={feature.id} href={`#${feature.id}`} className={textLinkClass("decoration-navy")}>
+              <a
+                key={feature.id}
+                href={`#${feature.id}`}
+                className={textLinkClass("decoration-navy")}
+              >
                 {feature.title}
               </a>
             ))}

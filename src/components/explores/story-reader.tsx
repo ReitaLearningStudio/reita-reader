@@ -23,10 +23,7 @@ export function StoryReader({ story }: { story: Story }) {
   };
 
   return (
-    <div
-      ref={book}
-      className="scroll-mt-24 overflow-hidden rounded-md border border-navy bg-card"
-    >
+    <div ref={book} className="scroll-mt-24 overflow-hidden rounded-md border border-navy bg-card">
       {page.picture ? (
         <img
           key={page.picture}
@@ -48,7 +45,10 @@ export function StoryReader({ story }: { story: Story }) {
           type="button"
           onClick={() => turn(index - 1)}
           disabled={index === 0}
-          className={buttonClass("outline", "gap-2 disabled:pointer-events-none disabled:opacity-40")}
+          className={buttonClass(
+            "outline",
+            "gap-2 disabled:pointer-events-none disabled:opacity-40",
+          )}
         >
           <ArrowLeft className="size-5" aria-hidden />
           Back
@@ -64,7 +64,11 @@ export function StoryReader({ story }: { story: Story }) {
             Answer the Questions
           </a>
         ) : (
-          <button type="button" onClick={() => turn(index + 1)} className={buttonClass("navy", "gap-2")}>
+          <button
+            type="button"
+            onClick={() => turn(index + 1)}
+            className={buttonClass("navy", "gap-2")}
+          >
             Next
             <ArrowRight className="size-5" aria-hidden />
           </button>

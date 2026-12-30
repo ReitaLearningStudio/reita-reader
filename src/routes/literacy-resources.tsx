@@ -163,7 +163,12 @@ function ResourceCard({ resource }: { resource: Resource }) {
   return (
     <li className="flex flex-col rounded-md border border-rule p-6">
       {resource.preview ? (
-        <a href={resource.file} target="_blank" rel="noopener noreferrer" aria-label={`Preview PDF: ${resource.title}`}>
+        <a
+          href={resource.file}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Preview PDF: ${resource.title}`}
+        >
           <img
             src={resource.preview}
             alt={`First page of ${resource.title}`}
@@ -176,7 +181,9 @@ function ResourceCard({ resource }: { resource: Resource }) {
       ) : null}
       <p className="text-sm font-semibold text-navy">{kind}</p>
       {resource.file && resource.access === "free" ? (
-        <p className="mt-2 text-sm font-semibold text-navy">FREE · PDF{resource.pages ? ` · ${resource.pages} pages` : ""}</p>
+        <p className="mt-2 text-sm font-semibold text-navy">
+          FREE · PDF{resource.pages ? ` · ${resource.pages} pages` : ""}
+        </p>
       ) : null}
       <h2 className="mt-3 text-2xl text-navy">{resource.title}</h2>
       <p className="mt-2 leading-relaxed text-body">{resource.text}</p>
@@ -198,7 +205,12 @@ function ResourceCard({ resource }: { resource: Resource }) {
                 Read online<span className="sr-only">: {resource.title}</span>
               </Link>
             ) : null}
-            <a href={resource.file} target="_blank" rel="noopener noreferrer" className={textLinkClass()}>
+            <a
+              href={resource.file}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={textLinkClass()}
+            >
               Preview PDF<span className="sr-only">: {resource.title} (opens in a new tab)</span>
             </a>
           </div>

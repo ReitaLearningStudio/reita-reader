@@ -16,10 +16,7 @@ import { checkDraft, deleteContent, listContent, saveContent, type Draft } from 
 export const Route = createFileRoute("/studio")({
   ssr: false,
   head: () => ({
-    meta: [
-      { title: "Studio | Reita Explores" },
-      { name: "robots", content: "noindex, nofollow" },
-    ],
+    meta: [{ title: "Studio | Reita Explores" }, { name: "robots", content: "noindex, nofollow" }],
   }),
   component: StudioPage,
 });
@@ -127,8 +124,7 @@ function Manager() {
   const content = useQuery({ queryKey: ["studio-content"], queryFn: listContent });
   const tab = KINDS.find((item) => item.kind === kind)!;
 
-  if (draft)
-    return <Editor key={draft.id} start={draft} onClose={() => setDraft(undefined)} />;
+  if (draft) return <Editor key={draft.id} start={draft} onClose={() => setDraft(undefined)} />;
 
   const mine = (content.data ?? []).filter((item) => item.kind === kind);
   const builtIn = {
