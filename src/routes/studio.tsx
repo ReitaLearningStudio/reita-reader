@@ -154,10 +154,10 @@ function Manager() {
     });
   };
 
-  const spaceRow = (label: string, item: Draft | null, open: () => void) => (
+  const spaceRow = (label: string, title: string, item: Draft | null, open: () => void) => (
     <Row
       key={label}
-      title={item?.title ? `${label}: ${item.title}` : label}
+      title={[label, item?.title ?? title].filter(Boolean).join(": ")}
       note={!item ? "Empty" : item.published ? "On the website" : "Draft, not on the website"}
       action={item ? "Edit" : "Upload"}
       onClick={item ? () => setDraft(item) : open}
@@ -185,15 +185,18 @@ function Manager() {
           <h2 className="mt-8 text-2xl text-navy">Founder Videos</h2>
           <ul className="mt-3 border-t border-rule">
             {FOUNDER_SPACES.map((space, index) =>
-              spaceRow(`Founder Video ${index + 1}`, founder.spaces[index] ?? null, () =>
-                start({ ...space, text: "", topic: "founder" }),
+              spaceRow(
+                `Founder Video ${index + 1}`,
+                space.title,
+                founder.spaces[index] ?? null,
+                () => start({ ...space, text: "", topic: "founder" }),
               ),
             )}
           </ul>
           <h2 className="mt-10 text-2xl text-navy">Video Stories</h2>
           <ul className="mt-3 border-t border-rule">
             {STORY_SPACES.map((space, index) =>
-              spaceRow(`Video Story ${index + 1}`, stories.spaces[index] ?? null, () =>
+              spaceRow(`Video Story ${index + 1}`, space.title, stories.spaces[index] ?? null, () =>
                 start({ ...space, text: "", topic: "stories" }),
               ),
             )}
