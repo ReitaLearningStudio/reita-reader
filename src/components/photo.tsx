@@ -17,6 +17,7 @@ const SIZES = {
   "picture-book": [1200, 1008],
   "outdoor-reader": [1200, 800],
   "older-reader": [1200, 800],
+  "upper-reader": [1200, 800],
   "letter-cards-floor": [1200, 800],
   "reading-at-home": [1200, 800],
   "bedtime-story": [1200, 1494],
