@@ -281,7 +281,7 @@ function Manager() {
         </>
       ) : null}
 
-      <AccordionItem title="Set or change my password" className="mt-12 border-t">
+      <AccordionItem title="Change my password" className="mt-12 border-t">
         <PasswordForm />
       </AccordionItem>
     </>

@@ -18,3 +18,4 @@
 - Build every page from the shared pieces: colour tokens in `src/styles.css`, buttons, links and headings in `src/components/brand.tsx`, header and footer components, contact links in `src/lib/site.ts`; the owner asked for one reusable design system, not per-page styles.
 - Keep growing content (programmes, class options, resources, videos, reviews, guides) in typed lists in `src/lib/`, with "coming soon" derived from a missing file or video id, so new offerings are added without touching page layouts.
 - Reita Explores additions made by the owner live in the `explores_content` table and private `explores` bucket, edited at `/studio`; `src/lib/explores/content.ts` merges them over the built-in lists, which must still show when the backend is unavailable.
+- Public registration is off and the Studio has one owner account: emailed password links go to the Lovable address, because the sign-in service rejects return links to the Netlify domain.

@@ -35,6 +35,7 @@
 - [ ] Waiting for owner: approve the preview, then publish on Lovable and deploy on Netlify, then confirm the two old photographs are gone from both sites.
 - [x] Review AI images for realism; selectively refine small-group, Upper learner and smiling reader; use the owner's exact shared disclosure and preserve her original portrait.
 - [x] Reita Explores library: 21 activities, letter sounds, story with video, seven PDFs, video library, How Reading Develops, private Studio; pages checked at three sizes.
-- [ ] Waiting for owner: first sign-in at `/studio`, then a real upload can be confirmed (tested only with stand-in data).
+- [x] Owner account created, public registration closed, password set/reset by email added.
+- [ ] Waiting for owner: publish on Lovable, then first sign-in at `/studio`, then a real upload can be confirmed (tested only with stand-in data).
 - [ ] Waiting for owner: two founder videos.
 - [ ] Waiting for owner: keep Reita Explores live or roll back in Netlify (it deployed without approval on 30 December 2026).

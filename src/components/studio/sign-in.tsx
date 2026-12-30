@@ -94,7 +94,9 @@ export function SignIn({ linkFailed = false }: { linkFailed?: boolean }) {
   );
 }
 
+/* With onSaved, the visitor came from an emailed link and has no current password to give. */
 export function PasswordForm({ onSaved }: { onSaved?: () => void }) {
+  const [current, setCurrent] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -102,10 +104,13 @@ export function PasswordForm({ onSaved }: { onSaved?: () => void }) {
   const save = async (event: FormEvent) => {
     event.preventDefault();
     setBusy(true);
-    const { error } = await supabase.auth.updateUser({ password });
+    const { error } = await supabase.auth.updateUser(
+      onSaved ? { password } : { password, current_password: current },
+    );
     setBusy(false);
     if (!error) {
       setPassword("");
+      setCurrent("");
       onSaved?.();
     }
     setMessage(
@@ -114,13 +119,24 @@ export function PasswordForm({ onSaved }: { onSaved?: () => void }) {
           ? "Choose a stronger password: longer, and not one used elsewhere."
           : error.code === "same_password"
             ? "That is already your password."
-            : "The password didn't save. Sign out, use a new email link and try again."
+            : onSaved
+              ? "The password didn't save. Sign out, ask for a new email link and try again."
+              : "The password didn't save. Check your current password, or sign out and use the email link."
         : "Password saved. Use it next time you sign in.",
     );
   };
 
   return (
     <form onSubmit={save} className="grid max-w-md gap-4">
+      {onSaved ? null : (
+        <TextField
+          label="Current password"
+          type="password"
+          autoComplete="current-password"
+          value={current}
+          onChange={setCurrent}
+        />
+      )}
       <TextField
         label="New password"
         type="password"
@@ -131,7 +147,7 @@ export function PasswordForm({ onSaved }: { onSaved?: () => void }) {
       />
       <button
         type="submit"
-        disabled={busy || password.length < 8}
+        disabled={busy || password.length < 8 || (!onSaved && !current)}
         className={buttonClass("navy", "disabled:opacity-60")}
       >
         Save Password
