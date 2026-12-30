@@ -25,8 +25,21 @@ export const Route = createFileRoute("/reita-explores/$slug")({
   },
   component: ExploresVideoPage,
   notFoundComponent: VideoNotFound,
-  errorComponent: VideoNotFound,
+  errorComponent: VideoError,
 });
+
+function VideoError() {
+  return (
+    <PageShell>
+      <section className="container-px mx-auto max-w-7xl py-20">
+        <h1 className="text-4xl text-navy">This video page didn't load</h1>
+        <Link to="/reita-explores" className={buttonClass("navy", "mt-8")}>
+          See All Videos
+        </Link>
+      </section>
+    </PageShell>
+  );
+}
 
 function VideoNotFound() {
   return (

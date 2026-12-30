@@ -91,7 +91,10 @@ function LiteracyResourcesPage() {
                   aria-labelledby={`filter-${filter.key}`}
                   className="h-13 bg-card px-4 text-base shadow-none"
                 >
-                  <SelectValue />
+                  <SelectValue>
+                    {filter.options.find((option) => option.slug === filters[filter.key])?.label ??
+                      filter.all}
+                  </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all" className="min-h-11 text-base">

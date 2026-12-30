@@ -50,7 +50,7 @@ const STATS = [
 const WORLD_OF_READING = [
   { title: "The joy of a story", text: "Books children look forward to, and want to finish." },
   { title: "The skills to read it", text: "Strong literacy, built one careful step at a time." },
-  { title: "The doors it opens", text: "Knowledge, imagination and success across school." },
+  { title: "The doors it opens", text: "Knowledge, imagination and a lifetime of learning." },
 ];
 
 const HOME_FAQS = FAQS.slice(0, 4);
