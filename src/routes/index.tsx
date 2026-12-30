@@ -42,7 +42,7 @@ export const Route = createFileRoute("/")({
 });
 
 const STATS = [
-  { value: "1,000+", label: "Lessons Delivered" },
+  { value: "3,500+", label: "Classes Delivered" },
   { value: "95%", label: "Parent Satisfaction" },
   { value: "10", label: "Countries Reached" },
 ];

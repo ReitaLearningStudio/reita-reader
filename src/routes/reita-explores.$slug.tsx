@@ -89,12 +89,25 @@ function AreaPage() {
 
       {slug === "story-world" ? (
         <section aria-label="Stories" className="container-px mx-auto max-w-7xl py-14 sm:py-20">
-          <SectionHeading title="Stories" />
-          <div className="mt-9 grid gap-16">
-            {stories.map((story) => (
-              <StoryFeature key={story.slug} story={story} watch />
-            ))}
-          </div>
+          <SectionHeading title="Written Stories" />
+          {LEVELS.map((level) => (
+            <section
+              key={level.level}
+              aria-label={`${level.label} written stories`}
+              className="mt-12 first:mt-9"
+            >
+              <SectionHeading title={level.label}>
+                {level.ages} · {level.text}
+              </SectionHeading>
+              <div className="mt-9 grid gap-16">
+                {stories
+                  .filter((story) => story.level === level.level)
+                  .map((story) => (
+                    <StoryFeature key={story.slug} story={story} watch />
+                  ))}
+              </div>
+            </section>
+          ))}
           <div id="video-stories" className="mt-16 scroll-mt-20">
             <SectionHeading title="Video Stories" />
             <ul className="mt-9 grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">

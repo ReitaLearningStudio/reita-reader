@@ -4,7 +4,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { ACTIVITIES } from "@/lib/explores/activities";
 import { isBuilt, mix, mixTiles } from "@/lib/explores/play";
 import { ALL_SOUNDS } from "@/lib/explores/sounds";
-import { activitySchema, type Question } from "@/lib/explores/types";
+import { activitySchema, storySchema, type Question } from "@/lib/explores/types";
+import { STORIES } from "@/lib/explores/stories";
 import { checkDraft, youtubeId } from "@/lib/studio";
 
 /* The real module gathers its pictures with a Vite-only call. */
@@ -52,6 +53,19 @@ describe("built-in activities", () => {
       "word-building",
     ]);
   });
+});
+
+test("Story World has three complete written stories at every level", () => {
+  expect(STORIES).toHaveLength(9);
+  expect(new Set(STORIES.map((story) => story.slug)).size).toBe(9);
+  for (const level of [1, 2, 3] as const) {
+    const stories = STORIES.filter((story) => story.level === level);
+    expect(stories, `Level ${level}`).toHaveLength(3);
+    for (const story of stories) {
+      expect(storySchema.safeParse(story).success, story.slug).toBe(true);
+      if (story.slug !== "the-moon-in-the-bucket") expect(story.video).toBeUndefined();
+    }
+  }
 });
 
 test("every sound has a picture, a recording and its letters in the word", () => {

@@ -70,6 +70,7 @@ export const activitySchema = z.object({
 
 export const storySchema = z.object({
   text: text.default(""),
+  level: z.union([z.literal(1), z.literal(2), z.literal(3)]).default(1),
   ages: text.min(1),
   pages: z
     .array(

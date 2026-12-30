@@ -39,3 +39,4 @@
 - [ ] Waiting for owner: publish on Lovable, then first sign-in at `/studio`, then a real upload can be confirmed (tested only with stand-in data).
 - [ ] Waiting for owner: two founder videos.
 - [ ] Waiting for owner: keep Reita Explores live or roll back in Netlify (it deployed without approval on 30 December 2026).
+- [x] Story World: nine written stories in three levels of three; homepage statistic updated to 3,500+ Classes Delivered; checked on desktop, tablet and phone.

@@ -4,7 +4,7 @@ import { ExploresIntro, ExploresMissing } from "@/components/explores/page-parts
 import { QuestionPlayer } from "@/components/explores/question-player";
 import { StoryReader } from "@/components/explores/story-reader";
 import { PageShell } from "@/components/page-shell";
-import { AREAS } from "@/lib/explores/areas";
+import { AREAS, LEVELS } from "@/lib/explores/areas";
 import { library, loadStudio } from "@/lib/explores/content";
 import { pageHead } from "@/lib/page-head";
 
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/reita-explores/stories/$slug")({
       `/reita-explores/stories/${params.slug}`,
       `${loaderData?.story.title ?? "Story not found"} | Reita Explores`,
       loaderData
-        ? `${loaderData.story.text} A free illustrated story to read online, with questions.`
+        ? `${loaderData.story.text} A free story to read online, with questions.`
         : "This Reita Explores story could not be found.",
     ),
   component: StoryPage,
@@ -34,11 +34,14 @@ const STORY_WORLD = AREAS.find((area) => area.slug === "story-world")!;
 
 function StoryPage() {
   const { story, videoSlug } = Route.useLoaderData();
+  const level = LEVELS.find((item) => item.level === story.level);
   return (
     <PageShell>
       <ExploresIntro title={story.title} text={story.text} area={STORY_WORLD}>
         <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1">
-          <p className="font-semibold text-navy">{story.ages}</p>
+          <p className="font-semibold text-navy">
+            {level?.label} · {story.ages}
+          </p>
           {videoSlug ? (
             <Link
               to="/reita-explores/videos/$slug"

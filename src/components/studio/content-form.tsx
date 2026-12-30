@@ -32,7 +32,14 @@ export const BLANKS: Record<Kind, () => Loose> = {
     instructions: "",
     questions: [blankQuestion()],
   }),
-  story: () => ({ text: "", ages: "Ages 5–9", pages: [{ text: "" }], words: [], questions: [] }),
+  story: () => ({
+    text: "",
+    level: 1,
+    ages: "Ages 3–6",
+    pages: [{ text: "" }],
+    words: [],
+    questions: [],
+  }),
   download: () => ({
     text: "",
     topic: "comprehension",
@@ -270,7 +277,18 @@ export function ContentForm({
 
       {draft.kind === "story" ? (
         <>
-          {field("ages", "Ages")}
+          <div className="grid gap-5 sm:grid-cols-2">
+            {field("ages", "Ages")}
+            <SelectField
+              label="Level"
+              value={String(data["level"])}
+              options={LEVELS.map((item) => ({
+                value: String(item.level),
+                label: `${item.label} (${item.ages})`,
+              }))}
+              onChange={(value) => set("level", Number(value))}
+            />
+          </div>
           <ListField
             label="Story pages"
             itemLabel="Page"

@@ -30,7 +30,7 @@ const STARTERS = ["first-sound-safari", "build-a-cvc-word", "sentence-builder", 
 function ReitaExploresPage() {
   const { activities, stories, downloads, videos } = library(Route.useLoaderData());
   const starters = STARTERS.flatMap((slug) => activities.filter((item) => item.slug === slug));
-  const story = stories.at(-1);
+  const story = stories.find((item) => item.slug === "the-moon-in-the-bucket") ?? stories[0];
 
   return (
     <PageShell>
