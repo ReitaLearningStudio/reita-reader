@@ -47,25 +47,20 @@ const STATS = [
   { value: "10", label: "Countries Reached" },
 ];
 
-const WORLD_OF_READING = [
-  { title: "The joy of a story", text: "Books children look forward to, and want to finish." },
-  { title: "The skills to read it", text: "Strong literacy, built one careful step at a time." },
-  { title: "The doors it opens", text: "Knowledge, imagination and a lifetime of learning." },
-];
-
 const HOME_FAQS = FAQS.slice(0, 4);
 
 function Home() {
   return (
     <PageShell>
       <Hero />
+      <WorldOfReading />
       <DiscoverReita />
       <section id="classes" className="bg-neutral py-16 sm:py-24">
         <div className="container-px mx-auto max-w-7xl">
           <SectionHeading title="Three ways to learn with us">
             <p>All live online, for ages 3–14. Every child starts with a free assessment.</p>
           </SectionHeading>
-          <ClassOptions />
+          <ClassOptions concise />
           <Link to="/classes" className={textLinkClass("mt-8")}>
             Compare all classes
           </Link>
@@ -77,7 +72,6 @@ function Home() {
           Read more parent and student stories
         </Link>
       </ParentReviews>
-      <WorldOfReading />
       <Resources />
       <Explores />
       <Programmes />
@@ -97,8 +91,8 @@ function Hero() {
             Helping Children Become Confident Readers.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-navy lg:text-xl lg:leading-relaxed">
-            We help children aged 3–14 build strong reading foundations through structured, engaging
-            and evidence-informed literacy instruction.
+            Online literacy education for ages 3–14. Build strong reading foundations through
+            one-on-one lessons and small-group Reading Clubs.
           </p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
             <BookButton />
@@ -107,13 +101,13 @@ function Hero() {
             </Link>
           </div>
         </div>
-        <div className="relative min-h-80 sm:min-h-[28rem] md:min-h-0">
+        <div className="relative aspect-square bg-sky-soft md:aspect-auto">
           <Photo
             name="friends-reading"
             alt="Three children, one Black African, one Asian and one European, smiling over a picture book in a library"
             sizes="(min-width: 768px) 50vw, 100vw"
             priority
-            className="absolute inset-0 h-full object-[50%_40%]"
+            className="absolute inset-0 h-full object-contain"
           />
         </div>
       </section>
@@ -152,12 +146,11 @@ function DiscoverReita() {
       />
       <div>
         <h2 className="text-3xl leading-tight text-balance text-navy sm:text-4xl lg:text-5xl">
-          Every child can become a confident reader. We help them get there.
+          Strong foundations. Confident readers.
         </h2>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-body">
-          Reita Learning Studio is an online literacy education brand for children aged 3–14. We
-          find out where your child is, teach the skills they need next, and give them a safe place
-          to try, struggle and succeed.
+          We meet your child at their reading level and help them take the next step, with
+          structured teaching and encouragement.
         </p>
         <dl className="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2">
           <div className="border-t border-rule pt-4">
@@ -190,8 +183,7 @@ function WhyReita() {
       <div className="lg:sticky lg:top-40 lg:self-start">
         <SectionHeading title="Why Reita?">
           <p>
-            Reading is many skills working together. We teach each one clearly and in order, so
-            nothing important is left to chance.
+            Eight essential skills, taught clearly at your child's level.
           </p>
         </SectionHeading>
         <Link to="/discover" hash="approach" className={textLinkClass("mt-5")}>
@@ -202,7 +194,6 @@ function WhyReita() {
         {LITERACY_SKILLS.map((skill) => (
           <div key={skill.title} className="border-t border-rule py-5">
             <dt className="font-display text-xl font-medium text-navy">{skill.title}</dt>
-            <dd className="mt-1 leading-relaxed text-body">{skill.text}</dd>
           </div>
         ))}
       </dl>
@@ -222,21 +213,19 @@ function WorldOfReading() {
             className="absolute inset-0 h-full object-[50%_30%]"
           />
         </div>
-        <div className="container-px py-16 sm:py-24 md:pl-12 lg:py-32 lg:pl-20">
-          <h2 className="text-5xl leading-[1.05] text-balance uppercase sm:text-6xl md:text-5xl lg:text-6xl xl:text-7xl">
+        <div className="container-px py-12 sm:py-16 md:pl-12 lg:py-20 lg:pl-20">
+          <h2 className="text-4xl leading-[1.1] text-balance sm:text-5xl lg:text-6xl">
             <span className="text-butter">Reita –</span> The World of Reading
           </h2>
           <p className="mt-6 font-display text-xl italic sm:text-2xl">
             Where every child discovers the joy of reading.
           </p>
-          <ul className="mt-10 grid max-w-4xl gap-x-10 gap-y-6 lg:grid-cols-3">
-            {WORLD_OF_READING.map((item) => (
-              <li key={item.title} className="border-t border-white/35 pt-4">
-                <h3 className="text-xl">{item.title}</h3>
-                <p className="mt-1.5 leading-relaxed text-white/85">{item.text}</p>
-              </li>
-            ))}
-          </ul>
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-white/85">
+            Stories spark curiosity. Reading skills open a world of possibilities.
+          </p>
+          <Link to="/classes" className={buttonClass("butter-on-navy", "mt-7")}>
+            Explore Our Reading Classes
+          </Link>
         </div>
       </div>
     </section>
@@ -289,8 +278,8 @@ function Explores() {
         <div className="grid items-end gap-6 md:grid-cols-[3fr_2fr]">
           <h2 className="text-5xl text-navy sm:text-6xl lg:text-7xl">Reita Explores</h2>
           <p className="text-lg leading-relaxed text-navy">
-            Our video series for curious children: sounds, words, stories and challenges to enjoy
-            together. The first videos are being prepared.
+            Sounds, words, stories and challenges for ages 3–14. Our educational video series is
+            coming soon.
           </p>
         </div>
         <ul className="mt-10 grid gap-x-7 gap-y-9 sm:grid-cols-3">
@@ -366,9 +355,6 @@ function MeetRita() {
               Learning Studio, an International Online Literacy Academy for children aged 3–14.
             </p>
           </SectionHeading>
-          <p className="mt-6 max-w-xl font-display text-2xl leading-snug text-navy italic">
-            I want children to feel safe to try, struggle and succeed.
-          </p>
           <Link to="/meet-rita" className={buttonClass("outline", "mt-8")}>
             Read Rita's Story
           </Link>

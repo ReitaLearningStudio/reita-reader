@@ -28,7 +28,7 @@ function ReadingClubsPage() {
     <PageShell>
       <PageHero
         title="Small-Group Reading Clubs"
-        text="Small, interactive online groups for ages 3–14, where children practise, take part and grow in confidence together."
+        text="Read, learn and grow together. Online groups of 3–4 children, for ages 3–14."
         photo="classmates-reading"
         alt="Three girls in school uniform sharing a book at a table"
       >
@@ -95,8 +95,7 @@ function ReadingClubsPage() {
       <section className="container-px mx-auto max-w-7xl py-16 sm:py-24">
         <SectionHeading title="Not sure which club fits?">
           <p>
-            You don't need to choose. We place your child by reading ability and needs after the
-            free assessment.
+            A free assessment helps us place your child by reading ability and learning needs.
           </p>
         </SectionHeading>
         <Link to="/one-on-one-classes" className={buttonClass("outline", "mt-7")}>

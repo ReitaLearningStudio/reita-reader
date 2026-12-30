@@ -17,15 +17,15 @@ export const Route = createFileRoute("/discover")({
 const BELIEFS = [
   {
     title: "Our vision",
-    text: "Children who have the skills, confidence and love of reading they need to thrive, wherever they live.",
+    text: "Reading skills, confidence and curiosity that last a lifetime.",
   },
   {
     title: "Our philosophy",
-    text: "Children learn best where they feel safe to try, struggle and succeed. We teach the child first, then the lesson.",
+    text: "A safe, encouraging space to try, learn and grow.",
   },
   {
     title: "Our commitment",
-    text: "We begin where your child needs support, build from there, and keep you informed every month.",
+    text: "Personalised support, with monthly progress updates.",
   },
 ];
 
@@ -52,7 +52,7 @@ function DiscoverPage() {
     <PageShell>
       <PageHero
         title="Strong readers start with strong foundations"
-        text="Reita Learning Studio is an online literacy education brand for children aged 3–14. We find out where your child is, then help them take the next step."
+        text="Online literacy education for ages 3–14, with teaching matched to your child's reading level."
         photo="picture-book"
         alt="A girl absorbed in a colourful picture book"
       >
@@ -80,8 +80,7 @@ function DiscoverPage() {
             className="lg:sticky lg:top-40 lg:self-start"
           >
             <p>
-              Each skill rests on the one before it. We begin where your child needs support, then
-              build up from there.
+              Essential reading skills, taught step by step at your child's level.
             </p>
           </SectionHeading>
           <ol>
@@ -121,14 +120,13 @@ function DiscoverPage() {
           <div>
             <SectionHeading title="Your free 30-minute assessment">
               <p>
-                It shows us your child's strengths and where they need help, so we can recommend the
-                right class.
+                Discover your child's strengths, learning needs and best-fit class.
               </p>
             </SectionHeading>
             <BookButton className="mt-7 w-full sm:w-auto" />
             <p className="mt-6 leading-relaxed text-body">
-              Send us a message on WhatsApp. An admin will contact you to agree a date and time.
-              Your booking is confirmed only once we have both agreed.
+              Enquire on WhatsApp. Your booking is confirmed only after our team agrees a date and
+              time with you.
             </p>
           </div>
           <ul>

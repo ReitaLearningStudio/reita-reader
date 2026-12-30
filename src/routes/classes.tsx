@@ -37,7 +37,7 @@ function ClassesPage() {
     <PageShell>
       <PageHero
         title="Reading classes that fit your child"
-        text="Learn alone, in a small group or with a reading club. Every class is live online for children aged 3–14."
+        text="One-on-one lessons or small-group Reading Clubs. Live online literacy education for ages 3–14."
         photo="online-teacher"
         alt="A girl with braids listening to her teacher on a laptop during a live lesson"
       />

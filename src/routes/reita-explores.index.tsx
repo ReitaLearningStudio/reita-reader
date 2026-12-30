@@ -34,12 +34,10 @@ function ReitaExploresPage() {
               Reita Explores
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-navy lg:text-xl lg:leading-relaxed">
-              A video series for curious children aged 3–14. Discover sounds, build words, step into
-              stories and take on a challenge.
+              Sounds, words, stories and challenges. An educational video series for ages 3–14.
             </p>
             <p className="mt-4 max-w-lg leading-relaxed font-medium text-navy">
-              The first videos are being prepared. Until then, every topic has an activity to try at
-              home.
+              Videos coming soon. Explore the topics and try an activity at home.
             </p>
           </div>
           {featured ? (

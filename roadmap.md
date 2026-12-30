@@ -24,3 +24,6 @@
 - [ ] Waiting for owner: downloadable resources, added in `src/lib/resources.ts`.
 - [ ] Waiting for owner: family photos and video testimonials, added in `src/lib/reviews.ts`.
 - [ ] Waiting for owner: review the redesign, then publish on Lovable first and deploy the same version through Netlify.
+
+- [x] Refinement: concise page summaries, World of Reading directly below the opening, and uncropped three-child image; checked at desktop, tablet and phone sizes.
+- [ ] Waiting for owner: an authentic photograph of three children reading together to replace the existing AI-generated homepage image.

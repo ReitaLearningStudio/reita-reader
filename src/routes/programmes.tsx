@@ -20,7 +20,7 @@ function ProgrammesPage() {
     <PageShell>
       <PageHero
         title="Our Programmes"
-        text="Structured literacy programmes with clear goals, for children aged 3–14. We match your child to the right one after a free assessment."
+        text="Clear learning goals for ages 3–14. A free assessment helps us choose your child's starting point."
         photo="letter-cards-floor"
         alt="A child on a rug drawing, surrounded by alphabet cards"
       />

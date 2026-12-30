@@ -69,8 +69,8 @@ function FinalInvitation() {
           {TAGLINE}
         </h2>
         <p className="mt-5 max-w-lg text-lg leading-relaxed text-navy">
-          Start with a free 30-minute reading assessment. Send us a WhatsApp message and we will
-          agree a time with you.
+          Start with a free 30-minute reading assessment. Enquire on WhatsApp; our team will agree a
+          time with you.
         </p>
         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
           <BookButton />

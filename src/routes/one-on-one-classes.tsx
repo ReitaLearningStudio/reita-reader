@@ -30,7 +30,7 @@ function OneOnOnePage() {
     <PageShell>
       <PageHero
         title="Reading lessons made just for your child"
-        text="Live, one-on-one online classes for ages 3–14, shaped around your child's reading level, learning needs, pace and goals."
+        text="Personalised online reading lessons for ages 3–14, at your child's level and pace."
         photo="online-lesson"
         alt="A girl with braids in a live online lesson, her teacher giving two thumbs up on screen"
       >

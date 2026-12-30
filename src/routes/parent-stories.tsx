@@ -57,8 +57,7 @@ function ParentStoriesPage() {
         <div>
           <SectionHeading title="Share your family's story">
             <p>
-              Is your child learning with Reita? We would love to hear how it is going, in writing,
-              photos or a short video. We only share what you approve.
+              Share your Reita experience in words, photos or video. We only share what you approve.
             </p>
           </SectionHeading>
           <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:flex-wrap">

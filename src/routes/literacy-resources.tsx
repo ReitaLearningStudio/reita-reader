@@ -63,7 +63,7 @@ function LiteracyResourcesPage() {
     <PageShell>
       <PageHero
         title="Literacy Resources"
-        text="A growing library to support reading at home. Our parent guides are free to read now, and more materials are being prepared."
+        text="Support reading at home for ages 3–14. Read free parent guides now; worksheets and packs are coming soon."
         photo="letter-card"
         alt="A young girl sitting on the floor holding up a letter R card"
       >
