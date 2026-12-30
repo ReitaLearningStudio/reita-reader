@@ -18,7 +18,7 @@ export function ClassOptions({ concise = false }: { concise?: boolean }) {
           <div className="flex flex-1 flex-col p-6 lg:p-7">
             <h3 className="text-2xl text-balance text-navy">{option.title}</h3>
             <p className="mt-2 font-medium text-navy">{option.size} · Ages {option.ages}</p>
-            <p className="mt-3 leading-relaxed text-body">{option.text}</p>
+            <p className="mt-3 leading-relaxed text-body">{concise ? option.summary : option.text}</p>
             {!concise && option.benefits.length > 0 && (
               <ul className="mt-4 mb-5 list-disc space-y-1.5 pl-5 text-body marker:text-navy">
                 {option.benefits.map((benefit) => (

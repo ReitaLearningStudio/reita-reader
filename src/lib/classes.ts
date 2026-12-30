@@ -4,6 +4,7 @@ type ClassOption = {
   id: string;
   title: string;
   text: string;
+  summary: string;
   benefits: string[];
   size: string;
   ages: string;
@@ -20,7 +21,8 @@ export const CLASS_OPTIONS: ClassOption[] = [
   {
     id: "one-on-one",
     title: "One-on-One Reading Classes",
-    text: "Personal lessons built around your child's reading level, needs, pace and goals.",
+    text: "Personalised reading lessons designed around your child's needs, pace and reading level.",
+    summary: "Personalised reading lessons designed around your child's needs, pace and reading level.",
     benefits: [
       "Your teacher's full attention",
       "A plan made for your child",
@@ -36,14 +38,12 @@ export const CLASS_OPTIONS: ClassOption[] = [
   {
     id: "small-group",
     title: "Small Group Reading Classes",
-    text: "Live, interactive classes where children read, take turns and learn from each other.",
+    text: "Small, engaging reading classes where children learn, practise and grow in confidence together.",
+    summary: "Small, engaging reading classes where children learn, practise and grow in confidence together.",
     benefits: [
       "Classmates at a similar reading level",
-      "Plenty of chances to take part",
       "Two 60-minute classes a week",
-      "Five pathways from first letter sounds to fluent, thoughtful reading",
-      "Placed by ability after an assessment",
-      "A clear next step as they grow",
+      "Five pathways, with placement by assessment",
     ],
     size: "3–4 children",
     ages: "3–14",
@@ -56,8 +56,9 @@ export const CLASS_OPTIONS: ClassOption[] = [
   {
     id: "upper-reading",
     title: "Upper Reading Classes",
-    text: "Personalised one-on-one reading instruction for learners aged 15–20, designed around their individual learning needs and goals. Every learner receives focused guidance and their tutor's full attention, with support for reading fluency, comprehension, vocabulary and confidence.",
-    benefits: ["Instruction tailored to your reading level", "Individual learning needs and goals", "Your tutor's full attention"],
+    text: "Personalised one-on-one reading support for learners aged 15–20, tailored to their individual needs and goals.",
+    summary: "Personalised reading support for learners aged 15–20, with focused guidance tailored to their individual needs.",
+    benefits: ["Your tutor's full attention", "Fluency, comprehension, vocabulary and confidence"],
     size: "One learner",
     ages: "15–20",
     photo: "upper-reader",

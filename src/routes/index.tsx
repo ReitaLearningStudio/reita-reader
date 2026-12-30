@@ -91,8 +91,7 @@ function Hero() {
             Helping Children Become Confident Readers.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-navy lg:text-xl lg:leading-relaxed">
-            Online literacy education: One-on-One Reading Classes and Small Group Reading Classes
-            for ages 3–14, and Upper Reading Classes for ages 15–20.
+            Reita Learning Studio is an international online literacy academy that helps children and older learners develop strong reading skills and confidence.
           </p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
             <BookButton />
@@ -149,20 +148,19 @@ function DiscoverReita() {
           Strong foundations. Confident readers.
         </h2>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-body">
-          We meet your child at their reading level and help them take the next step, with
-          structured teaching and encouragement.
+          Structured teaching and encouragement, at your child's reading level.
         </p>
         <dl className="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2">
           <div className="border-t border-rule pt-4">
             <dt className="font-display text-xl font-medium text-navy">Our vision</dt>
             <dd className="mt-1 leading-relaxed text-body">
-              Children with the skills, confidence and love of reading they need to thrive.
+              Strong skills, confidence and a love of reading.
             </dd>
           </div>
           <div className="border-t border-rule pt-4">
             <dt className="font-display text-xl font-medium text-navy">Our approach</dt>
             <dd className="mt-1 leading-relaxed text-body">
-              Structured, evidence-informed teaching, shaped around each child.
+              Evidence-informed teaching, shaped around each child.
             </dd>
           </div>
         </dl>
@@ -241,7 +239,7 @@ function Resources() {
       <div>
         <SectionHeading title="Literacy Resources">
           <p>
-            Our parent guides are free to read now. Worksheets, packs and printables are on the way.
+            Free reading resources and parent guides. Worksheets and packs coming soon.
           </p>
         </SectionHeading>
         <ul className="mt-7 border-t border-rule">
