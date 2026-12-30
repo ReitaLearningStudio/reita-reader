@@ -30,3 +30,5 @@
 
 - [x] Standardise service categories: One-on-One (3–14), Small Group (3–14), Upper Reading (15–20); preserve five pathways and booking links.
 - [x] Reading Level Checker PDF: ownership confirmed; unchanged PDF, first-page preview and free download added to Literacy Resources.
+- [x] Image rights review: 15 stock photographs traced to Pexels, two replaced, sources recorded in `src/components/photo.tsx`.
+- [ ] Waiting for owner: original founder photograph (current portrait is a ChatGPT-made file) and confirmation of who made the logo.

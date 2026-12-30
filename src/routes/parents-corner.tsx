@@ -43,7 +43,7 @@ function ParentsCornerPage() {
         title="Parents' Corner"
         text="Short, practical help for reading with your child. Choose a topic to begin."
         photo="bedtime-story"
-        alt="A mother and her young daughter reading a picture book together"
+        alt="A mother and her young child reading a picture book together"
         position="object-[50%_25%]"
       >
         <nav aria-label="Parents' Corner topics">

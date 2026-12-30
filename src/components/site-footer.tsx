@@ -114,6 +114,10 @@ export function SiteFooter() {
             </Link>
           </div>
         </div>
+        <p className="mt-3 text-sm text-white/85">
+          Pictures of children and families are licensed stock photographs or AI-generated images.
+          They do not show Reita students or families.
+        </p>
       </div>
     </footer>
   );

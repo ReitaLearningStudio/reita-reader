@@ -6,23 +6,24 @@ const FILES = import.meta.glob<string>("/src/assets/photos/*.webp", {
   import: "default",
 });
 
+/* Every photograph records its source; add one only with a verified commercial-use licence. */
 const SIZES = {
-  "friends-reading": [1200, 1200],
-  "online-lesson": [1200, 800],
-  "online-teacher": [1200, 800],
-  "small-group": [1200, 818],
-  "classmates-reading": [1200, 818],
-  "letter-card": [1200, 954],
-  "letter-tray": [1200, 952],
-  "picture-book": [1200, 1008],
-  "outdoor-reader": [1200, 800],
-  "older-reader": [1200, 800],
-  "upper-reader": [1200, 800],
-  "letter-cards-floor": [1200, 800],
-  "reading-at-home": [1200, 800],
-  "bedtime-story": [1200, 1494],
-  "happy-reader": [1200, 1494],
-  "park-reader": [1200, 1440],
+  "friends-reading": [1200, 1200], // AI-generated for Reita (Seedream 5.5)
+  "online-lesson": [1200, 800], // Pexels 5905709, Katerina Holmes
+  "online-teacher": [1200, 800], // Pexels 5905711, Katerina Holmes
+  "small-group": [1200, 818], // Pexels 5621962, Gustavo Fring
+  "group-reading": [1200, 818], // Pexels 8457297, Norma Mortenson
+  "letter-card": [1200, 954], // Pexels 6482236, Werner Pfennig
+  "letter-tray": [1200, 952], // Pexels 40282967, Anil Sharma
+  "picture-book": [1200, 1008], // Pexels 6437813, Marta Wave
+  "outdoor-reader": [1200, 800], // Pexels 5896464, Mary Taylor
+  "older-reader": [1200, 800], // Pexels 5905877, Katerina Holmes
+  "upper-reader": [1200, 800], // Pexels 9158355, Mikhail Nilov
+  "letter-cards-floor": [1200, 800], // Pexels 6482240, Werner Pfennig
+  "mother-daughter-reading": [1200, 800], // Pexels 4865425, Andrea Piacquadio
+  "bedtime-story": [1200, 1494], // Pexels 12788201, Mizuno K
+  "happy-reader": [1200, 1494], // Pexels 6437498, Marta Wave
+  "park-reader": [1200, 1440], // Pexels 12887104, Mizuno K
 } satisfies Record<string, [number, number]>;
 
 export type PhotoName = keyof typeof SIZES;

@@ -139,7 +139,7 @@ function DiscoverReita() {
     >
       <Photo
         name="bedtime-story"
-        alt="A mother and her young daughter reading a picture book together"
+        alt="A mother and her young child reading a picture book together"
         sizes="(min-width: 768px) 38vw, 90vw"
         className="aspect-[4/5] rounded-md max-md:aspect-[4/3]"
       />
@@ -371,8 +371,8 @@ function ParentsCorner() {
             <p>Reading guidance, tips for home and answers to the questions parents ask us most.</p>
           </SectionHeading>
           <Photo
-            name="reading-at-home"
-            alt="A mother and son sharing a book on the sofa"
+            name="mother-daughter-reading"
+            alt="A mother reading a book with her daughter in an armchair"
             sizes="(min-width: 768px) 45vw, 90vw"
             className="mt-8 aspect-[3/2] rounded-md"
           />

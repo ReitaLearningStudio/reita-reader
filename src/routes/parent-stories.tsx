@@ -23,8 +23,8 @@ function ParentStoriesPage() {
       <PageHero
         title="Parent Stories"
         text="Real words from the families who trust us with their children's reading."
-        photo="reading-at-home"
-        alt="A mother and son sharing a book on the sofa"
+        photo="mother-daughter-reading"
+        alt="A mother reading a book with her daughter in an armchair"
       />
       <ParentReviews tone="neutral" />
       <SuccessStories />
