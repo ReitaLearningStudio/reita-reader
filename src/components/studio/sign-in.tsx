@@ -4,11 +4,21 @@ import { TextField } from "@/components/studio/fields";
 import { supabase } from "@/integrations/supabase/client";
 import { STUDIO_EMAIL } from "@/lib/studio";
 
-export function SignIn() {
+/* Emailed links may only open addresses the sign-in service allows, and the Netlify domain is not one
+   of them, so a link requested there opens the Studio on the Lovable address. The account is shared. */
+const LOVABLE_STUDIO = "https://reita-reading-studio.lovable.app/studio";
+const linkTarget = () =>
+  window.location.hostname.endsWith(".lovable.app")
+    ? `${window.location.origin}/studio`
+    : LOVABLE_STUDIO;
+
+export function SignIn({ linkFailed = false }: { linkFailed?: boolean }) {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
-  const [problem, setProblem] = useState("");
+  const [problem, setProblem] = useState(
+    linkFailed ? "That email link has expired or was already used. Ask for a new one below." : "",
+  );
 
   const run = async (work: () => Promise<void>) => {
     setBusy(true);
@@ -28,19 +38,21 @@ export function SignIn() {
     void run(async () => {
       const { error } = await supabase.auth.signInWithPassword({ email: STUDIO_EMAIL, password });
       if (error)
-        setProblem("That password didn't work. If this is your first visit, use the email link.");
+        setProblem("That password didn't work. If this is your first visit, use the email link below.");
     });
   };
 
   /* The emailed link proves who owns the address, for a first visit and a forgotten password alike. */
   const sendLink = () =>
     run(async () => {
-      const { error } = await supabase.auth.signInWithOtp({
-        email: STUDIO_EMAIL,
-        options: { emailRedirectTo: `${window.location.origin}/studio` },
+      const { error } = await supabase.auth.resetPasswordForEmail(STUDIO_EMAIL, {
+        redirectTo: linkTarget(),
       });
-      if (error) setProblem("The email wasn't sent. Wait a minute, then try again.");
-      else setMessage(`We sent a sign-in link to ${STUDIO_EMAIL}. Open it on this device.`);
+      if (error) setProblem("The email wasn't sent. Wait a few minutes, then try again.");
+      else
+        setMessage(
+          `We sent a link to ${STUDIO_EMAIL}. Open it to choose your password. Check Spam if you can't see it.`,
+        );
     });
 
   return (
@@ -71,7 +83,7 @@ export function SignIn() {
           onClick={() => void sendLink()}
           className={textLinkClass()}
         >
-          Email me a sign-in link
+          Email me a link to set my password
         </button>
       </div>
       <div aria-live="polite" className="font-semibold text-navy">
@@ -82,7 +94,7 @@ export function SignIn() {
   );
 }
 
-export function PasswordForm() {
+export function PasswordForm({ onSaved }: { onSaved?: () => void }) {
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -92,7 +104,10 @@ export function PasswordForm() {
     setBusy(true);
     const { error } = await supabase.auth.updateUser({ password });
     setBusy(false);
-    if (!error) setPassword("");
+    if (!error) {
+      setPassword("");
+      onSaved?.();
+    }
     setMessage(
       error
         ? error.code === "weak_password"

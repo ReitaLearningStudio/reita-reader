@@ -25,9 +25,15 @@ export const Route = createFileRoute("/studio")({
 function StudioPage() {
   /* undefined while the saved sign-in is being read */
   const [session, setSession] = useState<Session | null>();
+  /* Read before the sign-in service clears the address: an emailed link, or one that has expired */
+  const [link] = useState(() => new URLSearchParams(window.location.hash.slice(1)));
+  const [choosing, setChoosing] = useState(link.get("type") === "recovery");
 
   useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((_, next) => setSession(next));
+    const { data } = supabase.auth.onAuthStateChange((event, next) => {
+      if (event === "PASSWORD_RECOVERY") setChoosing(true);
+      setSession(next);
+    });
     return () => data.subscription.unsubscribe();
   }, []);
 
@@ -71,11 +77,16 @@ function StudioPage() {
         {session === undefined || (session && owner.isPending) ? (
           <p className="text-lg text-body">Loading…</p>
         ) : !session ? (
-          <SignIn />
+          <SignIn linkFailed={link.has("error")} />
         ) : owner.isError ? (
           <p role="alert" className="text-lg text-navy">
             We couldn't check your account. Refresh the page to try again.
           </p>
+        ) : owner.data && choosing ? (
+          <>
+            <h2 className="mb-5 text-2xl text-navy">Choose your password</h2>
+            <PasswordForm onSaved={() => setChoosing(false)} />
+          </>
         ) : owner.data ? (
           <Manager />
         ) : (
