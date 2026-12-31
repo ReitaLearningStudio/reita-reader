@@ -465,7 +465,7 @@ It turned out that there was a surprising amount of it. There was the water in w
 
 “Then we'll make one,” said Wanjiru.
 
-They did not save everything. The lettuces died in the first week, and the last of the strawberries in the second. Achieng and Baraka carried them to the compost together. But on the thirty-first day, when the first fat drops of rain smacked down on the hot roof, there were still a hundred and forty plants there to feel it.
+They did not save everything. Lettuces died in the first week, and the last of the strawberries in the second. Achieng and Baraka carried them to the compost together. But on the thirty-first day, when the first fat drops of rain smacked down on the hot roof, there were still a hundred and forty plants there to feel it.
 
 The gardeners danced until they were soaked. Pembe stood in the middle of them with the rain drumming on its lid.
 

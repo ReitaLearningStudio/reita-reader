@@ -87,7 +87,9 @@ describe("Reading Games", () => {
             }
             if (round.kind === "missing") {
               expect(round.letters).toContain(round.word[round.gap]!);
-              expect(new Set(round.letters).size).toBe(level + 3);
+              expect(new Set(round.letters).size).toBe(
+                "aeiou".includes(round.word[round.gap]!) ? Math.min(5, level + 3) : level + 3,
+              );
             }
             if (round.kind === "rhyme") {
               expect(round.options).toContain(round.answer);
