@@ -16,9 +16,12 @@ const CLOSING_PHOTO: ClosingPhoto = {
 /* Header, footer and closing invitation shared by every main page. */
 export function PageShell({
   children,
+  closing = true,
   closingPhoto,
 }: {
   children: ReactNode;
+  /* The booking invitation; left out where a child is reading or playing. */
+  closing?: boolean;
   closingPhoto?: ClosingPhoto;
 }) {
   return (
@@ -29,7 +32,7 @@ export function PageShell({
       <SiteHeader />
       <main id="main-content" tabIndex={-1} className="overflow-x-clip outline-hidden">
         {children}
-        <FinalInvitation photo={closingPhoto} />
+        {closing ? <FinalInvitation photo={closingPhoto} /> : null}
       </main>
       <SiteFooter />
     </div>

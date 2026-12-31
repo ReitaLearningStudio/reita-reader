@@ -34,6 +34,13 @@ export const SOCIAL_LINKS = {
 } as const;
 export const TAGLINE = "Let's Build Confident Readers Together.";
 
+/* The Learning Hub sits under Literacy Resources in the menu. */
+export const LEARNING_NAV = [
+  { to: "/learning-hub", label: "Learning Hub" },
+  { to: "/learning-hub/stories", label: "Stories Library" },
+  { to: "/learning-hub/games", label: "Reading Games" },
+] as const;
+
 /* Order set by the owner. */
 export const MAIN_NAV = [
   { to: "/discover", label: "Discover Reita" },

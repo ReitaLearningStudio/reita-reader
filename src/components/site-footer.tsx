@@ -4,6 +4,7 @@ import logo from "@/assets/logo-360.webp";
 import {
   EMAIL,
   EMAIL_URL,
+  LEARNING_NAV,
   MAIN_NAV,
   SOCIAL_LINKS,
   TAGLINE,
@@ -37,6 +38,13 @@ export function SiteFooter() {
           <h2 className="mb-3 text-lg">Explore</h2>
           <ul className="grid grid-cols-2 gap-x-6 text-white/90">
             {MAIN_NAV.map((item) => (
+              <li key={item.to}>
+                <Link to={item.to} className={LINK_CLASS}>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+            {LEARNING_NAV.slice(0, 1).map((item) => (
               <li key={item.to}>
                 <Link to={item.to} className={LINK_CLASS}>
                   {item.label}

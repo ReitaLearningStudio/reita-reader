@@ -1,5 +1,5 @@
 import { Check, RotateCcw, Star, X } from "lucide-react";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { buttonClass, textLinkClass } from "@/components/brand";
 import { SayButton } from "@/components/explores/say-button";
 import { Picture } from "@/components/explores/cards";
@@ -7,7 +7,7 @@ import { isBuilt, mix, mixTiles } from "@/lib/explores/play";
 import type { BuildQuestion, ChoiceQuestion, MatchQuestion, Question } from "@/lib/explores/types";
 import { cn } from "@/lib/utils";
 
-type AnswerProps<T> = {
+export type AnswerProps<T> = {
   question: T;
   seed: string;
   done: boolean;
@@ -16,11 +16,11 @@ type AnswerProps<T> = {
 };
 
 const TRY_AGAIN = "Not quite. Have another go.";
-const PRAISE = ["Yes, that's right!", "Well done!", "Great reading!", "You got it!"];
+export const PRAISE = ["Yes, that's right!", "Well done!", "Great reading!", "You got it!"];
 
-const tileClass =
+export const tileClass =
   "min-h-14 rounded-md border-2 border-navy bg-card px-4 py-3 text-xl font-semibold text-navy transition-colors enabled:hover:bg-sky-soft disabled:cursor-default";
-const rightClass = "border-navy bg-butter disabled:opacity-100";
+export const rightClass = "border-navy bg-butter disabled:opacity-100";
 
 const pictureLabel = (name: string) =>
   /^[a-z-]+$/.test(name) ? name.replaceAll("-", " ") : "Picture";
@@ -30,9 +30,15 @@ export function QuestionPlayer({
   id,
   questions,
   children,
+  series = "Reita Explores",
+  submit = false,
 }: {
   id: string;
   questions: Question[];
+  /* Shown at the top of the player. */
+  series?: string;
+  /* Choose first, then press a button to check. */
+  submit?: boolean;
   /* Where to go next, shown with the score. */
   children?: ReactNode;
 }) {
@@ -127,7 +133,7 @@ export function QuestionPlayer({
           aria-label="Progress"
           className="h-2.5 min-w-0 flex-1 appearance-none overflow-hidden rounded-sm bg-sky-soft [&::-moz-progress-bar]:bg-navy [&::-webkit-progress-bar]:bg-sky-soft [&::-webkit-progress-value]:bg-navy"
         />
-        <span className="shrink-0">Reita Explores</span>
+        <span className="shrink-0">{series}</span>
       </div>
       <div className="px-5 py-7 sm:px-8 sm:py-9">
         {question.type === "choice" && question.passage ? (
@@ -154,7 +160,7 @@ export function QuestionPlayer({
         ) : null}
         <div className="mt-6">
           {question.type === "choice" ? (
-            <Choice key={key} question={question} {...answer} />
+            <Choice key={key} question={question} submit={submit} {...answer} />
           ) : question.type === "build" ? (
             <Build key={key} question={question} {...answer} />
           ) : (
@@ -191,15 +197,29 @@ export function QuestionPlayer({
   );
 }
 
-function Choice({ question, seed, done, onRight, onWrong }: AnswerProps<ChoiceQuestion>) {
+export function Choice({
+  question,
+  seed,
+  done,
+  onRight,
+  onWrong,
+  submit = false,
+}: AnswerProps<ChoiceQuestion> & { submit?: boolean }) {
   const [wrong, setWrong] = useState<number[]>([]);
+  const [chosen, setChosen] = useState<number>();
+  const check = (index: number) => {
+    if (index === question.answer) return onRight();
+    setWrong([...wrong, index]);
+    setChosen(undefined);
+    onWrong(TRY_AGAIN);
+  };
   const options = useMemo(() => {
     const list = question.options.map((option, index) => ({ ...option, index }));
     return question.fixed ? list : mix(list, seed);
   }, [question, seed]);
   const pictures = question.options.some((option) => option.picture);
 
-  return (
+  const list = (
     <ul
       className={cn(
         "grid gap-3 sm:gap-4",
@@ -214,14 +234,12 @@ function Choice({ question, seed, done, onRight, onWrong }: AnswerProps<ChoiceQu
             <button
               type="button"
               disabled={done || missed}
-              onClick={() => {
-                if (option.index === question.answer) return onRight();
-                setWrong([...wrong, option.index]);
-                onWrong(TRY_AGAIN);
-              }}
+              {...(submit ? { "aria-pressed": chosen === option.index } : {})}
+              onClick={() => (submit ? setChosen(option.index) : check(option.index))}
               className={cn(
                 tileClass,
                 "flex h-full w-full flex-col items-center justify-center gap-2 text-center",
+                chosen === option.index && "bg-sky enabled:hover:bg-sky",
                 right && rightClass,
                 missed && "border-rule text-body line-through",
               )}
@@ -246,29 +264,132 @@ function Choice({ question, seed, done, onRight, onWrong }: AnswerProps<ChoiceQu
       })}
     </ul>
   );
+
+  if (!submit) return list;
+  return (
+    <>
+      {list}
+      {done ? null : (
+        <button
+          type="button"
+          disabled={chosen === undefined}
+          onClick={() => chosen !== undefined && check(chosen)}
+          className={buttonClass("butter", "mt-6 disabled:pointer-events-none disabled:opacity-50")}
+        >
+          Check My Answer
+        </button>
+      )}
+    </>
+  );
 }
 
-function Build({ question, seed, done, onRight, onWrong }: AnswerProps<BuildQuestion>) {
+/*
+ * A tile that can be tapped, or dragged with a mouse or finger on to anything with `data-slot`.
+ * The browser's own drag and drop does not work on touchscreens.
+ */
+function Tile({
+  onTap,
+  onDrop,
+  className,
+  ...props
+}: Omit<ComponentProps<"button">, "onDrop" | "onClick"> & {
+  onTap: () => void;
+  onDrop: (slot: number) => void;
+}) {
+  const start = useRef<{ x: number; y: number }>(undefined);
+  const dragged = useRef(false);
+
+  const settle = (tile: HTMLElement) => {
+    start.current = undefined;
+    tile.style.removeProperty("transform");
+    tile.style.removeProperty("z-index");
+    /* The click that ends a drag comes first, and must not count as a tap. */
+    setTimeout(() => (dragged.current = false));
+  };
+
+  return (
+    <button
+      {...props}
+      type="button"
+      className={cn(tileClass, "relative touch-none select-none", className)}
+      onClick={() => {
+        if (!dragged.current) onTap();
+      }}
+      onPointerDown={(event) => {
+        if (event.button !== 0 || props.disabled) return;
+        start.current = { x: event.clientX, y: event.clientY };
+        dragged.current = false;
+        event.currentTarget.setPointerCapture(event.pointerId);
+      }}
+      onPointerMove={(event) => {
+        if (!start.current) return;
+        const x = event.clientX - start.current.x;
+        const y = event.clientY - start.current.y;
+        if (!dragged.current && Math.hypot(x, y) < 8) return;
+        dragged.current = true;
+        event.currentTarget.style.transform = `translate(${x}px, ${y}px)`;
+        event.currentTarget.style.zIndex = "20";
+      }}
+      onPointerUp={(event) => {
+        if (!start.current) return;
+        const slot = dragged.current
+          ? document
+              .elementsFromPoint(event.clientX, event.clientY)
+              .find((item) => item instanceof HTMLElement && item.dataset["slot"] !== undefined)
+          : undefined;
+        settle(event.currentTarget);
+        if (slot instanceof HTMLElement) onDrop(Number(slot.dataset["slot"]));
+      }}
+      onPointerCancel={(event) => settle(event.currentTarget)}
+    />
+  );
+}
+
+export function Build({ question, seed, done, onRight, onWrong }: AnswerProps<BuildQuestion>) {
   const tiles = useMemo(
     () => mixTiles(question.parts, question.extras ?? [], seed),
     [question, seed],
   );
-  const [placed, setPlaced] = useState<number[]>([]);
+  const size = question.parts.length;
+  /* The tile in each space. */
+  const [placed, setPlaced] = useState<(number | undefined)[]>([]);
   const isWord = question.joins === "word";
+  const used = placed.filter((tile) => tile !== undefined);
 
-  const place = (tile: number) => {
-    const next = [...placed, tile];
+  const update = (next: (number | undefined)[]) => {
     setPlaced(next);
-    if (next.length < question.parts.length) return;
-    const text = next.map((index) => tiles[index]!);
+    const text = Array.from({ length: size }, (_, slot) => tiles[next[slot] ?? -1]);
+    if (!text.every((item) => item !== undefined)) return;
     if (isBuilt(text, question.parts, isWord ? "" : " ")) onRight();
     else onWrong("Nearly! Tap a tile to take it back, then try again.");
   };
+  const firstEmpty = () => {
+    let slot = 0;
+    while (placed[slot] !== undefined) slot++;
+    return slot;
+  };
+  const place = (tile: number, slot = firstEmpty()) => {
+    const next = [...placed];
+    next[slot] = tile;
+    update(next);
+  };
+  const swap = (from: number, to: number) => {
+    const next = [...placed];
+    [next[from], next[to]] = [next[to], next[from]];
+    update(next);
+  };
+  const remove = (slot: number) =>
+    setPlaced(
+      isWord
+        ? placed.map((tile, index) => (index === slot ? undefined : tile))
+        : placed.filter((_, index) => index !== slot),
+    );
 
   return (
     <div>
       <ol
-        aria-label={isWord ? "Your word" : "Your sentence"}
+        aria-label={isWord ? "Your word" : "Your answer"}
+        {...(isWord ? {} : { "data-slot": 0 })}
         className={cn(
           "flex flex-wrap gap-2.5",
           !isWord && "min-h-16 border-b-2 border-navy pb-2.5",
@@ -276,27 +397,29 @@ function Build({ question, seed, done, onRight, onWrong }: AnswerProps<BuildQues
       >
         {isWord
           ? question.parts.map((_, slot) => (
-              <li key={slot}>
+              <li key={slot} data-slot={slot}>
                 {placed[slot] === undefined ? (
                   <span className="block size-16 rounded-md border-2 border-dashed border-navy bg-neutral">
                     <span className="sr-only">Empty space</span>
                   </span>
                 ) : (
                   <PlacedTile
-                    text={tiles[placed[slot]!]!}
+                    text={tiles[placed[slot]]!}
                     done={done}
                     className="min-w-16 text-3xl"
-                    onRemove={() => setPlaced(placed.filter((_, index) => index !== slot))}
+                    onTap={() => remove(slot)}
+                    onDrop={(to) => swap(slot, to)}
                   />
                 )}
               </li>
             ))
-          : placed.map((tile, slot) => (
+          : used.map((tile, slot) => (
               <li key={tile}>
                 <PlacedTile
                   text={tiles[tile]!}
                   done={done}
-                  onRemove={() => setPlaced(placed.filter((_, index) => index !== slot))}
+                  onTap={() => remove(slot)}
+                  onDrop={() => undefined}
                 />
               </li>
             ))}
@@ -306,23 +429,22 @@ function Build({ question, seed, done, onRight, onWrong }: AnswerProps<BuildQues
           <ul aria-label="Tiles to use" className="mt-6 flex flex-wrap gap-2.5">
             {tiles.map((text, tile) => (
               <li key={tile}>
-                <button
-                  type="button"
-                  disabled={placed.includes(tile) || placed.length === question.parts.length}
-                  onClick={() => place(tile)}
+                <Tile
+                  disabled={used.includes(tile) || used.length === size}
+                  onTap={() => place(tile)}
+                  onDrop={(slot) => place(tile, isWord ? slot : undefined)}
                   className={cn(
-                    tileClass,
                     "bg-sky-soft disabled:border-rule disabled:bg-neutral",
                     isWord && "min-h-16 min-w-16 text-3xl",
-                    placed.includes(tile) && "text-transparent",
+                    used.includes(tile) && "text-transparent",
                   )}
                 >
                   {text}
-                </button>
+                </Tile>
               </li>
             ))}
           </ul>
-          {placed.length ? (
+          {used.length ? (
             <button
               type="button"
               className={textLinkClass("mt-4 gap-2")}
@@ -341,24 +463,24 @@ function Build({ question, seed, done, onRight, onWrong }: AnswerProps<BuildQues
 function PlacedTile({
   text,
   done,
-  onRemove,
   className,
+  ...moves
 }: {
   text: string;
   done: boolean;
-  onRemove: () => void;
+  onTap: () => void;
+  onDrop: (slot: number) => void;
   className?: string;
 }) {
   return (
-    <button
-      type="button"
+    <Tile
+      {...moves}
       disabled={done}
-      onClick={onRemove}
       aria-label={done ? text : `Take back ${text}`}
-      className={cn(tileClass, "min-h-16", done && rightClass, className)}
+      className={cn("min-h-16", done && rightClass, className)}
     >
       {text}
-    </button>
+    </Tile>
   );
 }
 

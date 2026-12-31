@@ -153,6 +153,20 @@ function LiteracyResourcesPage() {
           </p>
         )}
       </section>
+
+      <section className="bg-sky-soft">
+        <div className="container-px mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-10 gap-y-6 py-12">
+          <div className="max-w-xl">
+            <h2 className="text-3xl text-navy">Learning Hub</h2>
+            <p className="mt-2 text-lg leading-relaxed text-body">
+              Read 20 original stories and play seven reading games online.
+            </p>
+          </div>
+          <Link to="/learning-hub" className={buttonClass("navy")}>
+            Open the Learning Hub
+          </Link>
+        </div>
+      </section>
     </PageShell>
   );
 }

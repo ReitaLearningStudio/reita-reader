@@ -1,10 +1,7 @@
 import { Volume2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { audioUrl } from "@/lib/explores/library";
+import { playRecording } from "@/lib/explores/recordings";
 import { cn } from "@/lib/utils";
-
-/* Plays one recording. Starting another stops the first. */
-let playing: HTMLAudioElement | undefined;
 
 export function SayButton({
   src,
@@ -24,15 +21,8 @@ export function SayButton({
   }, [src]);
 
   const play = () => {
-    playing?.pause();
-    const audio = new Audio(audioUrl(src));
-    playing = audio;
-    own.current = audio;
     setFailed(false);
-    audio.play().catch((error: unknown) => {
-      /* Pausing before it starts is not a failure. */
-      if (!(error instanceof DOMException && error.name === "AbortError")) setFailed(true);
-    });
+    own.current = playRecording(src, () => setFailed(true));
   };
 
   return (

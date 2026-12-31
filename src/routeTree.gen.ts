@@ -23,9 +23,14 @@ import { Route as ProgrammesRouteImport } from './routes/programmes'
 import { Route as ReadingClubsRouteImport } from './routes/reading-clubs'
 import { Route as StudioRouteImport } from './routes/studio'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as LearningHubIndexRouteImport } from './routes/learning-hub.index'
 import { Route as ReitaExploresIndexRouteImport } from './routes/reita-explores.index'
 import { Route as ReitaExploresSlugRouteImport } from './routes/reita-explores.$slug'
 import { Route as ReitaExploresWorksheetsRouteImport } from './routes/reita-explores.worksheets'
+import { Route as LearningHubGamesIndexRouteImport } from './routes/learning-hub.games.index'
+import { Route as LearningHubGamesSlugRouteImport } from './routes/learning-hub.games.$slug'
+import { Route as LearningHubStoriesIndexRouteImport } from './routes/learning-hub.stories.index'
+import { Route as LearningHubStoriesSlugRouteImport } from './routes/learning-hub.stories.$slug'
 import { Route as ReitaExploresActivitiesSlugRouteImport } from './routes/reita-explores.activities.$slug'
 import { Route as ReitaExploresStoriesSlugRouteImport } from './routes/reita-explores.stories.$slug'
 import { Route as ReitaExploresVideosIndexRouteImport } from './routes/reita-explores.videos.index'
@@ -101,6 +106,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearningHubIndexRoute = LearningHubIndexRouteImport.update({
+  id: '/learning-hub/',
+  path: '/learning-hub/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReitaExploresIndexRoute = ReitaExploresIndexRouteImport.update({
   id: '/reita-explores/',
   path: '/reita-explores/',
@@ -114,6 +124,26 @@ const ReitaExploresSlugRoute = ReitaExploresSlugRouteImport.update({
 const ReitaExploresWorksheetsRoute = ReitaExploresWorksheetsRouteImport.update({
   id: '/reita-explores/worksheets',
   path: '/reita-explores/worksheets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearningHubGamesIndexRoute = LearningHubGamesIndexRouteImport.update({
+  id: '/learning-hub/games/',
+  path: '/learning-hub/games/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearningHubGamesSlugRoute = LearningHubGamesSlugRouteImport.update({
+  id: '/learning-hub/games/$slug',
+  path: '/learning-hub/games/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearningHubStoriesIndexRoute = LearningHubStoriesIndexRouteImport.update({
+  id: '/learning-hub/stories/',
+  path: '/learning-hub/stories/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearningHubStoriesSlugRoute = LearningHubStoriesSlugRouteImport.update({
+  id: '/learning-hub/stories/$slug',
+  path: '/learning-hub/stories/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReitaExploresActivitiesSlugRoute =
@@ -157,10 +187,15 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/reita-explores/$slug': typeof ReitaExploresSlugRoute
   '/reita-explores/worksheets': typeof ReitaExploresWorksheetsRoute
+  '/learning-hub/': typeof LearningHubIndexRoute
   '/reita-explores/': typeof ReitaExploresIndexRoute
+  '/learning-hub/games/$slug': typeof LearningHubGamesSlugRoute
+  '/learning-hub/stories/$slug': typeof LearningHubStoriesSlugRoute
   '/reita-explores/activities/$slug': typeof ReitaExploresActivitiesSlugRoute
   '/reita-explores/stories/$slug': typeof ReitaExploresStoriesSlugRoute
   '/reita-explores/videos/$slug': typeof ReitaExploresVideosSlugRoute
+  '/learning-hub/games/': typeof LearningHubGamesIndexRoute
+  '/learning-hub/stories/': typeof LearningHubStoriesIndexRoute
   '/reita-explores/videos/': typeof ReitaExploresVideosIndexRoute
 }
 export interface FileRoutesByTo {
@@ -180,10 +215,15 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/reita-explores/$slug': typeof ReitaExploresSlugRoute
   '/reita-explores/worksheets': typeof ReitaExploresWorksheetsRoute
+  '/learning-hub': typeof LearningHubIndexRoute
   '/reita-explores': typeof ReitaExploresIndexRoute
+  '/learning-hub/games/$slug': typeof LearningHubGamesSlugRoute
+  '/learning-hub/stories/$slug': typeof LearningHubStoriesSlugRoute
   '/reita-explores/activities/$slug': typeof ReitaExploresActivitiesSlugRoute
   '/reita-explores/stories/$slug': typeof ReitaExploresStoriesSlugRoute
   '/reita-explores/videos/$slug': typeof ReitaExploresVideosSlugRoute
+  '/learning-hub/games': typeof LearningHubGamesIndexRoute
+  '/learning-hub/stories': typeof LearningHubStoriesIndexRoute
   '/reita-explores/videos': typeof ReitaExploresVideosIndexRoute
 }
 export interface FileRoutesById {
@@ -204,10 +244,15 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/reita-explores/$slug': typeof ReitaExploresSlugRoute
   '/reita-explores/worksheets': typeof ReitaExploresWorksheetsRoute
+  '/learning-hub/': typeof LearningHubIndexRoute
   '/reita-explores/': typeof ReitaExploresIndexRoute
+  '/learning-hub/games/$slug': typeof LearningHubGamesSlugRoute
+  '/learning-hub/stories/$slug': typeof LearningHubStoriesSlugRoute
   '/reita-explores/activities/$slug': typeof ReitaExploresActivitiesSlugRoute
   '/reita-explores/stories/$slug': typeof ReitaExploresStoriesSlugRoute
   '/reita-explores/videos/$slug': typeof ReitaExploresVideosSlugRoute
+  '/learning-hub/games/': typeof LearningHubGamesIndexRoute
+  '/learning-hub/stories/': typeof LearningHubStoriesIndexRoute
   '/reita-explores/videos/': typeof ReitaExploresVideosIndexRoute
 }
 export interface FileRouteTypes {
@@ -229,10 +274,15 @@ export interface FileRouteTypes {
     | '/terms'
     | '/reita-explores/$slug'
     | '/reita-explores/worksheets'
+    | '/learning-hub/'
     | '/reita-explores/'
+    | '/learning-hub/games/$slug'
+    | '/learning-hub/stories/$slug'
     | '/reita-explores/activities/$slug'
     | '/reita-explores/stories/$slug'
     | '/reita-explores/videos/$slug'
+    | '/learning-hub/games/'
+    | '/learning-hub/stories/'
     | '/reita-explores/videos/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -252,10 +302,15 @@ export interface FileRouteTypes {
     | '/terms'
     | '/reita-explores/$slug'
     | '/reita-explores/worksheets'
+    | '/learning-hub'
     | '/reita-explores'
+    | '/learning-hub/games/$slug'
+    | '/learning-hub/stories/$slug'
     | '/reita-explores/activities/$slug'
     | '/reita-explores/stories/$slug'
     | '/reita-explores/videos/$slug'
+    | '/learning-hub/games'
+    | '/learning-hub/stories'
     | '/reita-explores/videos'
   id:
     | '__root__'
@@ -275,10 +330,15 @@ export interface FileRouteTypes {
     | '/terms'
     | '/reita-explores/$slug'
     | '/reita-explores/worksheets'
+    | '/learning-hub/'
     | '/reita-explores/'
+    | '/learning-hub/games/$slug'
+    | '/learning-hub/stories/$slug'
     | '/reita-explores/activities/$slug'
     | '/reita-explores/stories/$slug'
     | '/reita-explores/videos/$slug'
+    | '/learning-hub/games/'
+    | '/learning-hub/stories/'
     | '/reita-explores/videos/'
   fileRoutesById: FileRoutesById
 }
@@ -299,10 +359,15 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   ReitaExploresSlugRoute: typeof ReitaExploresSlugRoute
   ReitaExploresWorksheetsRoute: typeof ReitaExploresWorksheetsRoute
+  LearningHubIndexRoute: typeof LearningHubIndexRoute
   ReitaExploresIndexRoute: typeof ReitaExploresIndexRoute
+  LearningHubGamesSlugRoute: typeof LearningHubGamesSlugRoute
+  LearningHubStoriesSlugRoute: typeof LearningHubStoriesSlugRoute
   ReitaExploresActivitiesSlugRoute: typeof ReitaExploresActivitiesSlugRoute
   ReitaExploresStoriesSlugRoute: typeof ReitaExploresStoriesSlugRoute
   ReitaExploresVideosSlugRoute: typeof ReitaExploresVideosSlugRoute
+  LearningHubGamesIndexRoute: typeof LearningHubGamesIndexRoute
+  LearningHubStoriesIndexRoute: typeof LearningHubStoriesIndexRoute
   ReitaExploresVideosIndexRoute: typeof ReitaExploresVideosIndexRoute
 }
 
@@ -406,6 +471,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learning-hub/': {
+      id: '/learning-hub/'
+      path: '/learning-hub'
+      fullPath: '/learning-hub/'
+      preLoaderRoute: typeof LearningHubIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reita-explores/': {
       id: '/reita-explores/'
       path: '/reita-explores'
@@ -425,6 +497,34 @@ declare module '@tanstack/react-router' {
       path: '/reita-explores/worksheets'
       fullPath: '/reita-explores/worksheets'
       preLoaderRoute: typeof ReitaExploresWorksheetsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learning-hub/games/': {
+      id: '/learning-hub/games/'
+      path: '/learning-hub/games'
+      fullPath: '/learning-hub/games/'
+      preLoaderRoute: typeof LearningHubGamesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learning-hub/games/$slug': {
+      id: '/learning-hub/games/$slug'
+      path: '/learning-hub/games/$slug'
+      fullPath: '/learning-hub/games/$slug'
+      preLoaderRoute: typeof LearningHubGamesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learning-hub/stories/': {
+      id: '/learning-hub/stories/'
+      path: '/learning-hub/stories'
+      fullPath: '/learning-hub/stories/'
+      preLoaderRoute: typeof LearningHubStoriesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learning-hub/stories/$slug': {
+      id: '/learning-hub/stories/$slug'
+      path: '/learning-hub/stories/$slug'
+      fullPath: '/learning-hub/stories/$slug'
+      preLoaderRoute: typeof LearningHubStoriesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reita-explores/activities/$slug': {
@@ -475,10 +575,15 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   ReitaExploresSlugRoute: ReitaExploresSlugRoute,
   ReitaExploresWorksheetsRoute: ReitaExploresWorksheetsRoute,
+  LearningHubIndexRoute: LearningHubIndexRoute,
   ReitaExploresIndexRoute: ReitaExploresIndexRoute,
+  LearningHubGamesSlugRoute: LearningHubGamesSlugRoute,
+  LearningHubStoriesSlugRoute: LearningHubStoriesSlugRoute,
   ReitaExploresActivitiesSlugRoute: ReitaExploresActivitiesSlugRoute,
   ReitaExploresStoriesSlugRoute: ReitaExploresStoriesSlugRoute,
   ReitaExploresVideosSlugRoute: ReitaExploresVideosSlugRoute,
+  LearningHubGamesIndexRoute: LearningHubGamesIndexRoute,
+  LearningHubStoriesIndexRoute: LearningHubStoriesIndexRoute,
   ReitaExploresVideosIndexRoute: ReitaExploresVideosIndexRoute,
 }
 export const routeTree = rootRouteImport
